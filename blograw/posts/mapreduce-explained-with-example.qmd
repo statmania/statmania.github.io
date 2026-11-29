@@ -1,0 +1,112 @@
+---
+title: "MapReduce Explained with a Word Count Example"
+description: "MapReduce splits a huge job into small tasks that run on many computers. We follow a word count through the map, shuffle and reduce steps, then mimic it in Python."
+date: "2026-11-30"
+categories: [Programming, Explainer]
+tags: [algorithms, python, beginners]
+author: "Abdullah Al Mahmud"
+image: ../img/mapreduce-word-count.png
+---
+
+![A word count: each file is mapped, the pairs are grouped by word, and each group is added up.](../img/mapreduce-word-count.svg){fig-alt="Two input files, cat dog cat and dog bird cat, are mapped to word and one pairs. Shuffle groups the ones by word, and reduce adds them to give bird 1, cat 3 and dog 2."}
+
+**MapReduce** is a programming model, with a framework to run it, for processing huge datasets **in parallel** on a cluster of computers (called **nodes**). It splits a big job into small independent tasks (**Map**), brings related results together (**Shuffle and Sort**), and combines them into the final output (**Reduce**). Apache Hadoop is a well-known implementation.
+
+We write only the map and reduce functions. The framework takes care of the rest: sharing out the work, moving data between nodes and handling failures.
+
+## How MapReduce works
+
+1. **Input and splitting:** large files, stored across the cluster, are divided into chunks, so that many nodes can read them at the same time.
+2. **Map:** each map task reads a chunk and emits intermediate **key-value pairs**, such as `(word, 1)`.
+3. **Shuffle and sort:** the framework groups all values that share a key and sends each group to a single reduce task.
+4. **Reduce:** for each key, the reduce function combines the list of values into a smaller result, such as `(word, total)`.
+5. **Output:** the results are written back to distributed storage, such as the Hadoop Distributed File System (HDFS).
+
+## Example: counting words on two nodes
+
+Suppose two small text files are stored on different nodes:
+
+| Node | File | Contents |
+|:---:|:---:|:---|
+| 1 | `file1.txt` | cat dog cat |
+| 2 | `file2.txt` | dog bird cat |
+
+### Step 1: Map
+
+The two nodes work at the same time. The map function emits `(word, 1)` for every word it sees.
+
+| Node | Output of map |
+|:---:|:---|
+| 1 | (cat, 1), (dog, 1), (cat, 1) |
+| 2 | (dog, 1), (bird, 1), (cat, 1) |
+
+### Step 2: Shuffle and sort
+
+The framework gathers all pairs with the same key, and sorts the keys.
+
+| Key | List of values |
+|:---:|:---:|
+| bird | [1] |
+| cat | [1, 1, 1] |
+| dog | [1, 1] |
+
+### Step 3: Reduce
+
+The reduce function adds up the list for each word.
+
+| Input | Output |
+|:---|:---|
+| (bird, [1]) | (bird, 1) |
+| (cat, [1, 1, 1]) | (cat, 3) |
+| (dog, [1, 1]) | (dog, 2) |
+
+So the final count is **bird: 1, cat: 3, dog: 2**.
+
+::: {.callout-tip}
+## Saving network traffic with a combiner
+A **combiner** adds up the pairs on each node before they travel. Node 1 would then send `(cat, 2)` instead of `(cat, 1)` twice. This works for sums and counts, because the order of adding does not matter. It is not safe for every calculation: an average of averages, for example, can be wrong.
+:::
+
+## The same idea in Python
+
+This program runs on one computer, so nothing is distributed. It only mimics the three steps.
+
+```python
+from collections import defaultdict
+
+files = ["cat dog cat", "dog bird cat"]
+
+def mapper(text):
+    return [(word, 1) for word in text.split()]
+
+def shuffle(pairs):
+    groups = defaultdict(list)
+    for key, value in pairs:
+        groups[key].append(value)
+    return dict(sorted(groups.items()))
+
+def reducer(key, values):
+    return key, sum(values)
+
+pairs = [pair for text in files for pair in mapper(text)]   # map
+groups = shuffle(pairs)                                     # shuffle and sort
+result = dict(reducer(k, v) for k, v in groups.items())     # reduce
+
+print(groups)
+print(result)
+```
+
+```default
+{'bird': [1], 'cat': [1, 1, 1], 'dog': [1, 1]}
+{'bird': 1, 'cat': 3, 'dog': 2}
+```
+
+## Why it is useful
+
+- **Scalability:** we can handle larger data by adding nodes, without changing the map and reduce functions.
+- **Data locality:** the framework tries to run a map task on a node that already stores its chunk, which reduces network traffic.
+- **Fault tolerance:** each chunk is usually stored on several nodes. If a node fails during a job, its tasks are run again on other nodes.
+
+## Limitations
+
+MapReduce suits large **batch** jobs, where a delay of minutes or hours is acceptable. It writes intermediate results to disk, so it is slow for work that passes over the same data again and again, such as many machine learning algorithms. For such jobs, tools that keep data in memory, such as Apache Spark, are often a better choice.
