@@ -10,7 +10,1112 @@
 <atom:link href="https://www.statmania.info/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Posts on statistics theory, R &amp; Python, and developer tips from Stat Mania.</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Wed, 25 Nov 2026 18:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 28 Nov 2026 18:00:00 GMT</lastBuildDate>
+<item>
+  <title>Brute-Force Algorithms Explained with Examples</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/brute-force-algorithm-explained.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/brute-force-algorithm.svg" class="img-fluid figure-img" alt="A padlock with the PIN 4271 beside a list of attempts. The PINs 0000, 0001, 0002 and so on up to 4270 are marked wrong, and 4271 opens the lock."></p>
+<figcaption>Brute force tries every PIN in order until the lock opens.</figcaption>
+</figure>
+</div>
+<p>A <strong>brute-force algorithm</strong> solves a problem by trying <strong>every possible candidate</strong>, one by one, until it finds the right one. It uses no shortcuts and no clever mathematics. It is also called <strong>exhaustive search</strong>.</p>
+<section id="example-1-opening-a-4-digit-lock" class="level2">
+<h2 class="anchored" data-anchor-id="example-1-opening-a-4-digit-lock">Example 1: opening a 4-digit lock</h2>
+<p>A 4-digit PIN has 10,000 possibilities. Brute force tries 0000, 0001, 0002, and so on up to 9999 until the lock opens:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1">secret <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"4271"</span></span>
+<span id="cb1-2"></span>
+<span id="cb1-3"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> number <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">range</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10000</span>):</span>
+<span id="cb1-4">    guess <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">f"</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>number<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:04d}</span><span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># 0000, 0001, ..., 9999</span></span>
+<span id="cb1-5">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> guess <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> secret:</span>
+<span id="cb1-6">        <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"PIN:"</span>, guess, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"| attempts:"</span>, number <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)</span>
+<span id="cb1-7">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">break</span></span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">PIN: 4271 | attempts: 4272</span></code></pre></div></div>
+<p>Each extra digit makes the search ten times longer. This is why long passwords are much safer, and why many devices lock us out after a few wrong tries.</p>
+</section>
+<section id="example-2-two-numbers-with-a-given-sum" class="level2">
+<h2 class="anchored" data-anchor-id="example-2-two-numbers-with-a-given-sum">Example 2: two numbers with a given sum</h2>
+<p>Given the list <code>[3, 8, 12, 5]</code>, which two numbers add up to 13? Brute force checks the pairs in order:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Check</th>
+<th style="text-align: center;">Pair</th>
+<th style="text-align: center;">Sum</th>
+<th style="text-align: center;">Equals 13?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3 + 8</td>
+<td style="text-align: center;">11</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">3 + 12</td>
+<td style="text-align: center;">15</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3 + 5</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">8 + 12</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">no</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">8 + 5</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;"><strong>yes</strong></td>
+</tr>
+</tbody>
+</table>
+<p>In code, two nested loops do the work:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> two_sum(numbers, target):</span>
+<span id="cb3-2">    checks <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span></span>
+<span id="cb3-3">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> i <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">range</span>(<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(numbers)):</span>
+<span id="cb3-4">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> j <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">range</span>(i <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(numbers)):</span>
+<span id="cb3-5">            checks <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb3-6">            <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> numbers[i] <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> numbers[j] <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> target:</span>
+<span id="cb3-7">                <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> numbers[i], numbers[j], checks</span>
+<span id="cb3-8">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="va" style="color: #111111;
+background-color: null;
+font-style: inherit;">None</span></span>
+<span id="cb3-9"></span>
+<span id="cb3-10"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(two_sum([<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">12</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>], <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">13</span>))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">(8, 5, 5)</span></code></pre></div></div>
+<p>The answer is 8 and 5, found on the 5th check.</p>
+<section id="how-fast-does-the-work-grow" class="level3">
+<h3 class="anchored" data-anchor-id="how-fast-does-the-work-grow">How fast does the work grow?</h3>
+<p>A list of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> numbers has this many pairs:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cfrac%7Bn(n-1)%7D%7B2%7D%0A"></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Numbers</th>
+<th style="text-align: right;">Pairs to check (at most)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4,950</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">499,500</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1,000,000</td>
+<td style="text-align: right;">499,999,500,000</td>
+</tr>
+</tbody>
+</table>
+<p>The time complexity is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%5E2)">: a list 10 times longer needs about 100 times more work in the worst case.</p>
+</section>
+</section>
+<section id="example-3-finding-similar-documents" class="level2">
+<h2 class="anchored" data-anchor-id="example-3-finding-similar-documents">Example 3: finding similar documents</h2>
+<p>Suppose we have 1 million documents and want the pairs that are near-duplicates. Brute force compares document 1 with all the others, then document 2 with the rest, and so on.</p>
+<p>That is about <strong>500 billion comparisons</strong>, the last row of the table above. Even at a million comparisons per second, the job would take almost <strong>6 days</strong>.</p>
+<p>This bottleneck is why we use shingling, <a href="../posts/minhashing-explained-with-examples.html">MinHashing</a> and Locality-Sensitive Hashing (LSH). MinHashing makes each comparison cheaper, and LSH picks out the likely pairs so that we skip most of the others. In exchange, we accept that a few similar pairs may be missed.</p>
+</section>
+<section id="pros-and-cons" class="level2">
+<h2 class="anchored" data-anchor-id="pros-and-cons">Pros and cons</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Advantages</th>
+<th style="text-align: left;">Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Simple</strong> to write and understand, with little room for logic errors.</td>
+<td style="text-align: left;"><strong>Slow</strong> on large inputs: the work may grow as <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%5E2">, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%5En"> or even <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn!">.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Exact:</strong> if an answer exists and we check every candidate, we find it.</td>
+<td style="text-align: left;"><strong>Impractical at scale:</strong> fine for 100 items, perhaps hopeless for millions.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>A good baseline</strong> for testing a faster, more complex algorithm on small inputs.</td>
+<td style="text-align: left;"><strong>Wasteful:</strong> it checks even obviously bad candidates.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="when-to-use-it" class="level2">
+<h2 class="anchored" data-anchor-id="when-to-use-it">When to use it</h2>
+<p>Brute force is a sensible choice when the input is small, when correctness matters more than speed, or when we need a trusted answer to test a better method against. When the input grows large, we look for a way to rule out candidates without checking each one.</p>
+
+
+</section>
+
+ ]]></description>
+  <category>Programming</category>
+  <category>Explainer</category>
+  <guid>https://www.statmania.info/blog/posts/brute-force-algorithm-explained.html</guid>
+  <pubDate>Sat, 28 Nov 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/brute-force-algorithm.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
+  <title>MinHashing Explained with Worked Examples</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/minhashing-explained-with-examples.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/minhashing-explained.svg" class="img-fluid figure-img" alt="A five-row table with columns C1 and C2 and the ones highlighted. An arrow labelled smallest hash value per column leads to a two-row signature table, where C1 holds 1 and 2 and C2 holds 0 and 0."></p>
+<figcaption>MinHash looks at the 1s in each long column and keeps a few small numbers.</figcaption>
+</figure>
+</div>
+<p><strong>MinHashing</strong> compresses a large set into a short list of integers, called a <strong>signature</strong>, from which we can estimate how similar two sets are. It is widely used to find near-duplicate documents.</p>
+<p>For text, we first break each document into <strong>shingles</strong> (short overlapping pieces, such as pairs of words). A document then becomes a set of shingles, and we compare sets with the <strong>Jaccard similarity</strong>:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ(A,%20B)%20=%20%5Cfrac%7B%7CA%20%5Ccap%20B%7C%7D%7B%7CA%20%5Ccup%20B%7C%7D%0A"></p>
+<p>Instead of storing thousands of shingles per document, MinHash stores one small column of numbers.</p>
+<section id="why-it-works" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-works">Why it works</h2>
+<p>Put the sets in a table of 0s and 1s: one row per shingle, one column per document. Now shuffle the rows at random, and for each column note the <strong>first row that holds a 1</strong>. This is the MinHash value of the column.</p>
+<p>For two columns, only rows with at least one 1 matter. Each of them is equally likely to come first, and the two MinHash values match only when that first row has a 1 in <strong>both</strong> columns. Therefore:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AP(%5Ctext%7Bvalues%20match%7D)%20=%20J(A,%20B)%0A"></p>
+<p>Rows holding 0 in both columns play no part at all.</p>
+</section>
+<section id="hash-functions-instead-of-shuffling" class="level2">
+<h2 class="anchored" data-anchor-id="hash-functions-instead-of-shuffling">Hash functions instead of shuffling</h2>
+<p>Shuffling a huge table is too slow. So we run the row number <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> through a <strong>hash function</strong>, which gives the row a new position:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ah(r)%20=%20(a%5C,r%20+%20b)%20%5Cbmod%20p%0A"></p>
+<p>Here <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dp"> is a prime at least as large as the number of rows, and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Da">, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> are constants. Each choice of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Da"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> acts as one more (approximate) shuffle. For every column, we keep the <strong>smallest hash value among the rows that hold a 1</strong>.</p>
+</section>
+<section id="example-1-three-documents" class="level2">
+<h2 class="anchored" data-anchor-id="example-1-three-documents">Example 1: three documents</h2>
+<p>We have three documents and five shingles, in rows 0 to 4.</p>
+<p><strong>Step 1: write the table.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Shingle (row)</th>
+<th style="text-align: center;">D₁</th>
+<th style="text-align: center;">D₂</th>
+<th style="text-align: center;">D₃</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">0 (the cat)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1 (cat sat)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">2 (sat on)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">3 (on the)</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">4 (the mat)</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: find the true similarity.</strong></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AJ(D_1,%20D_2)%20&amp;=%200/5%20=%200%20%5C%5C%0AJ(D_1,%20D_3)%20&amp;=%202/4%20=%200.50%20%5C%5C%0AJ(D_2,%20D_3)%20&amp;=%201/4%20=%200.25%0A%5Cend%7Baligned%7D%0A"></p>
+<p>For instance, D₁ and D₃ share rows {0, 2} out of rows {0, 2, 3, 4}, ignoring row 1, where both have a 0.</p>
+<p><strong>Step 3: choose the hash functions.</strong></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0Ah_1(r)%20&amp;=%20(r%20+%201)%20%5Cbmod%205%20%5C%5C%0Ah_2(r)%20&amp;=%20(3r%20+%201)%20%5Cbmod%205%0A%5Cend%7Baligned%7D%0A"></p>
+<p><strong>Step 4: hash every row number.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Row <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"></th>
+<th style="text-align: center;">D₁</th>
+<th style="text-align: center;">D₂</th>
+<th style="text-align: center;">D₃</th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_1(r)"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_2(r)"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 5: look where each document has a 1, and take the minimum.</strong></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AD_1%20&amp;%5Cto%20%5C%7B0,%202,%204%5C%7D%20%5C%5C%0Ah_1%20&amp;%5Cto%20%5C%7B1,%203,%200%5C%7D%20%5Cto%20%5Cmin%20=%200%20%5C%5C%0Ah_2%20&amp;%5Cto%20%5C%7B1,%202,%203%5C%7D%20%5Cto%20%5Cmin%20=%201%0A%5Cend%7Baligned%7D%0A"></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AD_2%20&amp;%5Cto%20%5C%7B1,%203%5C%7D%20%5C%5C%0Ah_1%20&amp;%5Cto%20%5C%7B2,%204%5C%7D%20%5Cto%20%5Cmin%20=%202%20%5C%5C%0Ah_2%20&amp;%5Cto%20%5C%7B4,%200%5C%7D%20%5Cto%20%5Cmin%20=%200%0A%5Cend%7Baligned%7D%0A"></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AD_3%20&amp;%5Cto%20%5C%7B0,%202,%203%5C%7D%20%5C%5C%0Ah_1%20&amp;%5Cto%20%5C%7B1,%203,%204%5C%7D%20%5Cto%20%5Cmin%20=%201%20%5C%5C%0Ah_2%20&amp;%5Cto%20%5C%7B1,%202,%200%5C%7D%20%5Cto%20%5Cmin%20=%200%0A%5Cend%7Baligned%7D%0A"></p>
+<p><strong>Step 6: collect the minimums in the signature matrix.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Hash</th>
+<th style="text-align: center;">D₁</th>
+<th style="text-align: center;">D₂</th>
+<th style="text-align: center;">D₃</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_1"></td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_2"></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 7: estimate the similarity.</strong> It is the fraction of signature rows in which two columns agree.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pair</th>
+<th style="text-align: center;">Matching rows</th>
+<th style="text-align: center;">Estimate</th>
+<th style="text-align: center;">True <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DJ"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">D₁, D₂</td>
+<td style="text-align: center;">0 of 2</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.00</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D₁, D₃</td>
+<td style="text-align: center;">0 of 2</td>
+<td style="text-align: center;">0.00</td>
+<td style="text-align: center;">0.50</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D₂, D₃</td>
+<td style="text-align: center;">1 of 2</td>
+<td style="text-align: center;">0.50</td>
+<td style="text-align: center;">0.25</td>
+</tr>
+</tbody>
+</table>
+<p>Two hash functions give a very rough estimate. With a hundred or more good ones, the estimates usually come much closer to the true values.</p>
+<section id="example-1-in-short" class="level3">
+<h3 class="anchored" data-anchor-id="example-1-in-short">Example 1 in short</h3>
+<p>We skip the 0s: write down only the rows with a 1, hash them, and keep the smallest values (in <strong>bold</strong>).</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Doc</th>
+<th style="text-align: center;">Rows with 1</th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_1"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_2"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">D₁</td>
+<td style="text-align: center;">0, 2, 4</td>
+<td style="text-align: center;">1, 3, 0 → <strong>0</strong></td>
+<td style="text-align: center;">1, 2, 3 → <strong>1</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">D₂</td>
+<td style="text-align: center;">1, 3</td>
+<td style="text-align: center;">2, 4 → <strong>2</strong></td>
+<td style="text-align: center;">4, 0 → <strong>0</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">D₃</td>
+<td style="text-align: center;">0, 2, 3</td>
+<td style="text-align: center;">1, 3, 4 → <strong>1</strong></td>
+<td style="text-align: center;">1, 2, 0 → <strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The bold values are the signature matrix.</p>
+</section>
+</section>
+<section id="example-2-two-documents" class="level2">
+<h2 class="anchored" data-anchor-id="example-2-two-documents">Example 2: two documents</h2>
+<p>Now we have two documents and five shingles, in rows 1 to 5.</p>
+<p><strong>Step 1: write the table.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Shingle (row)</th>
+<th style="text-align: center;">C1</th>
+<th style="text-align: center;">C2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: find the true similarity.</strong> Only row 3 has a 1 in both columns:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ(C_1,%20C_2)%20=%201/5%20=%200.2%0A"></p>
+<p><strong>Step 3: choose the hash functions.</strong></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0Ah(x)%20&amp;=%20x%20%5Cbmod%205%20%5C%5C%0Ag(x)%20&amp;=%20(2x%20+%201)%20%5Cbmod%205%0A%5Cend%7Baligned%7D%0A"></p>
+<p><strong>Step 4: hash every row number.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Row <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx"></th>
+<th style="text-align: center;">C1</th>
+<th style="text-align: center;">C2</th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh(x)"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dg(x)"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 5: look where each document has a 1, and take the minimum.</strong></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AC_1%20&amp;%5Cto%20%5C%7B1,%203,%204%5C%7D%20%5C%5C%0Ah%20&amp;%5Cto%20%5C%7B1,%203,%204%5C%7D%20%5Cto%20%5Cmin%20=%201%20%5C%5C%0Ag%20&amp;%5Cto%20%5C%7B3,%202,%204%5C%7D%20%5Cto%20%5Cmin%20=%202%0A%5Cend%7Baligned%7D%0A"></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AC_2%20&amp;%5Cto%20%5C%7B2,%203,%205%5C%7D%20%5C%5C%0Ah%20&amp;%5Cto%20%5C%7B2,%203,%200%5C%7D%20%5Cto%20%5Cmin%20=%200%20%5C%5C%0Ag%20&amp;%5Cto%20%5C%7B0,%202,%201%5C%7D%20%5Cto%20%5Cmin%20=%200%0A%5Cend%7Baligned%7D%0A"></p>
+<p><strong>Step 6: collect the minimums in the signature matrix.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Hash</th>
+<th style="text-align: center;">C1</th>
+<th style="text-align: center;">C2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh(x)"></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dg(x)"></td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 7: estimate the similarity.</strong> The columns agree in neither row:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ctext%7Bsim%7D(C_1,%20C_2)%20=%200/2%20=%200%0A"></p>
+<section id="example-2-in-short" class="level3">
+<h3 class="anchored" data-anchor-id="example-2-in-short">Example 2 in short</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Doc</th>
+<th style="text-align: center;">Rows with 1</th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dg"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">C1</td>
+<td style="text-align: center;">1, 3, 4</td>
+<td style="text-align: center;">1, 3, 4 → <strong>1</strong></td>
+<td style="text-align: center;">3, 2, 4 → <strong>2</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">C2</td>
+<td style="text-align: center;">2, 3, 5</td>
+<td style="text-align: center;">2, 3, 0 → <strong>0</strong></td>
+<td style="text-align: center;">0, 2, 1 → <strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="why-we-can-skip-the-0s" class="level2">
+<h2 class="anchored" data-anchor-id="why-we-can-skip-the-0s">Why we can skip the 0s</h2>
+<p>A 0 never changes a signature, because we take the minimum only over the rows that hold a 1. So the full table in Step 4 is not needed.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Compute the hash values of a row only once, and reuse them for every column that has a 1 there. A row with 0 in every column can be ignored completely.</p>
+</div>
+</div>
+<p>Real document tables are almost entirely 0s, because one document contains only a tiny share of all shingles. Storing just the row numbers of the 1s therefore saves a great deal of time and memory.</p>
+</section>
+<section id="the-same-in-python" class="level2">
+<h2 class="anchored" data-anchor-id="the-same-in-python">The same in Python</h2>
+<p>Each column is written as the list of its 1 rows:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1">sets <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> {<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"C1"</span>: [<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>], <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"C2"</span>: [<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>]}   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># rows that hold a 1</span></span>
+<span id="cb1-2">hashes <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [<span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">lambda</span> x: x <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>, <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">lambda</span> x: (<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">*</span> x <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>]</span>
+<span id="cb1-3"></span>
+<span id="cb1-4"><span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> name, rows <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> sets.items():</span>
+<span id="cb1-5">    <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(name, [<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">min</span>(h(x) <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> x <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> rows) <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> h <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> hashes])</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">C1 [1, 2]</span>
+<span id="cb2-2">C2 [0, 0]</span></code></pre></div></div>
+<p>The two signatures do not match anywhere, so the estimated similarity is 0. The true value is 0.2, since only row 3 out of five has a 1 in both columns.</p>
+<p>With five rows, we can try <strong>all</strong> 120 shuffles and see the probability rule at work:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> itertools <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> permutations</span>
+<span id="cb3-2"></span>
+<span id="cb3-3">C1, C2 <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> {<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">4</span>}, {<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">5</span>}</span>
+<span id="cb3-4">orders <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">list</span>(permutations(<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">range</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">6</span>)))   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># every shuffle of 5 rows</span></span>
+<span id="cb3-5"></span>
+<span id="cb3-6">matches <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">sum</span>(</span>
+<span id="cb3-7">    <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">min</span>(p[r <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>] <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> r <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> C1) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">min</span>(p[r <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>] <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> r <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> C2)</span>
+<span id="cb3-8">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> p <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> orders</span>
+<span id="cb3-9">)</span>
+<span id="cb3-10"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(matches, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"of"</span>, <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(orders), <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"="</span>, matches <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(orders))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">24 of 120 = 0.2</span></code></pre></div></div>
+<p>The share of matching shuffles equals the Jaccard similarity exactly.</p>
+</section>
+<section id="key-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+<ul>
+<li><strong>Compression:</strong> with 100 hash functions, a document with 100,000 shingles shrinks to 100 integers.</li>
+<li><strong>Accuracy and cost:</strong> more hash functions give a closer estimate, but need more time and storage.</li>
+<li><strong>Only the 1s matter:</strong> 0 rows never change a signature, so we can skip them.</li>
+<li><strong>Next step, LSH:</strong> comparing every pair of signatures is still a <a href="../posts/brute-force-algorithm-explained.html">brute-force</a> job. <strong>Locality-Sensitive Hashing</strong> splits the signature matrix into bands of rows and compares only the columns that land in the same bucket.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Programming</category>
+  <category>Statistics</category>
+  <category>Explainer</category>
+  <guid>https://www.statmania.info/blog/posts/minhashing-explained-with-examples.html</guid>
+  <pubDate>Sat, 28 Nov 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/minhashing-explained.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
+  <title>Open a Git Branch as a Separate Folder with git worktree</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/git-worktree-branch-as-folder.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/git-worktree-branch-as-folder.svg" class="img-fluid figure-img" alt="A box for a single Git repository connects to two folders. The folder named project shows the main branch with report.md. The folder named project-draft shows the draft branch with report.md and notes.md."></p>
+<figcaption>One repository, two folders, each showing its own branch.</figcaption>
+</figure>
+</div>
+<p>A file manager shows only the files of the branch that is currently checked out. To look at another branch, we usually switch to it, and the files in the folder change under our feet.</p>
+<p><code>git worktree</code> offers an easier way: it opens a branch <strong>as a separate folder</strong>. Both folders stay available, and we can browse them like any other folders.</p>
+<section id="the-problem-with-switching" class="level2">
+<h2 class="anchored" data-anchor-id="the-problem-with-switching">The problem with switching</h2>
+<p>Suppose we have a project with two branches, <code>main</code> and <code>draft</code>, and <code>draft</code> holds an extra file, <code>notes.md</code>. On <code>main</code>, we cannot see it:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ls</span></span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">report.md</span></code></pre></div></div>
+<p>We could run <code>git switch draft</code>, look at the file, and switch back. That gets tiring, and unfinished changes can follow us from one branch to the other or block the switch.</p>
+</section>
+<section id="give-the-branch-its-own-folder" class="level2">
+<h2 class="anchored" data-anchor-id="give-the-branch-its-own-folder">Give the branch its own folder</h2>
+<p>From inside the project folder, we run:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree add ../project-draft draft</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">Preparing worktree (checking out 'draft')</span>
+<span id="cb4-2">HEAD is now at 4f9ea19 Add notes</span></code></pre></div></div>
+<p>The command has two parts:</p>
+<ul>
+<li><code>../project-draft</code> is the new folder, created next to the project folder.</li>
+<li><code>draft</code> is the branch to open in it.</li>
+</ul>
+<p>Now the new folder has the files of <code>draft</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ls</span> ../project-draft</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1">notes.md</span>
+<span id="cb6-2">report.md</span></code></pre></div></div>
+<p>The original folder is still on <code>main</code>. We can open <code>project-draft</code> in the file manager, in an editor or in another terminal, and keep both in view.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Create the new folder <strong>outside</strong> the project folder, as <code>../</code> does here. A folder inside the project would show up as untracked content in the first branch.</p>
+</div>
+</div>
+<p>To list all the folders and their branches:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree list</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb8-1">/home/user/project        b2a07bd [main]</span>
+<span id="cb8-2">/home/user/project-draft  4f9ea19 [draft]</span></code></pre></div></div>
+</section>
+<section id="edit-and-commit" class="level2">
+<h2 class="anchored" data-anchor-id="edit-and-commit">Edit and commit</h2>
+<p>A commit made in a folder goes to <strong>that folder’s branch</strong>. Let’s add a line to <code>notes.md</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">cd</span> ../project-draft</span>
+<span id="cb9-2"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">echo</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'More text.'</span> <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&gt;&gt;</span> notes.md</span>
+<span id="cb9-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> add notes.md</span>
+<span id="cb9-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> commit <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-m</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Extend notes"</span></span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb10-1">[draft 999734f] Extend notes</span>
+<span id="cb10-2"> 1 file changed, 1 insertion(+)</span></code></pre></div></div>
+<p>The <code>[draft ...]</code> part confirms where the commit went. There is no need to copy anything back: both folders share one repository, so <code>main</code>’s folder can already see the commit.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">cd</span> ../project</span>
+<span id="cb11-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> log <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">--oneline</span> draft</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb12-1">999734f Extend notes</span>
+<span id="cb12-2">4f9ea19 Add notes</span>
+<span id="cb12-3">b2a07bd Add report</span></code></pre></div></div>
+<p>If the project has a remote, we push from either folder. The first push of a new branch needs its name:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> push <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-u</span> origin draft</span></code></pre></div></div>
+</section>
+<section id="things-to-know" class="level2">
+<h2 class="anchored" data-anchor-id="things-to-know">Things to know</h2>
+<section id="one-branch-one-folder" class="level3">
+<h3 class="anchored" data-anchor-id="one-branch-one-folder">One branch, one folder</h3>
+<p>A branch can be checked out in only one folder at a time. Trying to switch to <code>draft</code> in the first folder now fails:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> switch draft</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1">fatal: 'draft' is already checked out at '/home/user/project-draft'</span></code></pre></div></div>
+<p>This is helpful: it stops two folders from changing the same branch behind each other’s back.</p>
+</section>
+<section id="only-committed-files-appear" class="level3">
+<h3 class="anchored" data-anchor-id="only-committed-files-appear">Only committed files appear</h3>
+<p>The new folder is filled from the branch’s commits. Uncommitted changes, untracked files and ignored files stay in the original folder. If a script needs an ignored file, such as a local settings file, we copy it over ourselves.</p>
+</section>
+<section id="it-is-not-a-second-clone" class="level3">
+<h3 class="anchored" data-anchor-id="it-is-not-a-second-clone">It is not a second clone</h3>
+<p>The new folder holds no copy of the history. Its <code>.git</code> is a small file that points back to the main repository:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cat</span> ../project-draft/.git</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb17-1">gitdir: /home/user/project/.git/worktrees/project-draft</span></code></pre></div></div>
+<p>So we should keep the main project folder where it is.</p>
+</section>
+</section>
+<section id="create-a-new-branch-and-its-folder-together" class="level2">
+<h2 class="anchored" data-anchor-id="create-a-new-branch-and-its-folder-together">Create a new branch and its folder together</h2>
+<p>The <code>-b</code> option makes a new branch, starting from the current one:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree add <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-b</span> experiment ../project-experiment</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb19-1">Preparing worktree (new branch 'experiment')</span>
+<span id="cb19-2">HEAD is now at b2a07bd Add report</span></code></pre></div></div>
+</section>
+<section id="remove-the-folder" class="level2">
+<h2 class="anchored" data-anchor-id="remove-the-folder">Remove the folder</h2>
+<p>When we have finished, we remove the folder with Git:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree remove ../project-experiment</span></code></pre></div></div>
+<p>If the folder has changes or new files that are not committed, Git refuses, so that we do not lose them:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1">fatal: '../project-experiment' contains modified or untracked files, use --force to delete it</span></code></pre></div></div>
+<p>We commit or delete those files and try again. Removing the folder <strong>keeps the branch</strong> and its commits.</p>
+<p>If we have already deleted a folder in the file manager, Git still remembers it. This clears the record:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree prune</span></code></pre></div></div>
+</section>
+<section id="switch-or-worktree" class="level2">
+<h2 class="anchored" data-anchor-id="switch-or-worktree">Switch or worktree?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Better choice</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A quick look at another branch, with nothing unfinished</td>
+<td style="text-align: left;"><code>git switch</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Browsing two branches side by side</td>
+<td style="text-align: left;"><code>git worktree</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Urgent fix while the current work is half done</td>
+<td style="text-align: left;"><code>git worktree</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Comparing the output of two versions</td>
+<td style="text-align: left;"><code>git worktree</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="quick-reference" class="level2">
+<h2 class="anchored" data-anchor-id="quick-reference">Quick reference</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree add ../folder branch          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># open an existing branch</span></span>
+<span id="cb23-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree add <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">-b</span> newbranch ../folder    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># new branch in a new folder</span></span>
+<span id="cb23-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree list                          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># show folders and branches</span></span>
+<span id="cb23-4"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree remove ../folder              <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># remove a folder</span></span>
+<span id="cb23-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">git</span> worktree prune                         <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># forget deleted folders</span></span></code></pre></div></div>
+
+
+</section>
+
+ ]]></description>
+  <category>Git</category>
+  <category>Tools</category>
+  <category>Tutorial</category>
+  <guid>https://www.statmania.info/blog/posts/git-worktree-branch-as-folder.html</guid>
+  <pubDate>Fri, 27 Nov 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/git-worktree-branch-as-folder.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>Circular Permutations Explained with Pictures and Examples</title>
   <dc:creator>Abdullah Al Mahmud</dc:creator>
@@ -3845,659 +4950,6 @@ font-style: inherit;">*</span> n)</span></code></pre></div></div>
   <guid>https://www.statmania.info/blog/posts/statistics-top-7-amazing-results.html</guid>
   <pubDate>Thu, 12 Nov 2026 18:00:00 GMT</pubDate>
   <media:content url="https://www.statmania.info/blog/img/statistics-top-7-amazing-results.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Why Chebyshev’s Inequality Is Great: A Guarantee for Any Distribution</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/why-chebyshev-inequality-is-great.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/chebyshev-inequality-why-great.svg" class="img-fluid figure-img" alt="Three distributions side by side: bell-shaped, right-skewed and U-shaped. A shaded band covers the mean plus and minus two standard deviations in each, and at least 75% of the data lie inside it."></p>
-<figcaption>Bell-shaped, right-skewed and U-shaped data: in each, at least 75% lie within two standard deviations of the mean.</figcaption>
-</figure>
-</div>
-<p>Chebyshev’s inequality is great because it guarantees a minimum percentage of data within a certain number of standard deviations from the mean, <strong>regardless of the distribution’s shape</strong>. We do not need to assume the data follow a Normal bell curve, which makes it a universal safety net for unknown, skewed, or U-shaped datasets.</p>
-<section id="the-core-formula" class="level2">
-<h2 class="anchored" data-anchor-id="the-core-formula">The Core Formula</h2>
-<p>For any distribution with a finite mean (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmu">) and finite standard deviation (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csigma">), the proportion of data within <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk"> standard deviations of the mean (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk%20%3E%201">) is at least</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A1-%5Cfrac%7B1%7D%7Bk%5E%7B2%7D%7D%0A"></p>
-<ul>
-<li>Within 2 standard deviations (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk%20=%202">): at least <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1%20-%20%5Cfrac%7B1%7D%7B2%5E2%7D%20=%2075%5C%25"> of the data.</li>
-<li>Within 3 standard deviations (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk%20=%203">): at least <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1%20-%20%5Cfrac%7B1%7D%7B3%5E2%7D%20%5Capprox%2088.9%5C%25"> of the data.</li>
-</ul>
-</section>
-<section id="example-1-heavy-tailed-data-household-income" class="level2">
-<h2 class="anchored" data-anchor-id="example-1-heavy-tailed-data-household-income">Example 1: Heavy-Tailed Data (Household Income)</h2>
-<p>Income data are skewed to the right because a few very high earners pull the tail far out, so a Normal distribution fits poorly.</p>
-<p>Suppose a city reports a mean household income of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmu%20=%20%5C$60%7B,%7D000"> with a standard deviation of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csigma%20=%20%5C$15%7B,%7D000">. What is the minimum percentage of households earning between $30,000 and $90,000?</p>
-<ol type="1">
-<li><strong>Find <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk">.</strong> Both boundaries are $30,000 from the mean. Dividing by the standard deviation gives <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk%20=%2030%7B,%7D000%20/%2015%7B,%7D000%20=%202">.</li>
-<li><strong>Apply Chebyshev.</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1%20-%20%5Cfrac%7B1%7D%7B2%5E2%7D%20=%201%20-%200.25%20=%200.75">.</li>
-</ol>
-<p>Without seeing a single tax return, or knowing the shape of the income gap, we can guarantee that <strong>at least 75%</strong> of households earn between $30,000 and $90,000.</p>
-</section>
-<section id="example-2-server-latency-and-sla-guarantees" class="level2">
-<h2 class="anchored" data-anchor-id="example-2-server-latency-and-sla-guarantees">Example 2: Server Latency and SLA Guarantees</h2>
-<p>Software response times often follow irregular patterns with random spikes, yet companies must still sign strict Service Level Agreements (SLAs).</p>
-<p>Suppose an API has a mean response time of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmu%20=%20100"> ms and a standard deviation of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csigma%20=%2020"> ms. A client asks for the worst-case share of requests that take 160 ms or longer (or 40 ms or less).</p>
-<ol type="1">
-<li><strong>Find <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk">.</strong> 160 ms is 60 ms from the mean, and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D60%20/%2020"> gives <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk%20=%203">.</li>
-<li><strong>Apply Chebyshev.</strong> At least <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1%20-%20%5Cfrac%7B1%7D%7B3%5E2%7D%20%5Capprox%2088.9%5C%25"> of requests fall between 40 ms and 160 ms. Conversely, <strong>at most 11.1%</strong> fall outside this range.</li>
-</ol>
-<p>Even if network traffic is erratic, the engineers can promise that no more than 11.1% of requests will breach the 160 ms limit (the bound counts both tails, so it is conservative for the slow side alone).</p>
-</section>
-<section id="chebyshev-vs.-the-normal-distribution" class="level2">
-<h2 class="anchored" data-anchor-id="chebyshev-vs.-the-normal-distribution">Chebyshev vs.&nbsp;the Normal Distribution</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 36%">
-<col style="width: 27%">
-<col style="width: 36%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: center;">Distance from mean (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk">)</th>
-<th style="text-align: right;">Normal distribution (bell curve only)</th>
-<th style="text-align: center;">Chebyshev (any distribution)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">1.5</td>
-<td style="text-align: right;">86.6%</td>
-<td style="text-align: center;">at least 55.6%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: right;">95.4%</td>
-<td style="text-align: center;">at least 75.0%</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">3</td>
-<td style="text-align: right;">99.7%</td>
-<td style="text-align: center;">at least 88.9%</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">4</td>
-<td style="text-align: right;">99.99%</td>
-<td style="text-align: center;">at least 93.8%</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Chebyshev gives a very conservative lower bound. If we know the data are Normal, the Normal distribution gives much tighter estimates.</p>
-</div>
-</div>
-</section>
-<section id="testing-it-in-r" class="level2">
-<h2 class="anchored" data-anchor-id="testing-it-in-r">Testing It in R</h2>
-<p>Let’s test the inequality on three very different shapes: a Normal bell curve, a heavily right-skewed Exponential, and a polarised U-shaped Beta (see the <a href="../posts/u-shaped-probability-distribution.html">U-shaped distribution</a> post). For each, we compute the exact share of data within <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk%20=%202"> standard deviations of the mean. All three should stay above Chebyshev’s 75% minimum.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">123</span>)</span>
-<span id="cb1-2">n <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">100000</span></span>
-<span id="cb1-3"></span>
-<span id="cb1-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Three completely different distribution shapes</span></span>
-<span id="cb1-5">data_normal <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rnorm</span>(n, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">mean =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">50</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">sd =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">10</span>)          <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># bell-shaped</span></span>
-<span id="cb1-6">data_skewed <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rexp</span>(n, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">rate =</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.1</span>)                   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># heavily right-skewed</span></span>
-<span id="cb1-7">data_ushape <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rbeta</span>(n, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">shape1 =</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.5</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">shape2 =</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.5</span>)  <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># U-shaped</span></span>
-<span id="cb1-8"></span>
-<span id="cb1-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># Actual % of data within k standard deviations of the mean</span></span>
-<span id="cb1-10">check_chebyshev <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(data, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">k =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>) {</span>
-<span id="cb1-11">  mu <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mean</span>(data)</span>
-<span id="cb1-12">  sigma <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sd</span>(data)</span>
-<span id="cb1-13">  actual_prop <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mean</span>(data <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&gt;=</span> mu <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> k <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> sigma <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&amp;</span> data <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&lt;=</span> mu <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> k <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> sigma)</span>
-<span id="cb1-14">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(actual_prop <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>)</span>
-<span id="cb1-15">}</span>
-<span id="cb1-16"></span>
-<span id="cb1-17"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cat</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Chebyshev minimum guarantee (k = 2): 75.00%</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">\n</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Chebyshev minimum guarantee (k = 2): 75.00%</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cat</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Normal distribution actual:        "</span>, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">check_chebyshev</span>(data_normal), <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"%</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">\n</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Normal distribution actual:         95.46 %</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cat</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Right-skewed (Exponential) actual: "</span>, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">check_chebyshev</span>(data_skewed), <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"%</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">\n</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Right-skewed (Exponential) actual:  95.08 %</code></pre>
-</div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cat</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"U-shaped (Beta) actual:            "</span>, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">check_chebyshev</span>(data_ushape), <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"%</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">\n</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>U-shaped (Beta) actual:             100 %</code></pre>
-</div>
-</div>
-<p>All three comfortably exceed 75%. The bound is a floor valid for every distribution, not a typical value, so real data usually sit well above it.</p>
-</section>
-<section id="visualizing-the-bounds" class="level2">
-<h2 class="anchored" data-anchor-id="visualizing-the-bounds">Visualizing the Bounds</h2>
-<p>Here are the <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk%20=%202"> boundaries drawn over the skewed data.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(ggplot2)</span>
-<span id="cb9-2"></span>
-<span id="cb9-3">mu_skew <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mean</span>(data_skewed)</span>
-<span id="cb9-4">sd_skew <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sd</span>(data_skewed)</span>
-<span id="cb9-5"></span>
-<span id="cb9-6"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> data_skewed), <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(x)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb9-7">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_histogram</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">bins =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">60</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"steelblue"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"white"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb9-8">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">xintercept =</span> mu_skew, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"blue"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">linewidth =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb9-9">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">xintercept =</span> mu_skew <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> sd_skew,</span>
-<span id="cb9-10">             <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"red"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">linewidth =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"dashed"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb9-11">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coord_cartesian</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">xlim =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">60</span>)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb9-12">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Chebyshev Bounds (k = 2) on Skewed Data"</span>,</span>
-<span id="cb9-13">       <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">subtitle =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Blue: mean. Red dashed: mean ± 2 SD (about 95% of the data lie inside here)"</span>,</span>
-<span id="cb9-14">       <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Value"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Count"</span>)</span></code></pre></div></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/why-chebyshev-inequality-is-great_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Histogram of right-skewed data with a blue line at the mean and red dashed lines two standard deviations either side." width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The lower boundary falls below zero, so only the upper line is visible, yet the guarantee still holds.</p>
-
-
-</section>
-
- ]]></description>
-  <category>Statistics</category>
-  <category>Probability</category>
-  <category>R</category>
-  <guid>https://www.statmania.info/blog/posts/why-chebyshev-inequality-is-great.html</guid>
-  <pubDate>Thu, 12 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/chebyshev-inequality-why-great.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Count Cells with Partial Text Matches in Excel Using COUNTIF</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/spreadshett-countif-partial-match.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/countif-partial-match.svg" class="img-fluid figure-img" alt="Excel worksheet with Product, Category, and Stock columns. Rows containing the substring apple, including Green Apple, Apple Pie, Pineapple, Red Apple, Apple Juice, and Custard Apple, are highlighted, and COUNTIF in D2 returns 6 matching cells."></p>
-<figcaption>Sample Excel product list with partial matches highlighted</figcaption>
-</figure>
-</div>
-<p>Sometimes we need to count cells that contain only <em>part</em> of a text, such as every product with “Apple” in its name. An exact <code>COUNTIF</code> can’t do that, but wildcards can. To count cells that contain a substring <strong>anywhere</strong> inside them, we put the asterisk (<code>*</code>) on both sides of the search text:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1">=COUNTIF(range, "*substring*")</span></code></pre></div></div>
-<p>For example, this formula counts every cell in <code>A2:A10</code> that has “Apple” anywhere in its text (case-insensitive), so “Green Apple”, “Pineapple” and “Apple Pie” all count:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">=COUNTIF(A2:A10, "*Apple*")</span></code></pre></div></div>
-<hr>
-<section id="using-a-cell-reference-as-the-search-term" class="level2">
-<h2 class="anchored" data-anchor-id="using-a-cell-reference-as-the-search-term">Using a Cell Reference as the Search Term</h2>
-<p>If the search text lives in another cell (say <code>B2</code>), we can’t just type <code>*B2*</code>, because Excel would treat that as literal characters. Instead, we <strong>concatenate</strong> the wildcards around the cell reference with the <code>&amp;</code> operator:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1">=COUNTIF(A2:A10, "*" &amp; B2 &amp; "*")</span></code></pre></div></div>
-<p>This builds the pattern <code>"*Apple*"</code> at runtime from whatever is in <code>B2</code>, so changing <code>B2</code> updates the count instantly.</p>
-<hr>
-</section>
-<section id="other-wildcard-patterns" class="level2">
-<h2 class="anchored" data-anchor-id="other-wildcard-patterns">Other Wildcard Patterns</h2>
-<p>Two wildcards do all the work:</p>
-<ul>
-<li><code>*</code> matches any number of characters (including none)</li>
-<li><code>?</code> matches exactly one character</li>
-</ul>
-<p>Here is how we combine them:</p>
-<p><strong>Starts with</strong> a text:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">=COUNTIF(A2:A10, "Apple*")</span></code></pre></div></div>
-<p><strong>Ends with</strong> a text:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb5-1">=COUNTIF(A2:A10, "*Apple")</span></code></pre></div></div>
-<p><strong>One unknown character</strong>, e.g.&nbsp;matches “Jan” and “Jun”:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1">=COUNTIF(A2:A10, "J?n")</span></code></pre></div></div>
-<hr>
-</section>
-<section id="the-same-three-patterns-with-a-reference-cell" class="level2">
-<h2 class="anchored" data-anchor-id="the-same-three-patterns-with-a-reference-cell">The Same Three Patterns with a Reference Cell</h2>
-<p>Suppose the search term is in <code>A3</code> and the data sits in <code>F9:F100</code>. The row is locked with <code>$</code> so the range stays put when we drag the formula down.</p>
-<p><strong>Contains</strong> (anywhere):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb7-1">=COUNTIF(F$9:F$100, "*" &amp; A3 &amp; "*")</span></code></pre></div></div>
-<p><strong>Starts with:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb8-1">=COUNTIF(F$9:F$100, A3 &amp; "*")</span></code></pre></div></div>
-<p><strong>Ends with:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1">=COUNTIF(F$9:F$100, "*" &amp; A3)</span></code></pre></div></div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>In Google Sheets an open-ended range such as <code>F$9:F</code> also works. Excel needs an explicit end row (or a whole column like <code>F:F</code>).</p>
-</div>
-</div>
-<hr>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Tip</span>Handle Empty Search Cells Safely
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>If <code>A3</code> is blank, <code>"*" &amp; A3 &amp; "*"</code> becomes <code>"**"</code>, which matches <strong>every</strong> text cell in the range. We can wrap the formula in an <code>IF</code> so it returns <code>0</code> when the criteria cell is empty:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb10-1">=IF(A3="", 0, COUNTIF(F$9:F$100, "*" &amp; A3 &amp; "*"))</span></code></pre></div></div>
-<p>Testing <code>A3=""</code> is safer than <code>ISBLANK(A3)</code>, because it also catches cells that hold an empty string returned by another formula.</p>
-</div>
-</div>
-<hr>
-</section>
-<section id="searching-for-a-literal-or" class="level2">
-<h2 class="anchored" data-anchor-id="searching-for-a-literal-or">Searching for a Literal <code>*</code> or <code>?</code></h2>
-<p>Since <code>*</code> and <code>?</code> are wildcards, searching for them as ordinary characters needs a tilde (<code>~</code>) in front. This counts cells containing a real question mark:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb11-1">=COUNTIF(A2:A10, "*~?*")</span></code></pre></div></div>
-<hr>
-</section>
-<section id="quick-reference" class="level2">
-<h2 class="anchored" data-anchor-id="quick-reference">Quick Reference</h2>
-<ul>
-<li><code>COUNTIF</code> is <strong>case-insensitive</strong></li>
-<li>Wildcards only match <strong>text</strong>; numbers stored as numbers are not counted by <code>"*5*"</code></li>
-<li>Use <code>$</code> to lock the range (<code>F$9:F$100</code>) when dragging the formula down</li>
-<li>For several conditions at once, use <code>COUNTIFS</code> with the same wildcard logic</li>
-</ul>
-<hr>
-</section>
-<section id="further-reading" class="level2">
-<h2 class="anchored" data-anchor-id="further-reading">Further Reading</h2>
-<ul>
-<li><a href="https://support.microsoft.com/en-us/office/countif-function-e0de10c6-f885-4e71-abb4-1f464816df34">Microsoft: COUNTIF function</a></li>
-<li><a href="https://www.ablebits.com/office-addins-blog/excel-count-cells-with-specific-text/">Ablebits: COUNTIF with partial match</a></li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Excel</category>
-  <category>Tutorial</category>
-  <guid>https://www.statmania.info/blog/posts/spreadshett-countif-partial-match.html</guid>
-  <pubDate>Fri, 06 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/countif-partial-match.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>The Statistical Father: How a Bell Curve Settled Paternity Disputes</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/statistical-father-gestation.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/statistical-father-gestation.svg" class="img-fluid figure-img" alt="Bell curve of pregnancy length centred on 280 days. The 349-day Hadlum case and the 360-day mark (mean plus three standard deviations) lie far out in the right tail."></p>
-<figcaption>A bell curve of pregnancy length with the 349-day case and the 360-day mark</figcaption>
-</figure>
-</div>
-<p><em>This post is an English retelling, with additions, of the Bengali article <a href="https://bnstatmania.blogspot.com/2017/09/statistical-father.html">“পরিসংখ্যানিক পিতা!”</a> by Dr.&nbsp;Rahmatullah Imon, shared on the earlier Stat Mania blog with his permission. The case details and the study figures below come from Dr.&nbsp;Imon’s account unless another source is named.</em></p>
-<p>Before DNA tests existed, a court that doubted a child’s father had very little to go on. One of the most striking answers came from statistics: if a pregnancy lasted <em>too</em> long, the husband could not be the father. But how long is too long? A bell curve helped answer that.</p>
-<hr>
-<section id="a-baby-born-349-days-later" class="level2">
-<h2 class="anchored" data-anchor-id="a-baby-born-349-days-later">A Baby Born 349 Days Later</h2>
-<p>In the late 1940s a British soldier, Major Hadlum, returned from the war to find that his wife had given birth to a child. Counting from the day he left, the baby arrived <strong>349 days</strong> later. A normal pregnancy lasts about <strong>280 days</strong> (40 weeks), so Hadlum suspected his wife had been unfaithful and petitioned for divorce on that ground.</p>
-<p>The court held that such a long pregnancy was unusual but <strong>possible</strong>, so adultery was not proven. This was <em>Hadlum v Hadlum</em>, decided in 1948 and upheld on appeal in 1949.</p>
-</section>
-<section id="why-a-single-number-is-not-enough" class="level2">
-<h2 class="anchored" data-anchor-id="why-a-single-number-is-not-enough">Why a Single Number Is Not Enough</h2>
-<p>Other cases followed with gaps of around 340 and 360 days, and the judges had no agreed way to decide them. “Impossible” is a strong word for a biological process, since gestation length varies from one pregnancy to the next. What the courts needed was a <strong>cut-off</strong>, a point beyond which an outcome is so unlikely that we treat it as an <em>outlier</em>.</p>
-</section>
-<section id="the-bell-curve-draws-the-line" class="level2">
-<h2 class="anchored" data-anchor-id="the-bell-curve-draws-the-line">The Bell Curve Draws the Line</h2>
-<p>Gestation length is well described by a normal distribution centred near 280 days. The empirical rule says that about <strong>99.7%</strong> of values lie within three standard deviations of the mean. Dr.&nbsp;Imon reports a large British study of more than 13,000 pregnancies that supported this shape, and that applying “mean + 3 SD” put the upper limit at roughly <strong>360 days</strong>. (We could not independently confirm the details of that study, so treat its numbers as Dr.&nbsp;Imon’s account.)</p>
-<p>Working backwards from the 360-day limit gives a standard deviation of about 27 days. We can check the arithmetic in R:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">m <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">280</span></span>
-<span id="cb1-2">s <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">80</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>                      <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># (360 - 280) / 3, about 26.7 days</span></span>
-<span id="cb1-3"></span>
-<span id="cb1-4"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">pnorm</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">349</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">360</span>), m, s, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">lower.tail =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">FALSE</span>)</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">[1] 0.00483 0.00135</span></code></pre></div></div>
-<p>So under this model, only about <strong>0.5%</strong> of pregnancies run past 349 days, and about <strong>0.14%</strong> past 360. Hadlum’s case sat at 2.6 standard deviations above the mean, rare but not impossible, while 360 days sits exactly at 3.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The model is a simplification. Modern studies find that natural gestation varies more widely than the 280-day textbook figure suggests, and the distribution is not perfectly symmetric. The curve above is illustrative, not a medical reference.</p>
-</div>
-</div>
-</section>
-<section id="the-court-draws-a-line" class="level2">
-<h2 class="anchored" data-anchor-id="the-court-draws-a-line">The Court Draws a Line</h2>
-<p>In <em>Preston-Jones v Preston-Jones</em>, a husband had been abroad for about six months, and his wife’s child was born roughly <strong>360 days</strong> after the last time they could have met. The trial judge refused the divorce, but the House of Lords, in a decision of December 1950 (reported in 1951), directed that the husband’s petition be allowed. One judge in the case had argued that a court should not accept such a pregnancy as possible without direct medical evidence.</p>
-<p>It is common to read this as a rule that any child born within 360 days must be the husband’s. That is a simplification: the Lords decided one case on its evidence, and the 360-day figure became a practical benchmark rather than a statute. Even so, the idea behind it is a lesson in statistics. A <strong>“three-sigma” limit</strong> turned a vague legal question into a measurable one, and fathers in such cases were sometimes called “statistical fathers”.</p>
-</section>
-<section id="what-we-can-take-from-this" class="level2">
-<h2 class="anchored" data-anchor-id="what-we-can-take-from-this">What We Can Take from This</h2>
-<ul>
-<li><strong>Outliers are judged against a distribution.</strong> A value of 349 days means little until we know the mean and spread of the data.</li>
-<li><strong>The three-sigma rule is a convention.</strong> Moving the cut-off to 2.5 or 4 standard deviations changes who is classed as an outlier.</li>
-<li><strong>Rare is not impossible.</strong> A statistical limit measures how surprising a value is, which is different from proving what happened in one real case.</li>
-</ul>
-<hr>
-</section>
-<section id="references-and-further-reading" class="level2">
-<h2 class="anchored" data-anchor-id="references-and-further-reading">References and Further Reading</h2>
-<ul>
-<li>Imon, R. (2017). <a href="https://bnstatmania.blogspot.com/2017/09/statistical-father.html">পরিসংখ্যানিক পিতা! (Statistical Father!)</a>. Stat Mania (Bengali), 16 September 2017. The main source for this post.</li>
-<li>McKenzie, D. (2014). <a href="https://deanmckenzieconsulting.com/2014/02/09/statistical-outliers-1-baldness-and-long-gestations/">Statistical outliers: of baldness and long gestations</a>. Discusses <em>Hadlum v Hadlum</em> and the 360-day limit.</li>
-<li><a href="https://vlex.co.uk/vid/preston-jones-v-preston-792875057"><em>Preston-Jones v Preston-Jones</em></a>, House of Lords, 14 December 1950; reported at [1951] AC 391.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Statistics</category>
-  <category>History</category>
-  <guid>https://www.statmania.info/blog/posts/statistical-father-gestation.html</guid>
-  <pubDate>Fri, 06 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/statistical-father-gestation.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
