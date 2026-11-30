@@ -1,0 +1,394 @@
+\documentclass[10pt]{exam}
+%\documentclass[11pt,a4paper]{exam}
+\usepackage{amsmath,amsthm,amsfonts,amssymb,dsfont}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{ifthen}
+\usepackage{array}
+\usepackage{geometry}
+\geometry{
+legalpaper, total={177.8mm, 290mm},left=10mm, right=10mm,
+top=7mm, bottom=10mm,
+}
+\usepackage{enumerate}% http://ctan.org/pkg/enumerate
+\usepackage{multicol}
+\usepackage{hhline}
+\usepackage[table]{xcolor}
+
+
+% Accumulate the answers. Unmodified from Phil Hirschorn's answer
+% https://tex.stackexchange.com/questions/15350/showing-solutions-of-the-questions-separately/15353
+\newbox\allanswers
+\setbox\allanswers=\vbox{}
+
+\newenvironment{answer}
+{%
+    \global\setbox\allanswers=\vbox\bgroup
+    \unvbox\allanswers
+}%
+{%
+    \bigbreak
+    \egroup
+}
+
+\newcommand{\showallanswers}{\par\unvbox\allanswers}
+% End Phil's answer
+
+
+% Is there a better way?
+\newcommand*{\getanswer}[5]{%
+    \ifthenelse{\equal{#5}{a}}
+    {\begin{answer}\thequestion. (a)~#1\end{answer}}
+    {\ifthenelse{\equal{#5}{b}}
+        {\begin{answer}\thequestion. (b)~#2\end{answer}}
+        {\ifthenelse{\equal{#5}{c}}
+            {\begin{answer}\thequestion. (c)~#3\end{answer}}
+            {\ifthenelse{\equal{#5}{d}}
+                {\begin{answer}\thequestion. (d)~#4\end{answer}}
+                {\begin{answer}\textbf{\thequestion. (#5)~Invalid answer choice.}\end{answer}}}}}
+}
+
+\setlength\parindent{0pt}
+%usage \choice{ }{ }{ }{ }
+%(A)(B)(C)(D)
+\newcommand{\fourch}[5]{
+    \par\nobreak
+    \begin{tabular}{*{4}{@{}p{0.24\linewidth}}}
+        (a)~#1 & (b)~#2 & (c)~#3 & (d)~#4
+    \end{tabular}
+    \getanswer{#1}{#2}{#3}{#4}{#5}
+}
+
+%(A)(B)
+%(C)(D)
+\newcommand{\twoch}[5]{
+    \par\nobreak
+    \begin{tabular}{*{2}{@{}p{0.48\linewidth}}}
+        (a)~#1 & (b)~#2
+    \end{tabular}
+    \par\nobreak
+    \begin{tabular}{*{2}{@{}p{0.48\linewidth}}}
+        (c)~#3 & (d)~#4
+    \end{tabular}
+    \getanswer{#1}{#2}{#3}{#4}{#5}
+}
+
+%(A)
+%(B)
+%(C)
+%(D)
+\newcommand{\onech}[5]{
+    \par\nobreak
+    (a)~#1 \par\nobreak (b)~#2 \par\nobreak (c)~#3 \par\nobreak (d)~#4
+    \getanswer{#1}{#2}{#3}{#4}{#5}
+}
+
+\newlength\widthcha
+\newlength\widthchb
+\newlength\widthchc
+\newlength\widthchd
+\newlength\widthch
+\newlength\tabmaxwidth
+
+\setlength\tabmaxwidth{0.96\textwidth}
+\newlength\fourthtabwidth
+\setlength\fourthtabwidth{0.25\textwidth}
+\newlength\halftabwidth
+\setlength\halftabwidth{0.5\textwidth}
+
+\newcommand{\choice}[5]{%
+\setlength\fourthtabwidth{0.23\linewidth}\setlength\halftabwidth{0.47\linewidth}%
+\settowidth\widthcha{AM.#1}\setlength{\widthch}{\widthcha}%
+\settowidth\widthchb{BM.#2}%
+\ifdim\widthch<\widthchb\relax\setlength{\widthch}{\widthchb}\fi%
+    \settowidth\widthchb{CM.#3}%
+\ifdim\widthch<\widthchb\relax\setlength{\widthch}{\widthchb}\fi%
+    \settowidth\widthchb{DM.#4}%
+\ifdim\widthch<\widthchb\relax\setlength{\widthch}{\widthchb}\fi%
+
+% These if statements were bypassing the \onech option.
+% \ifdim\widthch<\fourthtabwidth
+%     \fourch{#1}{#2}{#3}{#4}{#5}
+% \else\ifdim\widthch<\halftabwidth
+% \ifdim\widthch>\fourthtabwidth
+%     \twoch{#1}{#2}{#3}{#4}{#5}
+% \else
+%      \onech{#1}{#2}{#3}{#4}{#5}
+%  \fi\fi\fi}
+
+% Allows for the \onech option.
+\ifdim\widthch>\halftabwidth
+    \onech{#1}{#2}{#3}{#4}{#5}
+\else\ifdim\widthch<\halftabwidth
+\ifdim\widthch>\fourthtabwidth
+    \twoch{#1}{#2}{#3}{#4}{#5}
+\else
+    \fourch{#1}{#2}{#3}{#4}{#5}
+\fi\fi\fi}
+
+% Start a new page unless at least #1 of space is left on this one
+\newcommand{\keeptogether}[1]{\par
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax \vfil\break\fi}
+
+% Header and instructions
+\newcommand{\examheader}{%
+% ---------- Header ----------
+\noindent
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|p{12mm}|}
+\hline
+Q/Setter & \\ \hline
+H/Dept /Moderator & \\ \hline
+\end{tabular}
+\end{minipage}%
+\begin{minipage}[t]{0.37\textwidth}
+\vspace{0pt}
+\raggedright
+Mymensingh Girls' Cadet College\par
+Pre-Test Exam-2026\par
+Subject-Statistics Second Paper\par
+Class- XII\par
+\end{minipage}%
+\begin{minipage}[t]{0.29\textwidth}
+\vspace{0pt}
+\raggedleft
+\setlength{\fboxsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\fbox{\begin{tabular}{@{}l@{\hspace{6pt}}r@{}}
+Subject Code &
+\begin{tabular}{|c|c|c|}
+\hline 1 & 3 & 0 \\ \hline
+\end{tabular}
+\end{tabular}}\par
+\end{minipage}
+
+\smallskip
+\noindent\textbf{Time 25 minutes}\hfill\textbf{Marks 25}\par\smallskip
+
+\hrule
+\setstretch{0.8}
+\begin{center}
+[N.B. -- Answer all the questions. Each question carries ONE mark. Block fully, with a black ball-point pen, the circle of the letter that stands for the correct/best answer in the ``Answer sheet'' for the Multiple Choice Questions Examination.]\\
+
+  
+  \textbf{Candidates are asked not to leave any mark or spot on the question paper.}
+\end{center}
+}
+
+% Two-column layout
+\setlength\columnsep{7mm}
+\setlength\columnseprule{0.4pt}
+\setlength\multicolsep{3pt}
+
+\begin{document}
+
+\examheader
+\begin{multicols}{2}
+\raggedcolumns
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+
+\question \textbf{One card is drawn from a pack. Getting a king and getting a queen are --}
+\choice{Mutually exclusive}{Exhaustive}{Independent}{Certain}{a}
+
+\question \textbf{Two balls are drawn from 7 red and 5 black balls. What is the probability of different colours?}
+\choice{$\frac{31}{66}$}{$\frac{35}{66}$}{$\frac{35}{132}$}{$\frac{7}{12}$}{b}
+
+\question \textbf{For two mutually exclusive events $A$ and $B$ --}
+\par\nobreak
+i. $A \cap B = \emptyset$ \\
+ii. $P(A \cup B) = P(A) + P(B)$ \\
+iii. $P(A \cap B) = P(A) \cdot P(B)$
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{a}
+
+\end{questions}
+
+% Situation Set Starts (one unbreakable box)
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Answer the next TWO questions based on the following information}
+
+Rafi can solve 80\% and Mim 50\% of the problems in a book, independently. A problem is chosen at random.
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{3}
+
+\question \textbf{What is the probability that both solve it?}
+\choice{0.10}{0.40}{0.50}{0.90}{b}
+
+\question \textbf{What is the probability that it is solved?}
+\choice{0.10}{0.40}{0.50}{0.90}{d}
+\end{questions}
+\end{minipage}\par
+% Situation Set Ends
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{5}
+
+\question \textbf{For a probability density function $f(x)$ --}
+\par\nobreak
+i. $P(X=a) = f(a)$ \\
+ii. $f(x) \ge 0$ \\
+iii. $\int_{-\infty}^{\infty} f(x)\,dx = 1$
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{c}
+
+\question \textbf{If $f(x) = cx^3$, $0 \le x \le 2$, is a pdf, what is $c$?}
+\choice{$\frac12$}{$\frac18$}{$\frac1{16}$}{$\frac14$}{d}
+
+\end{questions}
+
+% Situation Set Starts (one unbreakable box)
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Answer the next TWO questions based on the following information}
+
+\begin{center}
+\begin{tabular}{c|ccccc}
+$x$ & $-1$ & 0 & 1 & 2 & 3 \\ \hline
+$P(x)$ & $k$ & $2k$ & $3k$ & $3k$ & 0.1
+\end{tabular}
+\end{center}
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{7}
+
+\question \textbf{What is the value of $k$?}
+\choice{0.01}{0.1}{0.2}{0.9}{b}
+
+\question \textbf{What is the value of $P(X<2)$?}
+\choice{0.3}{0.4}{0.6}{0.9}{c}
+\end{questions}
+\end{minipage}\par
+% Situation Set Ends
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{9}
+
+\question \textbf{If $V(X) = 3$, what is $V(5-2X)$?}
+\choice{$-6$}{1}{7}{12}{d}
+
+\question \textbf{If $E(X) = 3$, then $E(10-3X) = $ ?}
+\choice{1}{7}{19}{$-9$}{a}
+
+\end{questions}
+
+% Situation Set Starts (one unbreakable box)
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Answer the next TWO questions based on the following information}
+
+\begin{center}
+\begin{tabular}{c|ccc}
+$x$ & 0 & 2 & 5 \\ \hline
+$P(x)$ & 0.3 & 0.5 & 0.2
+\end{tabular}
+\end{center}
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{11}
+
+\question \textbf{What is $E(X)$?}
+\choice{1.5}{2.0}{2.3}{3.0}{b}
+
+\question \textbf{What is $V(X)$?}
+\choice{3}{7}{5}{9}{a}
+\end{questions}
+\end{minipage}\par
+% Situation Set Ends
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{13}
+
+\question \textbf{If $p = 0.8$ in a binomial distribution, the distribution is --}
+\choice{Symmetric}{Positively skewed}{Negatively skewed}{Uniform}{c}
+
+\end{questions}
+
+% Situation Set Starts (one unbreakable box)
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Answer the next TWO questions based on the following information}
+
+The parameters of a binomial variate $X$ are $n = 6$ and $p = 0.4$.
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{14}
+
+\question \textbf{What is the variance of $X$?}
+\choice{1.44}{2.40}{1.20}{3.60}{a}
+
+\question \textbf{What is $P(X \ge 1)$?}
+\choice{0.0467}{0.7667}{0.9533}{1.0000}{c}
+\end{questions}
+\end{minipage}\par
+% Situation Set Ends
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{16}
+
+\question \textbf{In a binomial distribution --}
+\par\nobreak
+i. the mean is $np$ \\
+ii. the variance is greater than the mean \\
+iii. the number of trials is fixed
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{For a Poisson variate $X$, if $P(3) = P(4)$, what is the standard deviation?}
+\choice{4}{3}{16}{2}{d}
+
+\question \textbf{On average, 1 in 500 blades made by a factory is defective. What is the probability that a lot of 1000 blades has exactly 3 defective blades?}
+\choice{0.090}{0.135}{0.180}{0.271}{c}
+
+\question \textbf{For a Poisson variate with mean 9 --}
+\par\nobreak
+i. the variance is 9 \\
+ii. the standard deviation is 3 \\
+iii. $E(X^2) = 81$
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{a}
+
+\question \textbf{If $X$ is a normal variate with mean $\mu$, what is $P(X \le \mu)$?}
+\choice{0}{0.25}{0.5}{1}{c}
+
+\question \textbf{At which value of $x$ is the normal probability density function maximum?}
+\choice{$x=0$}{$x=\mu$}{$x=\sigma$}{$x=\sigma^2$}{b}
+
+\question \textbf{A normal variate $X$ has mean 50 and standard deviation 5. What is $P(40 < X < 60)$?}
+\choice{0.6827}{0.8664}{0.9545}{0.9973}{c}
+
+\question \textbf{A town of 4,00,000 people recorded 7200 live births in a year. What is the Crude Birth Rate per 1000 people?}
+\choice{12}{15}{16}{18}{d}
+
+\question \textbf{If the Net Reproduction Rate (NRR) of a country is 1.2, its population is --}
+\choice{Decreasing}{Stationary}{Increasing}{Zero}{c}
+
+\end{questions}
+\end{multicols}
+
+\begin{center}
+``The only thing that's certain is uncertainty.''\\
+-- John Allen Paulos
+
+\smallskip
+--AAM--
+\end{center}
+
+\end{document}
