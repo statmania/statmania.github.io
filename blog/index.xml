@@ -12,6 +12,220 @@
 <generator>quarto-1.9.38</generator>
 <lastBuildDate>Mon, 30 Nov 2026 18:00:00 GMT</lastBuildDate>
 <item>
+  <title>Cosine Similarity vs Euclidean Distance</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/cosine-similarity-vs-euclidean-distance.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/cosine-similarity-vs-euclidean-distance.svg" class="img-fluid figure-img" alt="Vectors u (2, 1) and v (20, 10) on the same line, 20.12 apart, with cosine similarity 1. Vector w (0, 2) is 2.24 from u, with cosine similarity 0.45."></p>
+<figcaption>The same three vectors give different answers: v is far from u but points the same way.</figcaption>
+</figure>
+</div>
+<p><strong>Cosine similarity</strong> looks at the <strong>angle</strong> between two vectors. <strong>Euclidean distance</strong> measures the <strong>straight-line distance</strong> between their end points. The first ignores the length of the vectors, while the second depends on it.</p>
+<section id="the-two-formulas" class="level2">
+<h2 class="anchored" data-anchor-id="the-two-formulas">The two formulas</h2>
+<p>For two non-zero vectors <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmathbf%7Bu%7D"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmathbf%7Bv%7D"> with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> entries, cosine similarity is:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ccos%5Ctheta%20=%0A%5Cfrac%7B%5Cmathbf%7Bu%7D%20%5Ccdot%20%5Cmathbf%7Bv%7D%7D%0A%20%20%20%20%20%7B%5ClVert%20%5Cmathbf%7Bu%7D%20%5CrVert%20%5C,%20%5ClVert%20%5Cmathbf%7Bv%7D%20%5CrVert%7D%0A"></p>
+<p>Euclidean distance is:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ad(%5Cmathbf%7Bu%7D,%20%5Cmathbf%7Bv%7D)%20=%0A%5Csqrt%7B%5Csum_%7Bi=1%7D%5E%7Bn%7D%20(u_i%20-%20v_i)%5E2%7D%0A"></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>They run in opposite directions. A <strong>higher</strong> cosine means more similar (1 is the same direction), while a <strong>higher</strong> distance means more different (0 is the same point).</p>
+</div>
+</div>
+</section>
+<section id="side-by-side" class="level2">
+<h2 class="anchored" data-anchor-id="side-by-side">Side by side</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Cosine similarity</th>
+<th style="text-align: left;">Euclidean distance</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Captures</strong></td>
+<td style="text-align: left;">Direction, relative proportions</td>
+<td style="text-align: left;">Absolute differences</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Rescaling one vector by a positive number</strong></td>
+<td style="text-align: left;">No effect</td>
+<td style="text-align: left;">Usually changes it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Range</strong></td>
+<td style="text-align: left;">−1 to 1 (0 to 1 if no entry is negative)</td>
+<td style="text-align: left;">0 upwards</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Zero vector</strong></td>
+<td style="text-align: left;">Undefined</td>
+<td style="text-align: left;">No problem</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-1-document-length" class="level2">
+<h2 class="anchored" data-anchor-id="example-1-document-length">Example 1: document length</h2>
+<p>We count the words <em>probability</em> and <em>sampling</em> in three texts:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Text</th>
+<th style="text-align: center;">probability</th>
+<th style="text-align: center;">sampling</th>
+<th style="text-align: center;">Vector</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A: short introduction</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmathbf%7Bu%7D%20=%20(2,%201)"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B: long chapter</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmathbf%7Bv%7D%20=%20(20,%2010)"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C: note with another focus</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmathbf%7Bw%7D%20=%20(0,%202)"></td>
+</tr>
+</tbody>
+</table>
+<p>A and B use the words in the same 2 : 1 ratio; B is just ten times longer.</p>
+<p><strong>Cosine similarity:</strong></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0A%5Ccos(%5Cmathbf%7Bu%7D,%20%5Cmathbf%7Bv%7D)%0A%20%20&amp;=%20%5Cfrac%7B2(20)%20+%201(10)%7D%7B%5Csqrt%7B5%7D%5C,%5Csqrt%7B500%7D%7D%0A%20%20%20=%20%5Cfrac%7B50%7D%7B50%7D%20=%201%20%5C%5C%5B6pt%5D%0A%5Ccos(%5Cmathbf%7Bu%7D,%20%5Cmathbf%7Bw%7D)%0A%20%20&amp;=%20%5Cfrac%7B2(0)%20+%201(2)%7D%7B%5Csqrt%7B5%7D%5C,%5Csqrt%7B4%7D%7D%0A%20%20%20%5Capprox%200.447%0A%5Cend%7Baligned%7D%0A"></p>
+<p><strong>Euclidean distance:</strong></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0Ad(%5Cmathbf%7Bu%7D,%20%5Cmathbf%7Bv%7D)%0A%20%20&amp;=%20%5Csqrt%7B(2-20)%5E2%20+%20(1-10)%5E2%7D%20%5C%5C%0A%20%20&amp;=%20%5Csqrt%7B405%7D%20%5Capprox%2020.12%20%5C%5C%5B6pt%5D%0Ad(%5Cmathbf%7Bu%7D,%20%5Cmathbf%7Bw%7D)%0A%20%20&amp;=%20%5Csqrt%7B(2-0)%5E2%20+%20(1-2)%5E2%7D%20%5C%5C%0A%20%20&amp;=%20%5Csqrt%7B5%7D%20%5Capprox%202.24%0A%5Cend%7Baligned%7D%0A"></p>
+<p>By distance, A is <strong>nine times closer</strong> to C than to B. Cosine similarity gives the sensible answer here: A and B are about the same thing.</p>
+</section>
+<section id="example-2-physical-measurements" class="level2">
+<h2 class="anchored" data-anchor-id="example-2-physical-measurements">Example 2: physical measurements</h2>
+<p>Now we compare three patients by systolic blood pressure (mmHg) and fasting glucose (mg/dL):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Patient</th>
+<th style="text-align: center;">Pressure</th>
+<th style="text-align: center;">Glucose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">P1: baseline</td>
+<td style="text-align: center;">110</td>
+<td style="text-align: center;">85</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">P2: both very high</td>
+<td style="text-align: center;">220</td>
+<td style="text-align: center;">170</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">P3: pressure slightly higher</td>
+<td style="text-align: center;">125</td>
+<td style="text-align: center;">85</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cosine similarity:</strong></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0A%5Ccos(%5Cmathbf%7Bp%7D_1,%20%5Cmathbf%7Bp%7D_2)%20&amp;=%201%20%5C%5C%0A%5Ccos(%5Cmathbf%7Bp%7D_1,%20%5Cmathbf%7Bp%7D_3)%20&amp;%5Capprox%200.998%0A%5Cend%7Baligned%7D%0A"></p>
+<p><strong>Euclidean distance:</strong></p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0Ad(%5Cmathbf%7Bp%7D_1,%20%5Cmathbf%7Bp%7D_2)%0A%20%20&amp;=%20%5Csqrt%7B110%5E2%20+%2085%5E2%7D%20%5Capprox%20139.01%20%5C%5C%0Ad(%5Cmathbf%7Bp%7D_1,%20%5Cmathbf%7Bp%7D_3)%0A%20%20&amp;=%20%5Csqrt%7B15%5E2%20+%200%5E2%7D%20=%2015%0A%5Cend%7Baligned%7D%0A"></p>
+<p>Since <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmathbf%7Bp%7D_2%20=%202%5Cmathbf%7Bp%7D_1">, cosine similarity treats a dangerous reading as identical to the baseline. Euclidean distance correctly puts P3 near P1 and P2 far away.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Euclidean distance depends on the units. With age in years and income in dollars, income would dominate. We usually <strong>standardise</strong> the features first (subtract the mean, then divide by the standard deviation).</p>
+</div>
+</div>
+</section>
+<section id="the-link-between-them" class="level2">
+<h2 class="anchored" data-anchor-id="the-link-between-them">The link between them</h2>
+<p>Suppose both vectors are scaled to length 1. Then:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ad%5E2%20=%202%5C,(1%20-%20%5Ccos%5Ctheta)%0A"></p>
+<p>A smaller distance now always means a larger cosine, so both measures <strong>rank neighbours in the same order</strong>.</p>
+</section>
+<section id="what-about-many-dimensions" class="level2">
+<h2 class="anchored" data-anchor-id="what-about-many-dimensions">What about many dimensions?</h2>
+<p>With many features, we meet the <strong>curse of dimensionality</strong>. For random data, most pairs of points end up at similar Euclidean distances, and most pairs of vectors are nearly at right angles, so their cosines are close to 0. Switching to cosine similarity is therefore not a cure by itself. Real data with some structure can still be compared usefully.</p>
+</section>
+<section id="choosing-quickly" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-quickly">Choosing quickly</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Rule of thumb
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Use <strong>cosine similarity</strong> when size is <strong>noise</strong> and proportions matter: word counts, TF-IDF scores, many text embeddings, user preferences.</li>
+<li>Use <strong>Euclidean distance</strong> when size is <strong>information</strong> and the units are comparable: map coordinates, sensor readings, physical measurements, standardised tables (as in <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dk">-means clustering).</li>
+</ul>
+</div>
+</div>
+<p>For data that is just presence or absence, see <a href="../posts/jaccard-vs-cosine-similarity.html">Jaccard vs cosine similarity</a>.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Manning, C. D., Raghavan, P. and Schütze, H. (2008). <em>Introduction to Information Retrieval</em>. Cambridge University Press. <a href="https://nlp.stanford.edu/IR-book/html/htmledition/dot-products-1.html">Dot products</a>.</li>
+<li>Leskovec, J., Rajaraman, A. and Ullman, J. D. (2020). <em>Mining of Massive Datasets</em> (3rd ed.). Cambridge University Press. <a href="https://doi.org/10.1017/9781108684163">doi:10.1017/9781108684163</a>. Archived copies: <a href="https://web.archive.org/web/20241231004131/http://infolab.stanford.edu/~ullman/mmds/ch3.pdf">Section 3.5, distance measures</a> and <a href="https://web.archive.org/web/20241114232407/http://infolab.stanford.edu/~ullman/mmds/ch7.pdf">Section 7.1.3, the curse of dimensionality</a>.</li>
+<li><a href="https://scikit-learn.org/stable/modules/preprocessing.html">Preprocessing data: standardisation</a>, scikit-learn documentation.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Statistics</category>
+  <category>Programming</category>
+  <category>Explainer</category>
+  <guid>https://www.statmania.info/blog/posts/cosine-similarity-vs-euclidean-distance.html</guid>
+  <pubDate>Mon, 30 Nov 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/cosine-similarity-vs-euclidean-distance.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
   <title>Jaccard Similarity Explained with Examples</title>
   <dc:creator>Abdullah Al Mahmud</dc:creator>
   <link>https://www.statmania.info/blog/posts/jaccard-similarity.html</link>
@@ -726,6 +940,380 @@ Note
   <guid>https://www.statmania.info/blog/posts/probabilistic-mechanics-of-locality-sensitive-hashing.html</guid>
   <pubDate>Mon, 30 Nov 2026 18:00:00 GMT</pubDate>
   <media:content url="https://www.statmania.info/blog/img/lsh-2.png" medium="image" type="image/png" height="97" width="144"/>
+</item>
+<item>
+  <title>Why Standardising Data Matters, with Examples</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/why-standardising-matters.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/why-standardising-matters.svg" class="img-fluid figure-img" alt="Bar chart of distances from customer A. In raw units B is at 501 and C at 2000. After standardising, B is at 3.50 and C at 0.41."></p>
+<figcaption>Standardising can change the answer: with similarity measured by Euclidean distance, customer C, not B, is the one most like A.</figcaption>
+</figure>
+</div>
+<p>Many methods compare variables by the <strong>size of their numbers</strong>. A variable measured in thousands can then outweigh one measured in tens, even if it matters no more. <strong>Standardising</strong> puts the variables on a common scale.</p>
+<section id="what-standardising-does" class="level2">
+<h2 class="anchored" data-anchor-id="what-standardising-does">What standardising does</h2>
+<p>We subtract the mean and divide by the standard deviation:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Az%20=%20%5Cfrac%7Bx%20-%20%5Cbar%7Bx%7D%7D%7Bs%7D%0A"></p>
+<p>The result, the <a href="../posts/z-score.html">z-score</a>, has <strong>mean 0 and standard deviation 1</strong>. It has no units, and it tells us how many standard deviations a value lies from the mean. The shape of the distribution stays the same, so skewed data remains skewed.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">x <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">70</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">80</span>)</span>
+<span id="cb1-2">z <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> (x <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">mean</span>(x)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sd</span>(x)   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># same as scale(x)</span></span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(z, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">[1] -1.265 -0.632  0.000  0.632  1.265</span></code></pre></div></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> statistics <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> mean, stdev</span>
+<span id="cb3-2"></span>
+<span id="cb3-3">x <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">40</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">60</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">70</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">80</span>]</span>
+<span id="cb3-4">m, s <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> mean(x), stdev(x)       <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># sample SD, as in R</span></span>
+<span id="cb3-5">z <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> [<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">round</span>((v <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> m) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> s, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>) <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> v <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> x]</span>
+<span id="cb3-6"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(z)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">[-1.265, -0.632, 0.0, 0.632, 1.265]</span></code></pre></div></div>
+</div>
+</div>
+</div>
+</section>
+<section id="example-1-which-customer-is-most-similar" class="level2">
+<h2 class="anchored" data-anchor-id="example-1-which-customer-is-most-similar">Example 1: which customer is most similar?</h2>
+<p>A shop wants to know whether customer B or C is more like customer A:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Customer</th>
+<th style="text-align: center;">Age (years)</th>
+<th style="text-align: center;">Monthly income</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">50,000</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">50,500</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">52,000</td>
+</tr>
+</tbody>
+</table>
+<p>C is almost the same age as A, while B is 35 years older. Now we compute the <a href="../posts/cosine-similarity-vs-euclidean-distance.html">Euclidean distance</a> in raw units:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0Ad(A,%20B)%20&amp;=%20%5Csqrt%7B35%5E2%20+%20500%5E2%7D%20%5Capprox%20501%20%5C%5C%0Ad(A,%20C)%20&amp;=%20%5Csqrt%7B1%5E2%20+%202000%5E2%7D%20%5Capprox%202000%0A%5Cend%7Baligned%7D%0A"></p>
+<p>B appears four times closer. The age gap hardly counts, <strong>because income has much larger numbers.</strong></p>
+<p><strong>Now we standardise.</strong> Suppose that among all customers the standard deviation is 10 years for age and 5,000 for income. We divide each difference by its standard deviation. The means cancel when we subtract, so we do not need them.</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0Ad(A,%20B)%20&amp;=%20%5Csqrt%7B3.5%5E2%20+%200.1%5E2%7D%20%5Capprox%203.50%20%5C%5C%0Ad(A,%20C)%20&amp;=%20%5Csqrt%7B0.1%5E2%20+%200.4%5E2%7D%20%5Capprox%200.41%0A%5Cend%7Baligned%7D%0A"></p>
+<p>C is now much closer, which matches what we see in the table.</p>
+</section>
+<section id="example-2-the-units-should-not-decide" class="level2">
+<h2 class="anchored" data-anchor-id="example-2-the-units-should-not-decide">Example 2: the units should not decide</h2>
+<p>Without standardising, merely recording income in <strong>thousands</strong> changes the answer. This means we <strong>divide</strong> each income by 1,000:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Customer</th>
+<th style="text-align: center;">Age</th>
+<th style="text-align: center;">Income</th>
+<th style="text-align: center;">Income in thousands</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">25</td>
+<td style="text-align: center;">50,000</td>
+<td style="text-align: center;">50</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">B</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">50,500</td>
+<td style="text-align: center;">50.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">52,000</td>
+<td style="text-align: center;">52</td>
+</tr>
+</tbody>
+</table>
+<p>The income gaps shrink from 500 and 2,000 to 0.5 and 2, while the age gaps stay at 35 and 1:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0Ad(A,%20B)%20&amp;=%20%5Csqrt%7B35%5E2%20+%200.5%5E2%7D%20%5Capprox%2035.0%20%5C%5C%0Ad(A,%20C)%20&amp;=%20%5Csqrt%7B1%5E2%20+%202%5E2%7D%20%5Capprox%202.24%0A%5Cend%7Baligned%7D%0A"></p>
+<p>Comparing the versions:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Version</th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dd(A,%20B)"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dd(A,%20C)"></th>
+<th style="text-align: center;">Closer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Raw income</td>
+<td style="text-align: center;">501</td>
+<td style="text-align: center;">2000</td>
+<td style="text-align: center;">B</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Income in thousands</td>
+<td style="text-align: center;">35.0</td>
+<td style="text-align: center;">2.24</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Standardised</td>
+<td style="text-align: center;">3.50</td>
+<td style="text-align: center;">0.41</td>
+<td style="text-align: center;">C</td>
+</tr>
+</tbody>
+</table>
+<p>The customers have not changed, only the unit. A standardised value is the same in any unit, because the standard deviation is rescaled along with the data. Methods based on distances, such as <strong>k-nearest neighbours</strong> and <strong>k-means clustering</strong>, are sensitive to this.</p>
+</section>
+<section id="example-3-principal-component-analysis" class="level2">
+<h2 class="anchored" data-anchor-id="example-3-principal-component-analysis">Example 3: principal component analysis</h2>
+<p><strong>Principal component analysis (PCA)</strong> looks for the directions of greatest variance. R’s built-in <code>USArrests</code> data holds, for the 50 US states, three arrest rates and the percentage of urban population. Their variances differ greatly:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sapply</span>(USArrests, var)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1">    Murder    Assault   UrbanPop       Rape </span>
+<span id="cb6-2">  18.97047 6945.16571  209.51878   87.72916 </span></code></pre></div></div>
+<p>We run PCA without and with standardising (<code>scale. = TRUE</code>):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1">raw    <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">prcomp</span>(USArrests)</span>
+<span id="cb7-2">scaled <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">prcomp</span>(USArrests, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">scale. =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb7-3"></span>
+<span id="cb7-4"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># weights of each variable on the first component</span></span>
+<span id="cb7-5"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">cbind</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">raw =</span> raw<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>rotation[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>],</span>
+<span id="cb7-6">            <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">scaled =</span> scaled<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>rotation[, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb7-7"></span>
+<span id="cb7-8"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># share of variance explained by the first component</span></span>
+<span id="cb7-9"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(raw)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>importance[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span>
+<span id="cb7-10"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">summary</span>(scaled)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">$</span>importance[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>], <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb8-1">           raw scaled</span>
+<span id="cb8-2">Murder   0.042 -0.536</span>
+<span id="cb8-3">Assault  0.995 -0.583</span>
+<span id="cb8-4">UrbanPop 0.046 -0.278</span>
+<span id="cb8-5">Rape     0.075 -0.543</span>
+<span id="cb8-6">[1] 0.966</span>
+<span id="cb8-7">[1] 0.62</span></code></pre></div></div>
+<p>Without scaling, the first component is almost entirely <strong>Assault</strong> (weight 0.995) and seems to explain 96.6% of the variance. This mostly reflects its large numbers. After scaling, all three arrest rates contribute similarly, and the share is a more modest 62%.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The overall sign of a component is arbitrary. We compare the sizes of the weights and whether they agree in sign.</p>
+</div>
+</div>
+</section>
+<section id="penalised-regression" class="level2">
+<h2 class="anchored" data-anchor-id="penalised-regression">Penalised regression</h2>
+<p><strong>Ridge</strong> and <strong>lasso</strong> regression penalise large coefficients. The size of a coefficient depends on the unit of its variable: changing metres to kilometres multiplies it by 1,000. Standardising lets the penalty treat the variables comparably.</p>
+</section>
+<section id="when-is-it-unnecessary" class="level2">
+<h2 class="anchored" data-anchor-id="when-is-it-unnecessary">When is it unnecessary?</h2>
+<ul>
+<li><strong>Same unit and meaningful sizes:</strong> for map coordinates, the raw differences are what we want. Scaling each axis separately would distort distances.</li>
+<li><strong>Tree-based methods</strong> (decision trees, random forests): they split on the order of values, so scaling has almost no effect.</li>
+<li><strong>Ordinary least squares:</strong> rescaling a predictor changes its coefficient, but not the fitted values.</li>
+</ul>
+</section>
+<section id="cautions" class="level2">
+<h2 class="anchored" data-anchor-id="cautions">Cautions</h2>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Compute the mean and standard deviation from the <strong>training data only</strong>, and apply the same two numbers to new data.</li>
+<li><strong>Outliers</strong> inflate the standard deviation. A scale based on the median and interquartile range is less affected.</li>
+<li>A variable that never changes has standard deviation 0, so we cannot standardise it.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="key-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>Standardising gives each variable mean 0 and standard deviation 1.</li>
+<li>It stops <strong>units</strong> from deciding the result of distance-based methods, PCA and penalised regression.</li>
+<li>It is a choice, not a rule: we skip it when the original scale carries the information we need.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li><a href="https://scikit-learn.org/stable/modules/preprocessing.html">Preprocessing data</a>, scikit-learn documentation.</li>
+<li><a href="https://scikit-learn.org/stable/auto_examples/preprocessing/plot_scaling_importance.html">Importance of feature scaling</a>, scikit-learn example.</li>
+<li>R documentation: <a href="https://stat.ethz.ch/R-manual/R-devel/library/base/html/scale.html"><code>scale</code></a> and <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html"><code>prcomp</code></a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Statistics</category>
+  <category>Programming</category>
+  <category>Explainer</category>
+  <guid>https://www.statmania.info/blog/posts/why-standardising-matters.html</guid>
+  <pubDate>Mon, 30 Nov 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/why-standardising-matters.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 <item>
   <title>Data Mining vs Machine Learning: How Are They Related?</title>
@@ -4781,713 +5369,6 @@ Note
   <guid>https://www.statmania.info/blog/posts/complex-numbers-waves-and-turns-vs-trigonometry.html</guid>
   <pubDate>Sun, 22 Nov 2026 18:00:00 GMT</pubDate>
   <media:content url="https://www.statmania.info/blog/img/complex-numbers-waves-and-turns.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Working with .db Files: Open, Edit and Query a SQLite Database</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/working-with-db-files.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/working-with-db-files.svg" class="img-fluid figure-img" alt="A database cylinder labelled data.db with arrows to three tools: DB Browser for SQLite, a VS Code extension and the sqlite3 terminal command."></p>
-<figcaption>A .db file can be opened with a table viewer, a code editor extension or the sqlite3 command line.</figcaption>
-</figure>
-</div>
-<p>Most <code>.db</code> files are <strong>SQLite</strong> databases, so the easiest way to open one is with a dedicated viewer such as DB Browser for SQLite. But <code>.db</code> is a generic extension used by many programs, so the right method depends on what created the file.</p>
-<section id="first-check-what-the-file-is" class="level2">
-<h2 class="anchored" data-anchor-id="first-check-what-the-file-is">First, check what the file is</h2>
-<p>On Linux and macOS, the <code>file</code> command tells us whether it is SQLite:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">file</span> yourfile.db</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">yourfile.db: SQLite 3.x database, last written using SQLite version 3037002, ...</span></code></pre></div></div>
-<p>If it says <code>SQLite 3.x database</code>, everything below applies. If not (a Paradox database or an application cache, for example), open it with the program that created it.</p>
-<div class="callout callout-style-default callout-warning callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Warning
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Make a copy of the file before editing it. SQL commands such as <code>UPDATE</code> and <code>DELETE</code> change the data for good once saved.</p>
-</div>
-</div>
-</section>
-<section id="ways-to-open-a-.db-file" class="level2">
-<h2 class="anchored" data-anchor-id="ways-to-open-a-.db-file">Ways to open a .db file</h2>
-<section id="db-browser-for-sqlite-desktop" class="level3">
-<h3 class="anchored" data-anchor-id="db-browser-for-sqlite-desktop">1. DB Browser for SQLite (desktop)</h3>
-<p><a href="https://sqlitebrowser.org/">DB Browser for SQLite</a> is free for Windows, macOS and Linux. Click <strong>Open Database</strong> and pick the file. We can then browse tables, run SQL queries and edit records.</p>
-</section>
-<section id="a-browser-based-viewer" class="level3">
-<h3 class="anchored" data-anchor-id="a-browser-based-viewer">2. A browser-based viewer</h3>
-<p>Local, browser-based SQLite viewers are quick for read-only inspection. Check that the tool runs the file in our browser and does not upload it to a server, especially for private data.</p>
-</section>
-<section id="visual-studio-code" class="level3">
-<h3 class="anchored" data-anchor-id="visual-studio-code">3. Visual Studio Code</h3>
-<p>Install an SQLite extension from the Extensions marketplace. Then press <code>Ctrl+Shift+P</code> (<code>Cmd+Shift+P</code> on macOS), run <strong>SQLite: Open Database</strong>, and choose the file. The tables appear in the <strong>SQLite Explorer</strong> sidebar.</p>
-</section>
-<section id="the-command-line" class="level3">
-<h3 class="anchored" data-anchor-id="the-command-line">4. The command line</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><span class="ex" style="color: null;
-background-color: null;
-font-style: inherit;">sqlite3</span> yourfile.db</span></code></pre></div></div>
-<p>Inside the <code>sqlite3</code> prompt, two commands help us look around:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">.tables</span>
-<span id="cb4-2">.schema</span></code></pre></div></div>
-<p><code>.tables</code> lists the tables and <code>.schema</code> shows how they were created. Type <code>.quit</code> to leave.</p>
-</section>
-</section>
-<section id="editing-data-and-running-sql" class="level2">
-<h2 class="anchored" data-anchor-id="editing-data-and-running-sql">Editing data and running SQL</h2>
-<p>Let’s say the file has a table <code>users</code> created like this:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb5-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">CREATE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">TABLE</span> users (<span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">id</span> <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">PRIMARY</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">KEY</span>, name TEXT, active <span class="dt" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">INTEGER</span>);</span></code></pre></div></div>
-<p>with three rows:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">id</th>
-<th style="text-align: left;">name</th>
-<th style="text-align: center;">active</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: left;">Asha</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: left;">Ben</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">3</td>
-<td style="text-align: left;">Chitra</td>
-<td style="text-align: center;">0</td>
-</tr>
-</tbody>
-</table>
-<section id="in-db-browser-for-sqlite-recommended" class="level3">
-<h3 class="anchored" data-anchor-id="in-db-browser-for-sqlite-recommended">In DB Browser for SQLite (recommended)</h3>
-<ol type="1">
-<li><p><strong>Open</strong> the file with <strong>Open Database</strong>.</p></li>
-<li><p><strong>Edit visually.</strong> On the <strong>Browse Data</strong> tab, choose the table from the dropdown, double-click any cell to change it, or use <strong>New Record</strong> and <strong>Delete Record</strong>.</p></li>
-<li><p><strong>Run SQL.</strong> On the <strong>Execute SQL</strong> tab, type a statement and press the play button (or <code>F5</code> / <code>Ctrl+Enter</code>):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb6-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">UPDATE</span> users <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SET</span> active <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">id</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>;</span>
-<span id="cb6-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> users <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">WHERE</span> active <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>;</span></code></pre></div></div>
-<p>The <code>SELECT</code> now returns Asha and Ben:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">id</th>
-<th style="text-align: left;">name</th>
-<th style="text-align: center;">active</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: left;">Asha</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: left;">Ben</td>
-<td style="text-align: center;">1</td>
-</tr>
-</tbody>
-</table></li>
-<li><p><strong>Save.</strong> Click <strong>Write Changes</strong>. Until we do, the edits are not stored in the file.</p></li>
-</ol>
-</section>
-<section id="in-vs-code" class="level3">
-<h3 class="anchored" data-anchor-id="in-vs-code">In VS Code</h3>
-<p>Right-click a table in the <strong>SQLite Explorer</strong> sidebar and choose <strong>New Query</strong>. A query editor opens, and we can write and run SQL against the database directly.</p>
-</section>
-<section id="in-the-sqlite3-command-line" class="level3">
-<h3 class="anchored" data-anchor-id="in-the-sqlite3-command-line">In the sqlite3 command line</h3>
-<p>Type SQL statements ending with a semicolon:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode sql code-with-copy"><code class="sourceCode sql"><span id="cb7-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">SELECT</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">FROM</span> users;</span>
-<span id="cb7-2"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INSERT</span> <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">INTO</span> users (name, active) <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">VALUES</span> (<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Dev'</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>);</span></code></pre></div></div>
-<p>Changes made with SQL commands in <code>sqlite3</code> are saved automatically when each statement finishes.</p>
-</section>
-</section>
-<section id="exporting-a-table-to-csv" class="level2">
-<h2 class="anchored" data-anchor-id="exporting-a-table-to-csv">Exporting a table to CSV</h2>
-<p>To open a table in a spreadsheet, export it from <code>sqlite3</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb8-1">.headers on</span>
-<span id="cb8-2">.mode csv</span>
-<span id="cb8-3">.output users.csv</span>
-<span id="cb8-4">SELECT * FROM users;</span>
-<span id="cb8-5">.output stdout</span></code></pre></div></div>
-<p>The last line sends output back to the screen. The file <code>users.csv</code> can now be opened in any spreadsheet program.</p>
-</section>
-<section id="key-takeaway" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaway">Key takeaway</h2>
-<ul>
-<li>Check the file type first: <code>file yourfile.db</code>.</li>
-<li>For clicking and editing, use DB Browser for SQLite; for scripting, use <code>sqlite3</code>.</li>
-<li>Keep a backup, and remember <strong>Write Changes</strong> in DB Browser.</li>
-</ul>
-</section>
-<section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">References</h2>
-<ul>
-<li><a href="https://sqlitebrowser.org/">DB Browser for SQLite</a></li>
-<li><a href="https://sqlite.org/cli.html">Command Line Shell For SQLite</a></li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Tools</category>
-  <category>Tutorial</category>
-  <guid>https://www.statmania.info/blog/posts/working-with-db-files.html</guid>
-  <pubDate>Sat, 21 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/working-with-db-files.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>The Charisma of the Central Limit Theorem</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/charishma-of-clt.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/charisma-of-clt.svg" class="img-fluid figure-img" alt="A skewed histogram of raw data on the left, an arrow labelled mean of n, and a bell curve of sample averages on the right."></p>
-<figcaption>Raw data can be skewed, but averages of samples from it form a bell curve.</figcaption>
-</figure>
-</div>
-<p>The <strong>central limit theorem</strong> (CLT) says that the average of a large enough random sample is approximately normally distributed, even when the original data is heavily skewed, uniform or U-shaped. That lets us use the normal bell curve to calculate probabilities for sample averages.</p>
-<section id="why-the-clt-is-so-useful" class="level2">
-<h2 class="anchored" data-anchor-id="why-the-clt-is-so-useful">Why the CLT is so useful</h2>
-<ul>
-<li><strong>We need not know the population shape.</strong> In practice we rarely know the true distribution of what we study. The CLT tells us the sample average behaves predictably anyway.</li>
-<li><strong>It powers statistical inference.</strong> Confidence intervals, t-tests, z-tests and A/B tests all rely on it to measure the margin of error.</li>
-<li><strong>It makes sampling practical.</strong> Instead of surveying millions of people, we can sample 1,000 and estimate the national average with a known margin of error.</li>
-</ul>
-</section>
-<section id="seeing-it-in-r" class="level2">
-<h2 class="anchored" data-anchor-id="seeing-it-in-r">Seeing it in R</h2>
-<p>Let’s draw from a strongly right-skewed population (exponential, mean 1) and look at the distribution of sample means for growing <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn">.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(ggplot2)</span>
-<span id="cb1-2"></span>
-<span id="cb1-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">7</span>)</span>
-<span id="cb1-4">sizes <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">30</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">100</span>)</span>
-<span id="cb1-5">means <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">do.call</span>(rbind, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">lapply</span>(sizes, <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(n) {</span>
-<span id="cb1-6">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">n =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">factor</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">paste</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"n ="</span>, n), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">levels =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">paste</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"n ="</span>, sizes)),</span>
-<span id="cb1-7">             <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">mean =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">replicate</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5000</span>, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mean</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rexp</span>(n))))</span>
-<span id="cb1-8">}))</span>
-<span id="cb1-9"></span>
-<span id="cb1-10"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(means, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(mean)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-11">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_histogram</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">bins =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">40</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"steelblue"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"white"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-12">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">facet_wrap</span>(<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">~</span> n, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">scales =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"free"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-13">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Sample mean"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Count"</span>)</span></code></pre></div></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/charishma-of-clt_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Four histograms of sample means from a skewed exponential population, for n = 1, 5, 30 and 100: strongly skewed at n = 1, then increasingly bell-shaped and narrower." width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The raw data (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%201">) is far from normal, yet the sample means become symmetric and bell-shaped as <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> grows. They also get narrower, with spread <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csigma%20/%20%5Csqrt%7Bn%7D">:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">n =</span> sizes,</span>
-<span id="cb2-2">           <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">sd_of_means =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">as.numeric</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">tapply</span>(means<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>mean, means<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">$</span>n, sd)), <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>),</span>
-<span id="cb2-3">           <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">theory =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">round</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sqrt</span>(sizes), <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>))</span></code></pre></div></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>    n sd_of_means theory
-1   1       0.990  1.000
-2   5       0.446  0.447
-3  30       0.183  0.183
-4 100       0.101  0.100</code></pre>
-</div>
-</div>
-</section>
-<section id="when-the-clt-works" class="level2">
-<h2 class="anchored" data-anchor-id="when-the-clt-works">When the CLT works</h2>
-<p>For the classical CLT, the sampling process should meet four conditions:</p>
-<ol type="1">
-<li><strong>Independence:</strong> each observation does not influence the next.</li>
-<li><strong>Identical distribution:</strong> all observations come from the same population or process.</li>
-<li><strong>Large enough <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn">:</strong> a common rule of thumb is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%5Cge%2030"> for moderately skewed data. Symmetric data may need only about 10, and heavily skewed data <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%5Cge%20100"> or more.</li>
-<li><strong>Finite mean and variance:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmu"> must exist and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csigma%5E2%20%3C%20%5Cinfty">.</li>
-</ol>
-</section>
-<section id="when-the-clt-fails" class="level2">
-<h2 class="anchored" data-anchor-id="when-the-clt-fails">When the CLT fails</h2>
-<ul>
-<li><strong>Infinite variance (heavy tails).</strong> The Cauchy distribution and some Pareto distributions (financial crashes, earthquake magnitudes) have tails so heavy that larger samples never smooth out the average, since one huge outlier can wreck the mean at any time.</li>
-<li><strong>Dependent data.</strong> In time series such as daily stock prices or hourly temperatures, today depends on yesterday. Standard CLT formulas then badly underestimate the margin of error.</li>
-<li><strong>Sample too small for extreme skew.</strong> If 99.9% of users pay $0 and 0.1% pay $500, a sample of 30 is almost always all zeros. The sample averages stay skewed until <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> is in the thousands.</li>
-<li><strong>Looking at individual points, not averages.</strong> The CLT is about sums and averages. A larger sample never makes the raw heights, incomes or waiting times look like a bell curve.</li>
-</ul>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 26%">
-<col style="width: 52%">
-<col style="width: 21%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Scenario</th>
-<th style="text-align: center;">Does the CLT work?</th>
-<th style="text-align: left;">Reason</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Average of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%2050"> dice rolls</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: left;">Independent, finite variance, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%5Cge%2030"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Average of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%20100"> skewed incomes</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: left;">Finite variance and a large sample</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Average of Cauchy random variables</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: left;">Infinite variance: the average never stabilises</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Average of daily stock prices</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: left;">Observations are correlated over time</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Individual customer wait times (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%2010%7B,%7D000">)</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: left;">The CLT governs averages, not raw values</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="worked-example-delivery-times" class="level2">
-<h2 class="anchored" data-anchor-id="worked-example-delivery-times">Worked example: delivery times</h2>
-<p>Suppose an online store wants the true average delivery time over all 500,000 orders this year. Delivery times are right-skewed: most parcels arrive in 2 or 3 days, a few take two weeks. We sample <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%20100"> orders and get:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Quantity</th>
-<th style="text-align: center;">Symbol</th>
-<th style="text-align: right;">Value</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Sample size</td>
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"></td>
-<td style="text-align: right;">100 orders</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Sample mean</td>
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cbar%7Bx%7D"></td>
-<td style="text-align: right;">3.4 days</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Sample standard deviation</td>
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds"></td>
-<td style="text-align: right;">1.5 days</td>
-</tr>
-</tbody>
-</table>
-<section id="step-1-the-standard-error" class="level3">
-<h3 class="anchored" data-anchor-id="step-1-the-standard-error">Step 1: the standard error</h3>
-<p>Since <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%20100"> is well above 30, the CLT says the sample mean is approximately normal. Its spread is the <strong>standard error</strong>:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0ASE%20=%20%5Cfrac%7Bs%7D%7B%5Csqrt%7Bn%7D%7D%20=%20%5Cfrac%7B1.5%7D%7B%5Csqrt%7B100%7D%7D%20=%20%5Cfrac%7B1.5%7D%7B10%7D%20=%200.15%20%5Ctext%7B%20days%7D%0A"></p>
-</section>
-<section id="step-2a-a-95-confidence-interval" class="level3">
-<h3 class="anchored" data-anchor-id="step-2a-a-95-confidence-interval">Step 2a: a 95% confidence interval</h3>
-<p>On a normal curve, 95% of sample means fall within 1.96 standard errors of the true mean (the same idea as the 68-95-99.7 <a href="visualizing-empirical-rule.html">Empirical Rule</a>, with 1.96 as the exact multiplier for 95%):</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ctext%7BMargin%20of%20error%7D%20=%201.96%20%5Ctimes%200.15%20=%200.294%20%5Ctext%7B%20days%7D%0A"></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ctext%7BCI%7D%20=%203.4%20%5Cpm%200.294%20=%20%5B3.11,%5C%203.69%5D%20%5Ctext%7B%20days%7D%0A"></p>
-<p>Although the raw delivery data is skewed and we checked only 100 of 500,000 orders, we can be 95% confident that the true average delivery time lies between 3.11 and 3.69 days.</p>
-</section>
-<section id="step-2b-testing-a-claim" class="level3">
-<h3 class="anchored" data-anchor-id="step-2b-testing-a-claim">Step 2b: testing a claim</h3>
-<p>Marketing wants to advertise “Average delivery in 3 days!” Is our 3.4 just sampling noise, or evidence that the true mean is worse than 3? We count how many standard errors 3.4 is above 3.0:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AZ%20=%20%5Cfrac%7B%5Cbar%7Bx%7D%20-%20%5Cmu_0%7D%7BSE%7D%20=%20%5Cfrac%7B3.4%20-%203.0%7D%7B0.15%7D%20=%20%5Cfrac%7B0.4%7D%7B0.15%7D%20%5Capprox%202.67%0A"></p>
-<p>The one-sided probability of landing 2.67 or more standard errors above the mean by chance is about 0.0038. That is far below the usual 5% cutoff, so we reject the 3-day claim: the true average delivery time is very likely longer than 3 days.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>With <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds"> estimated from the data, the exact reference distribution is the t-distribution. For <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%20100"> it is almost identical to the normal, so the result is the same here.</p>
-</div>
-</div>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 36%">
-<col style="width: 20%">
-<col style="width: 43%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Inference tool</th>
-<th style="text-align: center;">Formula</th>
-<th style="text-align: left;">Question answered</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Standard error</td>
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cdfrac%7Bs%7D%7B%5Csqrt%7Bn%7D%7D"></td>
-<td style="text-align: left;">How much does the sample average bounce around due to luck?</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Confidence interval</td>
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cbar%7Bx%7D%20%5Cpm%201.96%20%5Ccdot%20SE"></td>
-<td style="text-align: left;">What is a realistic range for the true average?</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Hypothesis test (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DZ">)</td>
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cdfrac%7B%5Cbar%7Bx%7D%20-%20%5Cmu_0%7D%7BSE%7D"></td>
-<td style="text-align: left;">Is the difference real, or random noise?</td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="can-we-use-it-on-non-normal-data" class="level2">
-<h2 class="anchored" data-anchor-id="can-we-use-it-on-non-normal-data">Can we use it on non-normal data?</h2>
-<p>Yes. This is the main superpower of the CLT. It helps to separate two levels of data:</p>
-<ul>
-<li><strong>The raw data stays non-normal.</strong> If most customers spend $0 and a few spend $500, plotting 10,000 individual customers will always look skewed.</li>
-<li><strong>The sample averages become normal.</strong> Take 100 customers at a time, compute the average spend, and repeat: those averages cluster around the true mean in a symmetric bell curve, because high and low values inside each sample cancel out.</li>
-</ul>
-<p>How large <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> must be depends on the skew:</p>
-<ul>
-<li><strong>Mildly skewed or uniform data:</strong> about <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%2030">.</li>
-<li><strong>Heavily skewed data</strong> (incomes, website clicks): perhaps <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%20100"> to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D500">.</li>
-<li><strong>Infinite variance</strong> (Cauchy): never, however large <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> gets.</li>
-</ul>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 17%">
-<col style="width: 67%">
-<col style="width: 14%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Goal</th>
-<th style="text-align: center;">Normal / CLT math OK?</th>
-<th style="text-align: left;">Why</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Estimate the population mean (confidence interval)</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: left;">The sample mean is approximately normal for large <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Compare two group means (A/B test, t-test)</td>
-<td style="text-align: center;">Yes</td>
-<td style="text-align: left;">Both group means become approximately normal</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Predict one individual’s value (prediction interval)</td>
-<td style="text-align: center;">No</td>
-<td style="text-align: left;">Individual values keep the original non-normal shape</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="hypothesis-testing-on-non-normal-data" class="level2">
-<h2 class="anchored" data-anchor-id="hypothesis-testing-on-non-normal-data">Hypothesis testing on non-normal data</h2>
-<p>Standard t-tests and z-tests do not need the raw data to be bell-shaped. They need only the sample mean (or the difference of two means) to be approximately normal, which the CLT provides when the sample is large enough.</p>
-<ul>
-<li><strong>Large sample</strong> (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%5Cge%2030"> for mild skew, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%5Cge%20100"> for heavy skew): run the standard t-test or z-test directly.</li>
-<li><strong>Small sample</strong> (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%3C%2030">) with non-normal data: the CLT has not kicked in, so p-values from a t-test can mislead. Use a non-parametric test (Mann-Whitney U, Wilcoxon signed-rank) or bootstrapping.</li>
-</ul>
-<p>Even with a large sample, avoid CLT-based tests in these situations:</p>
-<ul>
-<li><strong>We care about the median, not the mean.</strong> For skewed data such as income or house prices, the mean is pulled far from the typical value, and a test on the median is more meaningful.</li>
-<li><strong>Extreme outliers or infinite variance.</strong> The sample mean never stabilises, and t-tests lose power.</li>
-<li><strong>One tiny group in an A/B test.</strong> Both groups need enough observations. With <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn_A%20=%20500"> but <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn_B%20=%208">, the CLT assumption still breaks down for group B.</li>
-</ul>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 36%">
-<col style="width: 30%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Data shape</th>
-<th style="text-align: center;">Sample size</th>
-<th style="text-align: left;">Best test</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Normal</td>
-<td style="text-align: center;">Any (even <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%2010">)</td>
-<td style="text-align: left;">Standard t-test</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Skewed, uniform or U-shaped</td>
-<td style="text-align: center;">Large (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%5Cge%2030"> to 100+)</td>
-<td style="text-align: left;">Standard t-test (powered by the CLT)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Skewed, uniform or U-shaped</td>
-<td style="text-align: center;">Small (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%3C%2030">)</td>
-<td style="text-align: left;">Mann-Whitney U or Wilcoxon test</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Heavy outliers (testing medians)</td>
-<td style="text-align: center;">Any</td>
-<td style="text-align: left;">Mann-Whitney U or bootstrap test</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="key-takeaway" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaway">Key takeaway</h2>
-<ul>
-<li>The CLT is about <strong>averages</strong>, not individual values.</li>
-<li>It lets us do inference without knowing the population’s shape, provided the sample is large, the observations are independent and the variance is finite.</li>
-<li>The more skewed the data, the larger the sample we need.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Statistics</category>
-  <category>Probability</category>
-  <category>R</category>
-  <guid>https://www.statmania.info/blog/posts/charishma-of-clt.html</guid>
-  <pubDate>Fri, 20 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/charisma-of-clt.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
