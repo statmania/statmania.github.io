@@ -118,7 +118,9 @@ Adjust them for mobile viewing (gets long on small screen), so use linebreaks.
   dark theme in the extension's `styles.css`; site-only tweaks go in `site.css`).
 - Voice: first-person plural for tutorials ("we", "us", "let's") rather than "you"; keep instructions short and concrete.
 - Don't include personal details (course codes, degree info) in public posts.
-- Only list references you actually used.
+- Give every post a few references, in a `## References` section at the end.
+- Only list references you actually used. Check that each one exists and supports the post (open the link or
+  look it up); never cite from memory alone.
 
 ## Render and publish
 

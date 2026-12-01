@@ -10,7 +10,723 @@
 <atom:link href="https://www.statmania.info/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Posts on statistics theory, R &amp; Python, and developer tips from Stat Mania.</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Sun, 29 Nov 2026 18:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 30 Nov 2026 18:00:00 GMT</lastBuildDate>
+<item>
+  <title>Jaccard Similarity Explained with Examples</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/jaccard-similarity.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/jaccard-similarity.svg" class="img-fluid figure-img" alt="Venn diagram of the 2-letter shingles of sunday and monday. Only sunday has su and un, only monday has mo and on, and both have nd, da and ay. The Jaccard similarity is 3 over 7, about 0.43."></p>
+<figcaption>The 2-letter shingles of “sunday” and “monday”: three of the seven are shared.</figcaption>
+</figure>
+</div>
+<p><strong>Jaccard similarity</strong> (also called the <strong>Jaccard index</strong> or <strong>Jaccard coefficient</strong>) measures how similar two sets are. It is the size of their intersection divided by the size of their union:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ(A,%20B)%20=%20%5Cfrac%7B%7CA%20%5Ccap%20B%7C%7D%7B%7CA%20%5Ccup%20B%7C%7D%0A"></p>
+<p>Since <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%7CA%20%5Ccup%20B%7C%20=%20%7CA%7C%20+%20%7CB%7C%20-%20%7CA%20%5Ccap%20B%7C">, we only need the sizes of the two sets and of their overlap.</p>
+<section id="reading-the-value" class="level2">
+<h2 class="anchored" data-anchor-id="reading-the-value">Reading the value</h2>
+<ul>
+<li><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DJ"> always lies between <strong>0 and 1</strong>.</li>
+<li><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DJ%20=%201">: the sets are identical.</li>
+<li><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DJ%20=%200">: the sets share no elements.</li>
+<li>If both sets are empty, the ratio is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D0/0">, so we have to define it by convention.</li>
+</ul>
+<p>The matching measure of dissimilarity is the <strong>Jaccard distance</strong>:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ad_J(A,%20B)%20=%201%20-%20J(A,%20B)%0A"></p>
+</section>
+<section id="example-1-two-words" class="level2">
+<h2 class="anchored" data-anchor-id="example-1-two-words">Example 1: two words</h2>
+<p>A <strong>2-shingle</strong> is a pair of neighbouring letters. We break two words, “sunday” and “monday”, into their sets of 2-shingles, as in the figure above:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AA%20&amp;=%20%5C%7B%5Ctext%7Bsu,%20un,%20nd,%20da,%20ay%7D%5C%7D%20%5C%5C%0AB%20&amp;=%20%5C%7B%5Ctext%7Bmo,%20on,%20nd,%20da,%20ay%7D%5C%7D%0A%5Cend%7Baligned%7D%0A"></p>
+<p>They share <em>nd</em>, <em>da</em> and <em>ay</em>. Each set has five shingles, so the union holds <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D5%20+%205%20-%203%20=%207">:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ(A,%20B)%20=%20%5Cfrac%7B3%7D%7B7%7D%20%5Capprox%200.429%0A"></p>
+</section>
+<section id="example-2-sets-of-numbers" class="level2">
+<h2 class="anchored" data-anchor-id="example-2-sets-of-numbers">Example 2: sets of numbers</h2>
+<p>Let <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DA%20=%20%5C%7B1,%202,%203,%204%5C%7D"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DB%20=%20%5C%7B3,%204,%205,%206%5C%7D">. Then:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AA%20%5Ccap%20B%20&amp;=%20%5C%7B3,%204%5C%7D%20%5C%5C%0AA%20%5Ccup%20B%20&amp;=%20%5C%7B1,%202,%203,%204,%205,%206%5C%7D%20%5C%5C%0AJ(A,%20B)%20&amp;=%20%5Cfrac%7B2%7D%7B6%7D%20%5Capprox%200.333%0A%5Cend%7Baligned%7D%0A"></p>
+<p>The Jaccard distance is therefore about <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D0.667">.</p>
+</section>
+<section id="example-3-two-sentences" class="level2">
+<h2 class="anchored" data-anchor-id="example-3-two-sentences">Example 3: two sentences</h2>
+<p>To compare texts, we can treat each one as a <strong>set of unique words</strong>. Word order and repeated words are then ignored.</p>
+<ul>
+<li><strong>Sentence 1:</strong> “Data mining finds hidden patterns”</li>
+<li><strong>Sentence 2:</strong> “Machine learning finds useful patterns”</li>
+</ul>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AA%20&amp;=%20%5C%7B%5Ctext%7Bdata,%20mining,%20finds,%7D%20%5C%5C%0A%20%20&amp;%5Cqquad%20%5Ctext%7Bhidden,%20patterns%7D%5C%7D%20%5C%5C%0AB%20&amp;=%20%5C%7B%5Ctext%7Bmachine,%20learning,%20finds,%7D%20%5C%5C%0A%20%20&amp;%5Cqquad%20%5Ctext%7Buseful,%20patterns%7D%5C%7D%0A%5Cend%7Baligned%7D%0A"></p>
+<p>The sentences share two words, <em>finds</em> and <em>patterns</em>. Each has five words, so the union holds <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D5%20+%205%20-%202%20=%208"> words:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ(A,%20B)%20=%20%5Cfrac%7B2%7D%7B8%7D%20=%200.25%0A"></p>
+</section>
+<section id="example-4-binary-data" class="level2">
+<h2 class="anchored" data-anchor-id="example-4-binary-data">Example 4: binary data</h2>
+<p>Data is often coded as <code>1</code> (present) and <code>0</code> (absent). Suppose we record which of seven movies two users have watched:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Movie</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;">3</th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>User A</strong></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>User B</strong></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+</tbody>
+</table>
+<p>We count the positions of each kind:</p>
+<ul>
+<li><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DM_%7B11%7D%20=%203">: both watched (movies 1, 4 and 6)</li>
+<li><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DM_%7B10%7D%20=%201">: only A watched (movie 2)</li>
+<li><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DM_%7B01%7D%20=%201">: only B watched (movie 5)</li>
+</ul>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AJ%20&amp;=%20%5Cfrac%7BM_%7B11%7D%7D%7BM_%7B11%7D%20+%20M_%7B10%7D%20+%20M_%7B01%7D%7D%20%5C%5C%5B4pt%5D%0A%20%20&amp;=%20%5Cfrac%7B3%7D%7B3%20+%201%20+%201%7D%20=%200.60%0A%5Cend%7Baligned%7D%0A"></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Movies 3 and 7, which <strong>neither</strong> user watched, are left out. Otherwise shared absences would inflate the similarity, especially when most entries are 0.</p>
+</div>
+</div>
+</section>
+<section id="the-same-in-r-and-python" class="level2">
+<h2 class="anchored" data-anchor-id="the-same-in-r-and-python">The same in R and Python</h2>
+<p>We write one function to cut a word into 2-shingles and another to compare the two sets, then repeat Example 1:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">shingles <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(word) {</span>
+<span id="cb1-2">  n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">nchar</span>(word)</span>
+<span id="cb1-3">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">unique</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">substring</span>(word, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>(n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>), <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>n))</span>
+<span id="cb1-4">}</span>
+<span id="cb1-5"></span>
+<span id="cb1-6">jaccard <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(a, b) {</span>
+<span id="cb1-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">intersect</span>(a, b)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">union</span>(a, b))</span>
+<span id="cb1-8">}</span>
+<span id="cb1-9"></span>
+<span id="cb1-10">A <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">shingles</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"sunday"</span>)</span>
+<span id="cb1-11">B <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">shingles</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"monday"</span>)</span>
+<span id="cb1-12"></span>
+<span id="cb1-13"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">intersect</span>(A, B)</span>
+<span id="cb1-14"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">jaccard</span>(A, B)</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">[1] "nd" "da" "ay"</span>
+<span id="cb2-2">[1] 0.4285714</span></code></pre></div></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> shingles(word):</span>
+<span id="cb3-2">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> {word[i:i <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>] <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> i <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">range</span>(<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(word) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)}</span>
+<span id="cb3-3"></span>
+<span id="cb3-4"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> jaccard(a, b):</span>
+<span id="cb3-5">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(a <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&amp;</span> b) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">/</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(a <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">|</span> b)</span>
+<span id="cb3-6"></span>
+<span id="cb3-7">A <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> shingles(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"sunday"</span>)</span>
+<span id="cb3-8">B <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> shingles(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"monday"</span>)</span>
+<span id="cb3-9"></span>
+<span id="cb3-10"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">sorted</span>(A <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&amp;</span> B))</span>
+<span id="cb3-11"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(jaccard(A, B))</span></code></pre></div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">['ay', 'da', 'nd']</span>
+<span id="cb4-2">0.42857142857142855</span></code></pre></div></div>
+</div>
+</div>
+</div>
+<p>Both give <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D3/7">. The Python version sorts the shared shingles before printing, because a set has no fixed order.</p>
+</section>
+<section id="where-it-is-used" class="level2">
+<h2 class="anchored" data-anchor-id="where-it-is-used">Where it is used</h2>
+<ul>
+<li><strong>Near-duplicate and plagiarism detection:</strong> we break documents into short pieces and estimate <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DJ"> quickly with <a href="../posts/minhashing-explained-with-examples.html">MinHashing</a>, then use <a href="../posts/probabilistic-mechanics-of-locality-sensitive-hashing.html">Locality-Sensitive Hashing</a> to avoid comparing every pair.</li>
+<li><strong>Recommendation systems:</strong> comparing the sets of items that users liked or bought.</li>
+<li><strong>Computer vision:</strong> <strong>Intersection over Union (IoU)</strong>, used to score object detection, is Jaccard similarity applied to image regions.</li>
+<li><strong>Ecology:</strong> comparing the species found at two sites.</li>
+</ul>
+</section>
+<section id="key-limitation" class="level2">
+<h2 class="anchored" data-anchor-id="key-limitation">Key limitation</h2>
+<p>A set only records whether an element is present. Jaccard similarity therefore treats rare and common elements alike, and ignores how often each one occurs. When counts or weights matter, <a href="../posts/jaccard-vs-cosine-similarity.html">cosine similarity</a> is often a better choice.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Leskovec, J., Rajaraman, A. and Ullman, J. D. (2020). <em>Mining of Massive Datasets</em> (3rd ed.). Cambridge University Press. <a href="https://doi.org/10.1017/9781108684163">doi:10.1017/9781108684163</a>. <a href="https://web.archive.org/web/20241231004131/http://infolab.stanford.edu/~ullman/mmds/ch3.pdf">Chapter 3, Finding Similar Items</a> (archived copy): Section 3.1, Jaccard similarity and its applications.</li>
+<li>Rezatofighi, H. et al.&nbsp;(2019). <a href="https://arxiv.org/abs/1902.09630">Generalized Intersection over Union: A metric and a loss for bounding box regression</a>. <em>IEEE/CVF Conference on Computer Vision and Pattern Recognition</em>, 658–666.</li>
+<li><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.jaccard_score.html"><code>jaccard_score</code></a>, scikit-learn documentation.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Statistics</category>
+  <category>Programming</category>
+  <category>Explainer</category>
+  <guid>https://www.statmania.info/blog/posts/jaccard-similarity.html</guid>
+  <pubDate>Mon, 30 Nov 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/jaccard-similarity.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
+  <title>Jaccard vs Cosine Similarity: Which Should We Use?</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/jaccard-vs-cosine-similarity.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/jaccard-vs-cosine-similarity.svg" class="img-fluid figure-img" alt="Left: two coinciding circles holding the words regression and residuals, with Jaccard similarity 1.00. Right: vectors u (2, 2) and v (1, 4) separated by about 31 degrees, with cosine similarity 0.86."></p>
+<figcaption>The same two notes look identical as sets of words, but not as vectors of word counts.</figcaption>
+</figure>
+</div>
+<p><strong><a href="../posts/jaccard-similarity.html">Jaccard similarity</a></strong> compares <strong>set overlap</strong>, while <strong>cosine similarity</strong> compares the <strong>direction of two vectors</strong>. The first asks which items are shared; the second asks whether the weights are in similar proportions.</p>
+<section id="the-two-formulas" class="level2">
+<h2 class="anchored" data-anchor-id="the-two-formulas">The two formulas</h2>
+<p>For two sets <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DA"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DB">, Jaccard similarity is the intersection over the union:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ(A,%20B)%20=%20%5Cfrac%7B%7CA%20%5Ccap%20B%7C%7D%7B%7CA%20%5Ccup%20B%7C%7D%0A"></p>
+<p>For two non-zero vectors <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmathbf%7Bu%7D"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmathbf%7Bv%7D">, cosine similarity is the cosine of the angle <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctheta"> between them:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ccos%5Ctheta%20=%0A%5Cfrac%7B%5Cmathbf%7Bu%7D%20%5Ccdot%20%5Cmathbf%7Bv%7D%7D%0A%20%20%20%20%20%7B%5ClVert%20%5Cmathbf%7Bu%7D%20%5CrVert%20%5C,%20%5ClVert%20%5Cmathbf%7Bv%7D%20%5CrVert%7D%0A"></p>
+</section>
+<section id="side-by-side" class="level2">
+<h2 class="anchored" data-anchor-id="side-by-side">Side by side</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Jaccard</th>
+<th style="text-align: left;">Cosine</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Input</strong></td>
+<td style="text-align: left;">Sets or 0/1 vectors</td>
+<td style="text-align: left;">Numeric vectors (counts, TF-IDF, embeddings)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Counts and weights</strong></td>
+<td style="text-align: left;">Ignored</td>
+<td style="text-align: left;">Used</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Effect of size</strong></td>
+<td style="text-align: left;">Extra unshared items lower it</td>
+<td style="text-align: left;">Multiplying a vector by a positive number changes nothing</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Range</strong></td>
+<td style="text-align: left;">0 to 1</td>
+<td style="text-align: left;">−1 to 1 (0 to 1 if no entry is negative)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="example-1-counts-matter" class="level2">
+<h2 class="anchored" data-anchor-id="example-1-counts-matter">Example 1: counts matter</h2>
+<p>Consider three short notes. We record how often each uses the words <em>regression</em> and <em>residuals</em>:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Note</th>
+<th style="text-align: center;">regression</th>
+<th style="text-align: center;">residuals</th>
+<th style="text-align: center;">Vector</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(2,%202)"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1,%201)"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1,%204)"></td>
+</tr>
+</tbody>
+</table>
+<p>Jaccard similarity ignores the counts, so each note becomes the same <strong>set</strong> of words:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AA%20=%20%5C%7B%5Ctext%7Bregression,%20residuals%7D%5C%7D%0A"></p>
+<p>We compare <strong>two notes at a time</strong>, and we count <strong>words, not notes</strong>. Take Notes 1 and 2. They share 2 words, and together they use 2 distinct words:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ%20=%20%5Cfrac%7B%5Ctext%7Bshared%20words%7D%7D%7B%5Ctext%7Bdistinct%20words%7D%7D%0A=%20%5Cfrac%7B2%7D%7B2%7D%20=%201%0A"></p>
+<p>Having three notes does not make this <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D3/3">. The pairs (1, 3) and (2, 3) also give <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2/2%20=%201">, since every note uses the same two words.</p>
+<p><strong>Notes 1 and 2</strong> differ in length but not in mix, and cosine similarity agrees that they match:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ccos%5Ctheta%20=%20%5Cfrac%7B2(1)%20+%202(1)%7D%7B%5Csqrt%7B8%7D%5C,%5Csqrt%7B2%7D%7D%0A=%20%5Cfrac%7B4%7D%7B4%7D%20=%201%0A"></p>
+<p><strong>Notes 1 and 3</strong> differ in mix, since Note 3 stresses residuals:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0A%5Ccos%5Ctheta%20&amp;=%20%5Cfrac%7B2(1)%20+%202(4)%7D%7B%5Csqrt%7B8%7D%5C,%5Csqrt%7B17%7D%7D%20%5C%5C%5B4pt%5D%0A%20%20%20%20%20%20%20%20%20%20%20&amp;=%20%5Cfrac%7B10%7D%7B%5Csqrt%7B136%7D%7D%20%5Capprox%200.857%0A%5Cend%7Baligned%7D%0A"></p>
+<p>Jaccard cannot see this shift, but cosine can. This is why cosine similarity is common in <strong>information retrieval, document clustering and semantic search</strong>, where term weights and document length vary.</p>
+</section>
+<section id="example-2-only-membership-matters" class="level2">
+<h2 class="anchored" data-anchor-id="example-2-only-membership-matters">Example 2: only membership matters</h2>
+<p>Two users of a reading platform tag their books:</p>
+<ul>
+<li><strong>User A:</strong> statistics, bayesian, r-package</li>
+<li><strong>User B:</strong> statistics, bayesian, time-series, forecasting, python</li>
+</ul>
+<p>Each tag is either present or absent. They share 2 tags out of 6 distinct ones:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ%20=%20%5Cfrac%7B2%7D%7B6%7D%20%5Capprox%200.333%0A"></p>
+<p>For comparison, we can code each user as a 0/1 vector, with one entry per distinct tag. In the last column we multiply the two entries:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tag</th>
+<th style="text-align: center;">A</th>
+<th style="text-align: center;">B</th>
+<th style="text-align: center;">A × B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">statistics</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>1</strong></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bayesian</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>1</strong></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">r-package</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">time-series</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">forecasting</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">python</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Total</strong></td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;"><strong>2</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The numerator of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ccos%5Ctheta"> is the <strong>dot product</strong>, the total of the last column:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0A%5Cmathbf%7Bu%7D%20%5Ccdot%20%5Cmathbf%7Bv%7D%0A%20%20&amp;=%201%20+%201%20+%200%20+%200%20+%200%20+%200%20%5C%5C%0A%20%20&amp;=%202%0A%5Cend%7Baligned%7D%0A"></p>
+<p>A product is 1 only when <strong>both</strong> users have the tag, so the numerator is simply the number of <strong>shared tags</strong>.</p>
+<p>In the denominator, squaring a 0 or a 1 leaves it unchanged. The lengths of the vectors are therefore <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B3%7D"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B5%7D">:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ccos%5Ctheta%20=%20%5Cfrac%7B2%7D%7B%5Csqrt%7B3%7D%5C,%5Csqrt%7B5%7D%7D%20%5Capprox%200.516%0A"></p>
+<p>Here Jaccard is the natural choice: it reads directly as the <strong>share of all tags that both users have</strong>. The same logic suits shopping-basket overlap, near-duplicate detection with <a href="../posts/minhashing-explained-with-examples.html">MinHashing</a>, and <strong>Intersection over Union (IoU)</strong> for bounding boxes.</p>
+</section>
+<section id="how-they-relate-on-01-data" class="level2">
+<h2 class="anchored" data-anchor-id="how-they-relate-on-01-data">How they relate on 0/1 data</h2>
+<p>For binary vectors, cosine similarity can be written with sets:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ccos%5Ctheta%20=%20%5Cfrac%7B%7CA%20%5Ccap%20B%7C%7D%7B%5Csqrt%7B%7CA%7C%5C,%7CB%7C%7D%7D%0A"></p>
+<p>The union is at least as large as each set, so it is at least <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B%7CA%7C%5C,%7CB%7C%7D">. Hence, for non-empty sets:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ccos%5Ctheta%20%5Cge%20J(A,%20B)%0A"></p>
+<p>The two are equal only when the sets are identical (both 1) or share nothing (both 0).</p>
+</section>
+<section id="choosing-quickly" class="level2">
+<h2 class="anchored" data-anchor-id="choosing-quickly">Choosing quickly</h2>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Rule of thumb
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Use <strong>Jaccard</strong> when the data is naturally a <strong>set</strong>, and we care about the fraction of items shared.</li>
+<li>Use <strong>cosine</strong> when the features have <strong>counts or weights</strong>, and we care about their proportions rather than their size.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Manning, C. D., Raghavan, P. and Schütze, H. (2008). <em>Introduction to Information Retrieval</em>. Cambridge University Press. <a href="https://nlp.stanford.edu/IR-book/html/htmledition/dot-products-1.html">Dot products</a>.</li>
+<li>Leskovec, J., Rajaraman, A. and Ullman, J. D. (2020). <em>Mining of Massive Datasets</em> (3rd ed.). Cambridge University Press. <a href="https://doi.org/10.1017/9781108684163">doi:10.1017/9781108684163</a>. <a href="https://web.archive.org/web/20241231004131/http://infolab.stanford.edu/~ullman/mmds/ch3.pdf">Chapter 3, Finding Similar Items</a> (archived copy): Sections 3.1 and 3.5, Jaccard similarity and cosine distance.</li>
+<li><a href="https://scikit-learn.org/stable/modules/metrics.html#cosine-similarity">Pairwise metrics: cosine similarity</a>, scikit-learn documentation.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Statistics</category>
+  <category>Programming</category>
+  <category>Explainer</category>
+  <guid>https://www.statmania.info/blog/posts/jaccard-vs-cosine-similarity.html</guid>
+  <pubDate>Mon, 30 Nov 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/jaccard-vs-cosine-similarity.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
+  <title>Locality-Sensitive Hashing: The Probability Behind the S-Curve</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/probabilistic-mechanics-of-locality-sensitive-hashing.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p><strong>Locality-Sensitive Hashing (LSH)</strong> finds similar items without comparing every pair of them, which is extremely slow for large datasets. It puts items into <strong>buckets</strong> so that similar ones are likely to land together, and we compare only those.</p>
+<p>Here we apply LSH to <a href="../posts/minhashing-explained-with-examples.html">MinHash signatures</a>, short columns of numbers that summarise documents.</p>
+<section id="the-setup-bands-and-rows" class="level2">
+<h2 class="anchored" data-anchor-id="the-setup-bands-and-rows">The setup: bands and rows</h2>
+<p>We write the signatures as the columns of a matrix, one column per document. Then we cut the matrix into <strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> bands</strong> of <strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> rows</strong> each, so a signature has length <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%20br">.</p>
+<p>Each band is hashed separately. Two documents become a <strong>candidate pair</strong> if they share a bucket in <strong>at least one</strong> band. We assume there are enough buckets that, in practice, only identical bands share one.</p>
+<p>We need just four quantities:</p>
+<ul>
+<li><strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds"></strong>: the Jaccard similarity of two documents</li>
+<li><strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"></strong>: the number of rows in a band</li>
+<li><strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"></strong>: the number of bands</li>
+<li><strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DP"></strong>: the probability that the two documents become a candidate pair</li>
+</ul>
+</section>
+<section id="deriving-the-formula" class="level2">
+<h2 class="anchored" data-anchor-id="deriving-the-formula">Deriving the formula</h2>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/lsh-2.png" class="img-fluid figure-img" alt="A red S-shaped curve of the probability of sharing a bucket against the similarity s of two sets, rising sharply near the threshold t, approximately (1/b) to the power 1/r. Beside it, the parts of the formula 1 minus (1 minus s to the r) to the b are labelled in four steps."></p>
+<figcaption>The probability of sharing a bucket against similarity. The numbers (1) to (4) show the order in which the formula is built. Slide from <em>Mining of Massive Datasets</em> (Leskovec, Rajaraman and Ullman), with numbers added.</figcaption>
+</figure>
+</div>
+<p>We build the formula from the inside out. By the MinHash property, two signatures agree in any one row with probability <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds">. Treating the rows as independent:</p>
+<ol type="1">
+<li><strong>All rows of a band are equal:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds%5Er"></li>
+<li><strong>Some row of a band is unequal:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1%20-%20s%5Er"></li>
+<li><strong>None of the <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> bands is identical:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1%20-%20s%5Er)%5Eb"></li>
+<li><strong>At least one band is identical:</strong> the complement of step 3</li>
+</ol>
+<p>Therefore:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AP%20=%201%20-%20(1%20-%20s%5Er)%5Eb%0A"></p>
+</section>
+<section id="the-s-curve-and-its-threshold" class="level2">
+<h2 class="anchored" data-anchor-id="the-s-curve-and-its-threshold">The S-curve and its threshold</h2>
+<p>Plotted against <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds">, this probability forms an <strong>S-curve</strong>:</p>
+<ul>
+<li>When <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds"> is low, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DP"> is close to 0, so the pair is usually filtered out.</li>
+<li>When <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds"> is high, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DP"> is close to 1, so the pair is usually kept.</li>
+<li>In between, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DP"> rises steeply around a <strong>threshold</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dt">:</li>
+</ul>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0At%20%5Capprox%20%5Cleft(%5Cfrac%7B1%7D%7Bb%7D%5Cright)%5E%7B1/r%7D%0A"></p>
+<p>The picture above is idealised: it draws the rise as almost vertical. With realistic values of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr">, the curve climbs more gradually.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The formula for <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dt"> is only an approximation. With <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db%20=%2020"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr%20=%205"> it gives 0.55, while <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DP"> reaches 0.5 at a similarity of about 0.51.</p>
+</div>
+</div>
+</section>
+<section id="example-20-bands-of-5-rows" class="level2">
+<h2 class="anchored" data-anchor-id="example-20-bands-of-5-rows">Example: 20 bands of 5 rows</h2>
+<p>Let <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db%20=%2020"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr%20=%205">, so each signature holds <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D20%20%5Ctimes%205%20=%20100"> hash values. The threshold is:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0At%20%5Capprox%20%5Cleft(%5Cfrac%7B1%7D%7B20%7D%5Cright)%5E%7B1/5%7D%20%5Capprox%200.55%0A"></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/lsh-1.png" class="img-fluid figure-img" alt="Table of similarity s and the probability 1 minus (1 minus s to the 5) to the 20: 0.2 gives .006, 0.3 gives .047, 0.4 gives .186, 0.5 gives .470, 0.6 gives .802, 0.7 gives .975 and 0.8 gives .9996."></p>
+<figcaption>Probability of becoming a candidate pair for different similarities. Slide from <em>Mining of Massive Datasets</em>.</figcaption>
+</figure>
+</div>
+<p>Reading the table:</p>
+<ul>
+<li><strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds%20=%200.2">:</strong> only 0.6% of such pairs become candidates, so we almost never waste time on them.</li>
+<li><strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds%20=%200.4">:</strong> 18.6% get through. Most are filtered out, but not all.</li>
+<li><strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds%20=%200.6">:</strong> just above the threshold, the chance jumps to 80.2%.</li>
+<li><strong><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds%20=%200.8">:</strong> the chance is 99.96%, so only about 1 pair in 2,800 is missed.</li>
+</ul>
+</section>
+<section id="two-kinds-of-error" class="level2">
+<h2 class="anchored" data-anchor-id="two-kinds-of-error">Two kinds of error</h2>
+<p>No choice of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> gives a perfect step, so LSH makes two kinds of mistakes:</p>
+<ul>
+<li><strong>False positives:</strong> dissimilar pairs that become candidates. We remove them by checking each candidate pair afterwards, at the cost of extra work.</li>
+<li><strong>False negatives:</strong> similar pairs that never share a bucket. We never compare them, so they are lost.</li>
+</ul>
+</section>
+<section id="tuning-the-filter" class="level2">
+<h2 class="anchored" data-anchor-id="tuning-the-filter">Tuning the filter</h2>
+<p>Changing <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> moves the curve:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%20br"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dt"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DP"> at <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds%20=%200.4"></th>
+<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DP"> at <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds%20=%200.8"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">100</td>
+<td style="text-align: center;">0.55</td>
+<td style="text-align: center;">0.186</td>
+<td style="text-align: center;">0.9996</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">250</td>
+<td style="text-align: center;">0.46</td>
+<td style="text-align: center;">0.402</td>
+<td style="text-align: center;">&gt; 0.9999</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">0.63</td>
+<td style="text-align: center;">0.098</td>
+<td style="text-align: center;">0.981</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">160</td>
+<td style="text-align: center;">0.69</td>
+<td style="text-align: center;">0.013</td>
+<td style="text-align: center;">0.975</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>More bands (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db">)</strong> shift the curve to the left. We miss fewer similar pairs but check more dissimilar ones.</li>
+<li><strong>More rows (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr">)</strong> shift it to the right. We check fewer dissimilar pairs but miss more similar ones.</li>
+<li><strong>Increasing both</strong> can make the curve steeper while keeping the threshold in place, but needs longer signatures.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Rule of thumb
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>First decide how similar two documents must be to interest us. Then choose <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> so that <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dt"> is near that value, a little lower if missing a pair is costly, or a little higher if checking pairs is costly.</p>
+</div>
+</div>
+</section>
+<section id="key-takeaways" class="level2">
+<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>LSH replaces a <a href="../posts/brute-force-algorithm-explained.html">brute-force</a> comparison of all pairs with a check of candidate pairs only.</li>
+<li>A pair with similarity <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ds"> becomes a candidate with probability <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1%20-%20(1%20-%20s%5Er)%5Eb">.</li>
+<li>The threshold <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1/b)%5E%7B1/r%7D"> tells us roughly where the filter switches from rejecting to accepting.</li>
+<li>With <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db%20=%2020"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr%20=%205">, most pairs below 0.4 similarity are removed, and nearly all pairs at 0.8 or above are kept.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Leskovec, J., Rajaraman, A. and Ullman, J. D. (2020). <em>Mining of Massive Datasets</em> (3rd ed.). Cambridge University Press. <a href="https://doi.org/10.1017/9781108684163">doi:10.1017/9781108684163</a>. <a href="https://web.archive.org/web/20241231004131/http://infolab.stanford.edu/~ullman/mmds/ch3.pdf">Chapter 3, Finding Similar Items</a> (archived copy): Section 3.4, LSH for documents and the analysis of banding.</li>
+<li>Broder, A. Z. (1997). <a href="https://doi.org/10.1109/SEQUEN.1997.666900">On the resemblance and containment of documents</a>. <em>Proceedings of Compression and Complexity of SEQUENCES</em>, 21–29.</li>
+<li><a href="https://ekzhu.com/datasketch/lsh.html">MinHash LSH</a>, documentation of the <code>datasketch</code> Python library.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Programming</category>
+  <category>Statistics</category>
+  <category>Explainer</category>
+  <guid>https://www.statmania.info/blog/posts/probabilistic-mechanics-of-locality-sensitive-hashing.html</guid>
+  <pubDate>Mon, 30 Nov 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/lsh-2.png" medium="image" type="image/png" height="97" width="144"/>
+</item>
 <item>
   <title>Data Mining vs Machine Learning: How Are They Related?</title>
   <dc:creator>Abdullah Al Mahmud</dc:creator>
@@ -4772,757 +5488,6 @@ Note
   <guid>https://www.statmania.info/blog/posts/charishma-of-clt.html</guid>
   <pubDate>Fri, 20 Nov 2026 18:00:00 GMT</pubDate>
   <media:content url="https://www.statmania.info/blog/img/charisma-of-clt.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Complex Numbers: Why They Are as Real as Real Numbers, and How They Simplify Calculations</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/complex-numbers.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/complex-numbers.svg" class="img-fluid figure-img" alt="A complex plane with a horizontal real axis and a vertical imaginary axis, a circle around the origin, and an arrow from the origin to a point on the circle at angle theta."></p>
-<figcaption>The complex plane: a real axis, an imaginary axis, and a point on the unit circle written as r·e^(iθ).</figcaption>
-</figure>
-</div>
-<p>Complex numbers are just as “real” as real numbers: both are abstract models that people created to describe the physical world. The labels “real” and “imaginary” are historical accidents, and complex numbers are essential for modelling waves, rotations and oscillations.</p>
-<section id="why-they-are-equally-real" class="level2">
-<h2 class="anchored" data-anchor-id="why-they-are-equally-real">Why they are equally “real”</h2>
-<ul>
-<li><strong>Both are human abstractions.</strong> We cannot hold <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D-5"> or <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cpi"> in our hands any more than we can hold <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Di%20=%20%5Csqrt%7B-1%7D">. Each is a set of rules that reliably predicts how nature behaves.</li>
-<li><strong>An unfortunate name.</strong> In the 17th century René Descartes called these numbers “imaginary”, as a mild insult, because square roots of negative numbers troubled him. The name stuck, although the numbers are completely consistent.</li>
-<li><strong>Two-dimensional numbers.</strong> A real number sits on a line. A complex number <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dz%20=%20a%20+%20bi"> sits on a plane, with a real part <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Da"> and an imaginary part <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db">. Multiplying by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Di"> is a 90-degree rotation, which is as physical as moving forward or backward.</li>
-</ul>
-</section>
-<section id="the-complex-plane" class="level2">
-<h2 class="anchored" data-anchor-id="the-complex-plane">The complex plane</h2>
-<p>We draw the real part on the horizontal axis and the imaginary part on the vertical axis. So <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dz%20=%203%20+%202i"> is the point 3 to the right and 2 up.</p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/complex-numbers_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="The complex plane with a horizontal Real axis and a vertical Imaginary axis. An arrow runs from the origin to the point 3 + 2i, with dashed lines to the axes and an arc marking its angle of about 34 degrees." width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The same point can be described by its length and direction, the <strong>polar form</strong>:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Az%20=%20r%5C,e%5E%7Bi%5Ctheta%7D%20=%20r(%5Ccos%5Ctheta%20+%20i%5Csin%5Ctheta),%20%5Cqquad%20r%20=%20%5Csqrt%7Ba%5E2%20+%20b%5E2%7D%0A"></p>
-<p>Here <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr%20=%20%5Csqrt%7B3%5E2%20+%202%5E2%7D%20=%20%5Csqrt%7B13%7D%20%5Capprox%203.61"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctheta%20%5Capprox%2033.7%5E%5Ccirc">.</p>
-</section>
-<section id="multiplying-by-i-rotates-by-90-degrees" class="level2">
-<h2 class="anchored" data-anchor-id="multiplying-by-i-rotates-by-90-degrees">Multiplying by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Di"> rotates by 90 degrees</h2>
-<p>Complex arithmetic follows the usual rules together with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Di%5E2%20=%20-1">. For example:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A(1%20+%202i)(3%20-%20i)%20=%203%20-%20i%20+%206i%20-%202i%5E2%20=%205%20+%205i%0A"></p>
-<p>Multiplying our point by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Di"> turns it a quarter turn counter-clockwise, and four turns bring it back:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A3%20+%202i%20%5C;%5Cto%5C;%20-2%20+%203i%20%5C;%5Cto%5C;%20-3%20-%202i%20%5C;%5Cto%5C;%202%20-%203i%20%5C;%5Cto%5C;%203%20+%202i%0A"></p>
-<p>More generally, <strong>multiplying complex numbers multiplies their lengths and adds their angles.</strong> This one fact is behind most of the shortcuts below.</p>
-</section>
-<section id="how-complex-numbers-ease-real-world-calculations" class="level2">
-<h2 class="anchored" data-anchor-id="how-complex-numbers-ease-real-world-calculations">How complex numbers ease real-world calculations</h2>
-<p>Complex numbers replace messy trigonometry with simple arithmetic. Here are small examples that we can do by hand.</p>
-<section id="ac-circuits" class="level3">
-<h3 class="anchored" data-anchor-id="ac-circuits">1. AC circuits</h3>
-<p>In alternating current, voltage and current oscillate like waves and drift out of step. Engineers give each component a complex <strong>impedance</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DZ">: a resistor is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DR">, an inductor is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DjX_L"> (engineers write <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dj"> for <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Di">). Series impedances simply add, and Ohm’s law <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DI%20=%20V/Z"> still holds.</p>
-<p>Take a resistor of 3 <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5COmega"> in series with an inductor of 4 <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5COmega"> (reactance), driven by 10 V:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AZ%20=%203%20+%204j,%20%5Cqquad%20%7CZ%7C%20=%20%5Csqrt%7B3%5E2%20+%204%5E2%7D%20=%205%5C%20%5COmega%0A"></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AI%20=%20%5Cfrac%7B10%7D%7B3%20+%204j%7D%20=%20%5Cfrac%7B10(3%20-%204j)%7D%7B(3%20+%204j)(3%20-%204j)%7D%20=%20%5Cfrac%7B30%20-%2040j%7D%7B25%7D%20=%201.2%20-%201.6j%0A"></p>
-<p>The size of the current is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%7CI%7C%20=%2010/5%20=%202"> A, and its angle is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctan%5E%7B-1%7D(-1.6/1.2)%20%5Capprox%20-53%5E%5Ccirc">, so the current <strong>lags the voltage by 53 degrees</strong>. One short calculation gives both the amount and the timing. With sines and cosines we would be solving a differential equation or juggling phase-shift identities.</p>
-</section>
-<section id="rotating-points-in-2d-graphics" class="level3">
-<h3 class="anchored" data-anchor-id="rotating-points-in-2d-graphics">2. Rotating points in 2D graphics</h3>
-<p>Rotating a point <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(x,%20y)"> by an angle <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctheta"> normally needs the matrix</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Bpmatrix%7D%20x'%20%5C%5C%20y'%20%5Cend%7Bpmatrix%7D%20=%0A%5Cbegin%7Bpmatrix%7D%20%5Ccos%5Ctheta%20&amp;%20-%5Csin%5Ctheta%20%5C%5C%20%5Csin%5Ctheta%20&amp;%20%5Ccos%5Ctheta%20%5Cend%7Bpmatrix%7D%0A%5Cbegin%7Bpmatrix%7D%20x%20%5C%5C%20y%20%5Cend%7Bpmatrix%7D%0A"></p>
-<p>With complex numbers it is a single multiplication, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dz'%20=%20z%5C,e%5E%7Bi%5Ctheta%7D">. To rotate the point <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1,%201)"> by 45 degrees, multiply by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Cpi/4%7D%20=%20(1%20+%20i)/%5Csqrt%7B2%7D"> (since <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cpi/4"> radians is exactly 45 degrees):</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A(1%20+%20i)%5Ccdot%5Cfrac%7B1%20+%20i%7D%7B%5Csqrt%7B2%7D%7D%20=%20%5Cfrac%7B1%20+%202i%20+%20i%5E2%7D%7B%5Csqrt%7B2%7D%7D%20=%20%5Cfrac%7B2i%7D%7B%5Csqrt%7B2%7D%7D%20=%20%5Csqrt%7B2%7D%5C,i%0A"></p>
-<p>So <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1,%201)"> moves to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(0,%20%5Csqrt%7B2%7D)">, straight up the imaginary axis, exactly as a 45-degree turn should. Chaining two rotations just multiplies the factors.</p>
-</section>
-<section id="signals-and-wi-fi" class="level3">
-<h3 class="anchored" data-anchor-id="signals-and-wi-fi">3. Signals and Wi-Fi</h3>
-<p>A wave needs both a cosine and a sine to describe its size and timing. The single complex number <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Comega%20t%7D%20=%20%5Ccos%5Comega%20t%20+%20i%5Csin%5Comega%20t"> carries both at once. This is why the Fast Fourier Transform (FFT), which splits a messy signal into clean frequencies, is written with complex numbers. The same idea powers Wi-Fi, streaming video and phone calls.</p>
-</section>
-<section id="other-places" class="level3">
-<h3 class="anchored" data-anchor-id="other-places">4. Other places</h3>
-<ul>
-<li><strong>Quantum mechanics.</strong> Schrödinger’s equation, which governs atoms, lasers and semiconductors, contains <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Di"> explicitly.</li>
-<li><strong>Control systems and aviation.</strong> Engineers place a system’s behaviour on the complex plane to see whether an aircraft will settle after turbulence or spiral out of control.</li>
-</ul>
-</section>
-</section>
-<section id="drawing-a-circle-with-complex-numbers-in-r" class="level2">
-<h2 class="anchored" data-anchor-id="drawing-a-circle-with-complex-numbers-in-r">Drawing a circle with complex numbers in R</h2>
-<p>The equation of a circle with centre <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(h,%20k)"> and radius <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> is usually written as an implicit equation:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A(x%20-%20h)%5E2%20+%20(y%20-%20k)%5E2%20=%20r%5E2%0A"></p>
-<p>It describes the circle but does not tell us how to plot it: <code>plot()</code> needs points, so we must solve for <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dy"> twice (upper and lower halves). In the complex plane the same circle is one compact formula, with the centre <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dc%20=%20h%20+%20ki">:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%7Cz%20-%20c%7C%20=%20r%20%5Cquad%5CLongleftrightarrow%5Cquad%20z%20=%20c%20+%20r%5C,e%5E%7Bi%20t%7D,%20%5Cquad%200%20%5Cle%20t%20%3C%202%5Cpi%0A"></p>
-<p>As <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dt"> runs around, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bit%7D"> walks once round the unit circle, so we get the points directly:</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">c0 <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>i      <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># centre</span></span>
-<span id="cb1-2">r  <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>           <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># radius</span></span>
-<span id="cb1-3">t  <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">seq</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> pi, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">length.out =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">200</span>)</span>
-<span id="cb1-4"></span>
-<span id="cb1-5">z  <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> c0 <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> r <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">exp</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>i <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> t)</span>
-<span id="cb1-6"></span>
-<span id="cb1-7"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">re =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Re</span>(z), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">im =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Im</span>(z)), <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(re, im)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-8">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_hline</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">yintercept =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_vline</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">xintercept =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-9">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_path</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"steelblue"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">linewidth =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-10">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">annotate</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"point"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Re</span>(c0), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">Im</span>(c0), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"tomato"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">size =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-11">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coord_fixed</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-12">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Real axis"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Imaginary axis"</span>)</span></code></pre></div></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/complex-numbers_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="A circle of radius 3 centred at 2 + 1i drawn in the complex plane, with its centre marked and the Real and Imaginary axes labelled." width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>With real numbers we would write <code>x &lt;- h + r * cos(t)</code> and <code>y &lt;- k + r * sin(t)</code> separately. Complex numbers pack both coordinates into one value, so shifting (adding <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dc">), scaling (multiplying by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr">) and rotating (multiplying by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Calpha%7D">) are single operations on <code>z</code>.</p>
-</div>
-</div>
-</section>
-<section id="key-takeaway" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaway">Key takeaway</h2>
-<ul>
-<li>A complex number is a point (or arrow) on a plane: real part along one axis, imaginary part along the other.</li>
-<li>Multiplication scales lengths and adds angles, so rotation becomes multiplication.</li>
-<li>That makes AC circuit analysis, rotations, frequency analysis and curve drawing shorter and cleaner.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Mathematics</category>
-  <category>R</category>
-  <category>Tutorial</category>
-  <guid>https://www.statmania.info/blog/posts/complex-numbers.html</guid>
-  <pubDate>Fri, 20 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/complex-numbers.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Weighted Average Explained with Examples</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/weighted-average-explained-with-examples.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/weighted-average-explained.svg" class="img-fluid figure-img" alt="Left: a uniform bar balanced at its midpoint. Right: a hammer with a heavy head, balanced near the head, away from its midpoint."></p>
-<figcaption>A uniform bar balances at its midpoint; a hammer, heavy at one end, balances near its head. Weights shift the average the same way.</figcaption>
-</figure>
-</div>
-<section id="starting-with-the-simple-mean" class="level2">
-<h2 class="anchored" data-anchor-id="starting-with-the-simple-mean">Starting with the simple mean</h2>
-<p>Let’s consider this data:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1">2, 4, 6</span></code></pre></div></div>
-<p>The arithmetic mean is 4, since (2 + 4 + 6) / 3 = 4. Here every value counts equally.</p>
-</section>
-<section id="when-values-are-not-equally-important" class="level2">
-<h2 class="anchored" data-anchor-id="when-values-are-not-equally-important">When values are not equally important</h2>
-<p>Now let’s say these are marks given by three judges to a participant in a competition. The first judge is more experienced, so whatever that judge gives should carry more weight. We multiply each mark by a weight:</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Judge</th>
-<th style="text-align: center;">Mark (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx">)</th>
-<th style="text-align: center;">Weight (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dw">)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">2</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">1.5</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">1</td>
-</tr>
-</tbody>
-</table>
-<p>The average now tilts toward the marks with more weight. Like a hammer, more weight on one side shifts the centre of gravity.</p>
-</section>
-<section id="the-formula" class="level2">
-<h2 class="anchored" data-anchor-id="the-formula">The formula</h2>
-<p>The weighted average is the sum of each value times its weight, divided by the sum of the weights:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbar%7Bx%7D_w%20=%20%5Cfrac%7B%5Csum_%7Bi=1%7D%5E%7Bn%7D%20w_i%20x_i%7D%7B%5Csum_%7Bi=1%7D%5E%7Bn%7D%20w_i%7D%0A"></p>
-<p>Dividing by the total weight keeps the result on the same scale as the data. If all weights are equal, it reduces to the ordinary mean.</p>
-</section>
-<section id="example-1-the-judges" class="level2">
-<h2 class="anchored" data-anchor-id="example-1-the-judges">Example 1: the judges</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Judge</th>
-<th style="text-align: center;">Mark (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx">)</th>
-<th style="text-align: center;">Weight (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dw">)</th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dw%20%5Ctimes%20x"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">4</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">1.5</td>
-<td style="text-align: center;">6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">6</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">6</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><strong>Total</strong></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><strong>4.5</strong></td>
-<td style="text-align: center;"><strong>16</strong></td>
-</tr>
-</tbody>
-</table>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbar%7Bx%7D_w%20=%20%5Cfrac%7B2%20%5Ctimes%202%20+%204%20%5Ctimes%201.5%20+%206%20%5Ctimes%201%7D%7B2%20+%201.5%20+%201%7D%20=%20%5Cfrac%7B4%20+%206%20+%206%7D%7B4.5%7D%20=%20%5Cfrac%7B16%7D%7B4.5%7D%20%5Capprox%203.56%0A"></p>
-<p>The weighted average (3.56) is lower than the simple mean (4), because the lowest mark came from the most trusted judge.</p>
-</section>
-<section id="example-2-course-grades" class="level2">
-<h2 class="anchored" data-anchor-id="example-2-course-grades">Example 2: course grades</h2>
-<p>A student scores 90 in Math (4 credits), 80 in English (3 credits) and 70 in Art (2 credits). The simple mean is 80, but a 4-credit course should count more than a 2-credit one.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Course</th>
-<th style="text-align: center;">Score (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx">)</th>
-<th style="text-align: center;">Credits (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dw">)</th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dw%20%5Ctimes%20x"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">Math</td>
-<td style="text-align: center;">90</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">360</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">English</td>
-<td style="text-align: center;">80</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">240</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Art</td>
-<td style="text-align: center;">70</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">140</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><strong>Total</strong></td>
-<td style="text-align: center;"></td>
-<td style="text-align: center;"><strong>9</strong></td>
-<td style="text-align: center;"><strong>740</strong></td>
-</tr>
-</tbody>
-</table>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbar%7Bx%7D_w%20=%20%5Cfrac%7B90%20%5Ctimes%204%20+%2080%20%5Ctimes%203%20+%2070%20%5Ctimes%202%7D%7B4%20+%203%20+%202%7D%20=%20%5Cfrac%7B360%20+%20240%20+%20140%7D%7B9%7D%20=%20%5Cfrac%7B740%7D%7B9%7D%20%5Capprox%2082.22%0A"></p>
-<p>The weighted average is higher than the simple mean, since the best score sits in the heaviest course.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Weights need not add up to 1 or 100. Dividing by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csum%20w"> takes care of that. If they do sum to 1 (for example 0.5, 0.3, 0.2), the denominator is 1 and the average is just <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csum%20w_i%20x_i">.</p>
-</div>
-</div>
-</section>
-<section id="key-takeaway" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaway">Key takeaway</h2>
-<ul>
-<li>Use the simple mean when every value is equally important.</li>
-<li>Use a weighted average when some values matter more (expert judges, credit hours, group sizes).</li>
-<li>The result always lies between the smallest and largest value, pulled toward the heaviest weights.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Statistics</category>
-  <category>Tutorial</category>
-  <guid>https://www.statmania.info/blog/posts/weighted-average-explained-with-examples.html</guid>
-  <pubDate>Fri, 20 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/weighted-average-explained.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>The Law of Large Numbers: What It Is and What It Is Not</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/what-is-law-of-large-numbers-what-it-is-not.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/law-of-large-numbers.svg" class="img-fluid figure-img" alt="A line chart of the running proportion of heads against the number of flips: large swings at first, then settling toward the 0.5 line."></p>
-<figcaption>The running proportion of heads swings wildly at first, then settles near 0.5.</figcaption>
-</figure>
-</div>
-<section id="what-it-says" class="level2">
-<h2 class="anchored" data-anchor-id="what-it-says">What it says</h2>
-<p>The <strong>law of large numbers</strong> (LLN) says that as we collect more independent observations from the same distribution, the sample mean gets closer to the true mean:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbar%7BX%7D_n%20=%20%5Cfrac%7BX_1%20+%20X_2%20+%20%5Ccdots%20+%20X_n%7D%7Bn%7D%20%5C;%5Clongrightarrow%5C;%20%5Cmu%20%5Cquad%20%5Ctext%7Bas%20%7D%20n%20%5Cto%20%5Cinfty%0A"></p>
-<p>For a fair coin, let <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DX%20=%201"> for heads and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D0"> for tails. Then <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmu%20=%200.5">, and the proportion of heads should approach 0.5 as we flip more.</p>
-</section>
-<section id="seeing-it-in-r" class="level2">
-<h2 class="anchored" data-anchor-id="seeing-it-in-r">Seeing it in R</h2>
-<p>Let’s flip a fair coin 10,000 times and look at the running proportion of heads.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(ggplot2)</span>
-<span id="cb1-2"></span>
-<span id="cb1-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">42</span>)</span>
-<span id="cb1-4">n <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">10000</span></span>
-<span id="cb1-5">flips <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rbinom</span>(n, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.5</span>)</span>
-<span id="cb1-6">running <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cumsum</span>(flips) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">seq_len</span>(n)</span>
-<span id="cb1-7"></span>
-<span id="cb1-8">df <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">n =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">seq_len</span>(n), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">prop =</span> running)</span>
-<span id="cb1-9"></span>
-<span id="cb1-10"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(df, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(n, prop)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-11">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_line</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"steelblue"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-12">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_hline</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">yintercept =</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.5</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">linetype =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"dashed"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"red"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-13">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale_x_log10</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-14">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Number of flips (log scale)"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Proportion of heads"</span>)</span></code></pre></div></div>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/what-is-law-of-large-numbers-what-it-is-not_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Running proportion of heads against the number of flips on a log scale: it fluctuates widely for small n and settles close to 0.5 for large n." width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The values at a few sample sizes:</p>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>      n heads proportion
-1    10     8     0.8000
-2   100    55     0.5500
-3  1000   473     0.4730
-4 10000  4999     0.4999</code></pre>
-</div>
-</div>
-<p>With 10 flips the proportion is far from 0.5; with 10,000 it is very close.</p>
-</section>
-<section id="what-it-is-not" class="level2">
-<h2 class="anchored" data-anchor-id="what-it-is-not">What it is not</h2>
-<section id="it-is-not-the-gamblers-fallacy" class="level3">
-<h3 class="anchored" data-anchor-id="it-is-not-the-gamblers-fallacy">1. It is not the gambler’s fallacy</h3>
-<p>After five heads in a row, tails is <strong>not</strong> “due”. The coin has no memory, and the next flip is still 50/50. The LLN does not say the past is corrected; it says the early streak gets <strong>diluted</strong> by the many flips that follow.</p>
-</section>
-<section id="it-does-not-say-counts-even-out" class="level3">
-<h3 class="anchored" data-anchor-id="it-does-not-say-counts-even-out">2. It does not say counts even out</h3>
-<p>The <em>proportion</em> approaches 0.5, but the <em>difference</em> between heads and tails does not shrink. It typically grows, like <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7Bn%7D">. Let’s check by repeating the experiment 5,000 times for each <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn">:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">set.seed</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>)</span>
-<span id="cb3-2">sizes <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">100</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">10000</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1000000</span>)</span>
-<span id="cb3-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">sapply</span>(sizes, <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">function</span>(n) {</span>
-<span id="cb3-4">  heads <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">rbinom</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5000</span>, n, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.5</span>)</span>
-<span id="cb3-5">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">mean</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">abs</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> heads <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> n))</span>
-<span id="cb3-6">})</span></code></pre></div></div>
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>      n avg_abs_diff avg_prop_off
-1 1e+02          8.0      0.07991
-2 1e+04         78.2      0.00782
-3 1e+06        794.8      0.00079</code></pre>
-</div>
-</div>
-<p>The gap between heads and tails grows from about 8 to about 800, yet as a share of the flips it shrinks toward 0.</p>
-</section>
-<section id="it-is-not-a-promise-for-small-samples" class="level3">
-<h3 class="anchored" data-anchor-id="it-is-not-a-promise-for-small-samples">3. It is not a promise for small samples</h3>
-<p>The LLN is a statement about the long run. Ten flips can easily give 8 heads, as in our simulation. Believing that small samples must look like the population is sometimes called the “law of small numbers”, and it is a mistake.</p>
-</section>
-<section id="it-does-not-make-a-single-outcome-predictable" class="level3">
-<h3 class="anchored" data-anchor-id="it-does-not-make-a-single-outcome-predictable">4. It does not make a single outcome predictable</h3>
-<p>The LLN describes averages over many trials, not the next trial. A casino cannot predict one spin, but it can predict its profit over a million spins.</p>
-</section>
-<section id="it-does-not-always-apply" class="level3">
-<h3 class="anchored" data-anchor-id="it-does-not-always-apply">5. It does not always apply</h3>
-<p>The LLN needs conditions. The observations should be independent (or weakly dependent) draws from the same distribution, and that distribution must have a finite mean. The Cauchy distribution has no mean, so its sample average never settles, however large <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> is.</p>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Don’t confuse the LLN with the <strong>central limit theorem</strong>. The LLN says the sample mean approaches <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmu">. The CLT describes the <em>shape</em> of the fluctuations around <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmu">: roughly normal, with spread <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csigma%20/%20%5Csqrt%7Bn%7D">.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="a-limit-that-is-not-the-law-of-large-numbers" class="level2">
-<h2 class="anchored" data-anchor-id="a-limit-that-is-not-the-law-of-large-numbers">A limit that is not the law of large numbers</h2>
-<p>Not every “settles toward 0.5” story is the LLN. Let’s pick a number <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DX"> uniformly from <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1,%202,%20%5Cdots,%20n"> with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> odd, and ask for the probability that it exceeds the mean. The mean is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(n+1)/2">, so exactly <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(n-1)/2"> of the <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> values lie above it:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AP(X%20%3E%20%5Ctext%7Bmean%7D)%20=%20%5Cfrac%7Bn-1%7D%7B2n%7D%0A"></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"></th>
-<th style="text-align: center;">3</th>
-<th style="text-align: center;">5</th>
-<th style="text-align: center;">11</th>
-<th style="text-align: center;">101</th>
-<th style="text-align: center;">1001</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DP(X%20%3E%20%5Ctext%7Bmean%7D)"></td>
-<td style="text-align: center;">0.3333</td>
-<td style="text-align: center;">0.4000</td>
-<td style="text-align: center;">0.4545</td>
-<td style="text-align: center;">0.4950</td>
-<td style="text-align: center;">0.4995</td>
-</tr>
-</tbody>
-</table>
-<p>The values creep toward 0.5, but there is no randomness in this table. Each entry is an exact number from algebra, and the limit is the ordinary limit of a sequence.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;"></th>
-<th style="text-align: left;">This example</th>
-<th style="text-align: left;">Law of large numbers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">What changes with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"></td>
-<td style="text-align: left;">the distribution itself (more points)</td>
-<td style="text-align: left;">the number of repeated trials of one fixed experiment</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Randomness</td>
-<td style="text-align: left;">none; exact fixed numbers</td>
-<td style="text-align: left;">each trial is random, so the running average bounces at first</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Type of convergence</td>
-<td style="text-align: left;">deterministic limit of a sequence of probabilities</td>
-<td style="text-align: left;">the random sample mean approaches <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cmu"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Guarantee</td>
-<td style="text-align: left;">follows from the formula</td>
-<td style="text-align: left;">random fluctuations average out over many trials</td>
-</tr>
-</tbody>
-</table>
-<p>If anything, this example is closer to <strong>convergence in distribution</strong>: a discrete uniform distribution on <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> points, rescaled to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5B0,%201%5D">, approaches the continuous uniform distribution as <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%5Cto%20%5Cinfty">. The LLN is about something else, namely random sample averages.</p>
-</section>
-<section id="key-takeaway" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaway">Key takeaway</h2>
-<ul>
-<li>Large samples give reliable averages, which is why surveys, trials and insurers work.</li>
-<li>The coin never “evens things out”; a larger sample just dilutes early luck.</li>
-<li>The LLN is about the average of many trials, not the next one.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Statistics</category>
-  <category>Probability</category>
-  <category>R</category>
-  <guid>https://www.statmania.info/blog/posts/what-is-law-of-large-numbers-what-it-is-not.html</guid>
-  <pubDate>Fri, 20 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/law-of-large-numbers.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>

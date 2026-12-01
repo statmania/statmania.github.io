@@ -1,0 +1,118 @@
+---
+title: "Locality-Sensitive Hashing: The Probability Behind the S-Curve"
+description: "Locality-Sensitive Hashing finds similar documents without comparing every pair. We derive the formula behind its S-curve, work through an example and see how to tune it."
+date: "2026-12-01"
+categories: [Programming, Statistics, Explainer]
+tags: [algorithms, machine-learning, probability]
+author: "Abdullah Al Mahmud"
+image: ../img/lsh-2.png
+---
+
+**Locality-Sensitive Hashing (LSH)** finds similar items without comparing every pair of them, which is extremely slow for large datasets. It puts items into **buckets** so that similar ones are likely to land together, and we compare only those.
+
+Here we apply LSH to [MinHash signatures](minhashing-explained-with-examples.qmd), short columns of numbers that summarise documents.
+
+## The setup: bands and rows
+
+We write the signatures as the columns of a matrix, one column per document. Then we cut the matrix into **$b$ bands** of **$r$ rows** each, so a signature has length $n = br$.
+
+Each band is hashed separately. Two documents become a **candidate pair** if they share a bucket in **at least one** band. We assume there are enough buckets that, in practice, only identical bands share one.
+
+We need just four quantities:
+
+- **$s$**: the Jaccard similarity of two documents
+- **$r$**: the number of rows in a band
+- **$b$**: the number of bands
+- **$P$**: the probability that the two documents become a candidate pair
+
+## Deriving the formula
+
+![The probability of sharing a bucket against similarity. The numbers (1) to (4) show the order in which the formula is built. Slide from *Mining of Massive Datasets* (Leskovec, Rajaraman and Ullman), with numbers added.](../img/lsh-2.png){fig-alt="A red S-shaped curve of the probability of sharing a bucket against the similarity s of two sets, rising sharply near the threshold t, approximately (1/b) to the power 1/r. Beside it, the parts of the formula 1 minus (1 minus s to the r) to the b are labelled in four steps."}
+
+We build the formula from the inside out. By the MinHash property, two signatures agree in any one row with probability $s$. Treating the rows as independent:
+
+1. **All rows of a band are equal:** $s^r$
+2. **Some row of a band is unequal:** $1 - s^r$
+3. **None of the $b$ bands is identical:** $(1 - s^r)^b$
+4. **At least one band is identical:** the complement of step 3
+
+Therefore:
+
+$$
+P = 1 - (1 - s^r)^b
+$$
+
+## The S-curve and its threshold
+
+Plotted against $s$, this probability forms an **S-curve**:
+
+- When $s$ is low, $P$ is close to 0, so the pair is usually filtered out.
+- When $s$ is high, $P$ is close to 1, so the pair is usually kept.
+- In between, $P$ rises steeply around a **threshold** $t$:
+
+$$
+t \approx \left(\frac{1}{b}\right)^{1/r}
+$$
+
+The picture above is idealised: it draws the rise as almost vertical. With realistic values of $b$ and $r$, the curve climbs more gradually.
+
+::: {.callout-note}
+The formula for $t$ is only an approximation. With $b = 20$ and $r = 5$ it gives 0.55, while $P$ reaches 0.5 at a similarity of about 0.51.
+:::
+
+## Example: 20 bands of 5 rows
+
+Let $b = 20$ and $r = 5$, so each signature holds $20 \times 5 = 100$ hash values. The threshold is:
+
+$$
+t \approx \left(\frac{1}{20}\right)^{1/5} \approx 0.55
+$$
+
+![Probability of becoming a candidate pair for different similarities. Slide from *Mining of Massive Datasets*.](../img/lsh-1.png){fig-alt="Table of similarity s and the probability 1 minus (1 minus s to the 5) to the 20: 0.2 gives .006, 0.3 gives .047, 0.4 gives .186, 0.5 gives .470, 0.6 gives .802, 0.7 gives .975 and 0.8 gives .9996."}
+
+Reading the table:
+
+- **$s = 0.2$:** only 0.6% of such pairs become candidates, so we almost never waste time on them.
+- **$s = 0.4$:** 18.6% get through. Most are filtered out, but not all.
+- **$s = 0.6$:** just above the threshold, the chance jumps to 80.2%.
+- **$s = 0.8$:** the chance is 99.96%, so only about 1 pair in 2,800 is missed.
+
+## Two kinds of error
+
+No choice of $b$ and $r$ gives a perfect step, so LSH makes two kinds of mistakes:
+
+- **False positives:** dissimilar pairs that become candidates. We remove them by checking each candidate pair afterwards, at the cost of extra work.
+- **False negatives:** similar pairs that never share a bucket. We never compare them, so they are lost.
+
+## Tuning the filter
+
+Changing $b$ and $r$ moves the curve:
+
+| $b$ | $r$ | $n = br$ | $t$ | $P$ at $s = 0.4$ | $P$ at $s = 0.8$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 20 | 5 | 100 | 0.55 | 0.186 | 0.9996 |
+| 50 | 5 | 250 | 0.46 | 0.402 | > 0.9999 |
+| 10 | 5 | 50  | 0.63 | 0.098 | 0.981 |
+| 20 | 8 | 160 | 0.69 | 0.013 | 0.975 |
+
+- **More bands ($b$)** shift the curve to the left. We miss fewer similar pairs but check more dissimilar ones.
+- **More rows ($r$)** shift it to the right. We check fewer dissimilar pairs but miss more similar ones.
+- **Increasing both** can make the curve steeper while keeping the threshold in place, but needs longer signatures.
+
+::: {.callout-tip}
+## Rule of thumb
+First decide how similar two documents must be to interest us. Then choose $b$ and $r$ so that $t$ is near that value, a little lower if missing a pair is costly, or a little higher if checking pairs is costly.
+:::
+
+## Key takeaways
+
+- LSH replaces a [brute-force](brute-force-algorithm-explained.qmd) comparison of all pairs with a check of candidate pairs only.
+- A pair with similarity $s$ becomes a candidate with probability $1 - (1 - s^r)^b$.
+- The threshold $(1/b)^{1/r}$ tells us roughly where the filter switches from rejecting to accepting.
+- With $b = 20$ and $r = 5$, most pairs below 0.4 similarity are removed, and nearly all pairs at 0.8 or above are kept.
+
+## References
+
+- Leskovec, J., Rajaraman, A. and Ullman, J. D. (2020). *Mining of Massive Datasets* (3rd ed.). Cambridge University Press. [doi:10.1017/9781108684163](https://doi.org/10.1017/9781108684163). [Chapter 3, Finding Similar Items](https://web.archive.org/web/20241231004131/http://infolab.stanford.edu/~ullman/mmds/ch3.pdf) (archived copy): Section 3.4, LSH for documents and the analysis of banding.
+- Broder, A. Z. (1997). [On the resemblance and containment of documents](https://doi.org/10.1109/SEQUEN.1997.666900). *Proceedings of Compression and Complexity of SEQUENCES*, 21–29.
+- [MinHash LSH](https://ekzhu.com/datasketch/lsh.html), documentation of the `datasketch` Python library.
