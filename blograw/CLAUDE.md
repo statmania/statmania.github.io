@@ -95,6 +95,8 @@ Don't geenrate svg if an existing image name (svg or png) matches with the post 
   - don't rely on one exact colour to carry meaning, since hues shift a little after inverting;
   - put real pictures (a screenshot, a photo) inside a figure only as JPEG/PNG files, never embedded in
     the SVG, because the filter would invert them too.
+- **Powers in figures:** never write `^` (e.g. `e^(-x²)`). Draw real superscripts with a smaller, raised `<text>` element at
+  explicit `x`/`y` (`dy` on nested `<tspan>`s renders wrongly in cairosvg, so don't rely on it). Check the PNG.
 - Photos/screenshots stay JPEG/PNG as usual.
 - research-paper.jpeg, linux-prog.jpeg can be used as genereic images unless a drawn diagram is better idea for the post. 
 
@@ -104,7 +106,17 @@ Adjust them for mobile viewing (gets long on small screen), so use linebreaks.
 
 ## Writing conventions
 
-- Name files by topic (`c-struct.qmd`), not by number.
+- Name files by topic (`c-struct.qmd`), not by number. **Never use spaces in file names**: use hyphens
+  (`time-and-space-complexity.qmd`), for posts, images and everything else.
+- **Never put `filename=` on a code block.** Code is shown as tabbed content, and the tab name
+  (R, Python, Output, ...) already says what the code is.
+- **Show code in tabs, even a single block:** wrap it in `::: {.panel-tabset group="language"}` with a
+  `#### R` heading (one tab is fine, Quarto renders a single tab). Program output or sketches go in their own
+  tab, e.g. `#### Output`.
+- **Language of examples:** unless a post is explicitly about Python (or another language's) coding, write
+  the code in **R**. Give both when it helps, in a `::: {.panel-tabset group="language"}` with **R as the
+  first (default) tab** and Python second (see `data-mining-and-machine-learning.qmd`). Run both and paste
+  real output.
 - Dates: use the real current date (`date +%F`). Don't invent later dates for a batch of posts; a future date
   makes the post look unpublished or misdated.
 - Any formula, command or code line a reader might copy goes in a fenced code block, never inline (e.g. a full

@@ -1,0 +1,314 @@
+---
+title: "Time and Space Complexity with Simple Examples"
+description: "What Big-O really means, explained by counting steps in small, everyday programs: one lookup, one loop, a handshake problem, a number-guessing game and Fibonacci."
+date: "2026-12-04"
+categories: [Programming, Algorithms, Tutorial]
+tags: [algorithms, r, python, beginners]
+author: "Abdullah Al Mahmud"
+image: ../img/time-and-space-complexity.png
+---
+
+Two programs can solve the same problem, yet one finishes instantly and the other takes hours on big inputs. **Complexity** is how we describe that difference.
+
+* **Time complexity:** how the number of steps grows as the input size $n$ grows.
+* **Space complexity:** how the extra memory grows as $n$ grows.
+
+We write both with **Big-O notation**, such as $O(n)$. Big-O keeps only the *shape* of the growth and ignores small details.
+
+![Steps needed to handle $n = 8$ items. Some growth rates stay tiny, others explode.](../img/time-and-space-complexity.svg){fig-alt="Bar chart of steps for 8 items: O(1) takes 1, O(log n) takes 3, O(n) takes 8, O(n squared) takes 64."}
+
+## Three rules for reading Big-O
+
+1. **Count steps** in terms of $n$. A step is one simple action: a comparison, an addition, a lookup.
+2. **Drop constants.** $3n$ steps and $n$ steps both grow in a straight line, so both are $O(n)$.
+3. **Keep the biggest term.** $n^2 + 4n + 10$ is $O(n^2)$, because for large $n$ the $n^2$ part swamps the rest.
+
+From slow growth (good) to fast growth (bad):
+
+$$
+O(1) < O(\log n) < O(n) < O(n \log n)
+< O(n^2) < O(2^n)
+$$
+
+::: {.callout-note}
+**Auxiliary space** means the *extra* memory an algorithm creates, not counting the input itself. When people say "space complexity", they usually mean this. Function calls waiting to finish also use memory (the *call stack*), so they count too.
+:::
+
+## 1. Constant: $O(1)$
+
+**Situation:** taking the first book from a shelf. It makes no difference whether the shelf holds 10 books or 10 million.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```r
+first_item <- function(items) {
+  items[1]          # R counts from 1
+}
+```
+
+#### Python
+
+```python
+def first_item(items):
+    return items[0]
+```
+
+:::
+
+* **Time:** one lookup, always. $O(1)$.
+* **Space:** nothing new is stored. $O(1)$.
+
+## 2. Linear: $O(n)$
+
+**Situation:** adding up the prices on a receipt. Twice as many items means twice as much work.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```r
+total <- function(prices) {
+  s <- 0
+  for (p in prices) {   # runs n times
+    s <- s + p          # one addition each time
+  }
+  s
+}
+```
+
+#### Python
+
+```python
+def total(prices):
+    s = 0
+    for p in prices:      # runs n times
+        s += p            # one addition each time
+    return s
+```
+
+:::
+
+Let us count the steps for lists of different sizes:
+
+| $n$ | Additions |
+|---:|---:|
+| 10 | 10 |
+| 100 | 100 |
+| 1000 | 1000 |
+
+* **Time:** the number of steps equals $n$. $O(n)$.
+* **Space:** only the variable `s`, however long the list is. $O(1)$.
+
+::: {.callout-tip}
+A single loop over the input is usually $O(n)$. If the loop also *builds a new list* of size $n$, the space becomes $O(n)$ too.
+:::
+
+## 3. Quadratic: $O(n^2)$
+
+**Situation:** everyone in a room shakes hands with everyone else. With $n$ people, how many handshakes?
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```r
+handshakes <- function(people) {
+  n <- length(people)
+  count <- 0
+  for (i in 1:(n - 1)) {
+    for (j in (i + 1):n) {      # each pair once
+      count <- count + 1
+    }
+  }
+  count
+}
+```
+
+#### Python
+
+```python
+def handshakes(people):
+    count = 0
+    for i in range(len(people)):
+        for j in range(i + 1, len(people)):   # each pair once
+            count += 1
+    return count
+```
+
+:::
+
+Running it:
+
+| $n$ people | Handshakes |
+|---:|---:|
+| 10 | 45 |
+| 100 | 4950 |
+| 1000 | 499500 |
+
+Multiplying the people by 10 multiplies the work by about **100**. That is the signature of $n^2$. The exact count is $\frac{n(n-1)}{2}$, and after dropping the constant $\frac12$ and the smaller term, we are left with $O(n^2)$.
+
+* **Time:** $O(n^2)$.
+* **Space:** only the counters. $O(1)$.
+
+Any "compare every item with every other item" idea ends up here, for example checking a list for duplicates with two loops.
+
+::: {.callout-note}
+**Time–space trade-off.** The duplicate check can be done in $O(n)$ time by remembering the items already seen in a set. We buy the speed with $O(n)$ extra memory.
+:::
+
+## 4. Logarithmic: $O(\log n)$
+
+**Situation:** a friend thinks of a number from 1 to 100 and answers only "higher" or "lower". The smart move is to always guess the middle.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```r
+guess <- function(secret, low = 1, high = 100) {
+  guesses <- 0
+  while (low <= high) {
+    mid <- (low + high) %/% 2   # guess the middle
+    guesses <- guesses + 1
+    if (mid == secret) {
+      return(guesses)
+    } else if (mid < secret) {
+      low <- mid + 1            # throw away the lower half
+    } else {
+      high <- mid - 1           # throw away the upper half
+    }
+  }
+}
+```
+
+#### Python
+
+```python
+def guess(secret, low=1, high=100):
+    guesses = 0
+    while low <= high:
+        mid = (low + high) // 2     # guess the middle
+        guesses += 1
+        if mid == secret:
+            return guesses
+        elif mid < secret:
+            low = mid + 1           # throw away the lower half
+        else:
+            high = mid - 1          # throw away the upper half
+```
+
+:::
+
+Every guess removes **half** of the remaining numbers:
+
+$$
+100 \to 50 \to 25 \to 13 \to 7 \to 4 \to 2 \to 1
+$$
+
+For the secret number 73 this takes 6 guesses, and for any number from 1 to 100 it never takes more than 7. How slowly does that grow?
+
+| Numbers to search | Guesses needed (at most) |
+|---:|---:|
+| 100 | 7 |
+| 1000 | 10 |
+| 1000000 | 20 |
+
+A million possibilities need just 20 guesses. This is **binary search**, and halving is what makes it $O(\log n)$.
+
+* **Time:** $O(\log n)$. (Here $\log$ means $\log_2$; the base only changes a constant.)
+* **Space:** `low`, `high`, `mid`, `guesses`. $O(1)$.
+
+::: {.callout-warning}
+Binary search only works when the data is **sorted**. Higher/lower answers mean nothing in a shuffled list.
+:::
+
+## 5. Linearithmic: $O(n \log n)$
+
+**Situation:** sorting a pile of 8 exam papers by splitting the pile in half again and again, then merging the sorted halves. This is **merge sort**.
+
+::: {.panel-tabset}
+
+#### Sketch
+
+```default
+8 papers
+  split → 4 + 4
+  split → 2 + 2 + 2 + 2
+  split → 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1
+  merge back up, sorting as we go
+```
+
+:::
+
+* Halving 8 papers down to single papers takes $\log_2 8 = 3$ levels.
+* On every level, merging touches each paper once: about $n$ steps.
+* Total: $n \times \log n$ steps, so $O(n \log n)$.
+
+The merged halves need temporary room for the papers, so the **space is $O(n)$**.
+
+In practice we rarely write this ourselves, because the built-in sorting (`sort()` in R, `sorted()` in Python) is already about $O(n \log n)$.
+
+## 6. Exponential: $O(2^n)$
+
+**Situation:** the Fibonacci numbers, where each number is the sum of the previous two (0, 1, 1, 2, 3, 5, 8, ...). The direct translation of that rule into code is:
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```r
+fib <- function(n) {
+  if (n <= 1) {
+    return(n)
+  }
+  fib(n - 1) + fib(n - 2)    # two calls every time
+}
+```
+
+#### Python
+
+```python
+def fib(n):
+    if n <= 1:
+        return n
+    return fib(n - 1) + fib(n - 2)    # two calls every time
+```
+
+:::
+
+Each call starts two more calls, so the work doubles at every level. Counting the calls:
+
+| `fib(n)` | Value | Function calls |
+|---:|---:|---:|
+| 5 | 5 | 15 |
+| 10 | 55 | 177 |
+| 20 | 6765 | 21891 |
+| 25 | 75025 | 242785 |
+
+Adding just 5 to $n$ made the work about 11 times bigger. Growth like this quickly becomes impossible to run. The tight bound is a little smaller than $2^n$ (about $1.6^n$), but the lesson is the same: this is **exponential**.
+
+* **Time:** $O(2^n)$ (as a simple upper bound).
+* **Space:** although there are many calls over time, finished calls free their memory. At any moment only one chain of at most $n$ calls is waiting. $O(n)$.
+
+::: {.callout-tip}
+The slowness comes from solving the same small problems again and again. Remember each answer the first time (called *memoization*) and `fib` drops to $O(n)$ time.
+:::
+
+## Cheat sheet
+
+| What the code does | Time | Extra space |
+|---|---|---|
+| One lookup or one arithmetic step | $O(1)$ | $O(1)$ |
+| Halving the problem each step | $O(\log n)$ | $O(1)$ (loop) |
+| One loop over the input | $O(n)$ | $O(1)$ |
+| Split in half, then merge | $O(n \log n)$ | $O(n)$ |
+| Two nested loops over the input | $O(n^2)$ | $O(1)$ |
+| Two recursive calls per step | $O(2^n)$ | $O(n)$ |
+
+## References
+
+* Python Wiki, [Time Complexity](https://wiki.python.org/moin/TimeComplexity), costs of built-in operations.
+* Wikipedia, [Big O notation](https://en.wikipedia.org/wiki/Big_O_notation).
+* Wikipedia, [Binary search algorithm](https://en.wikipedia.org/wiki/Binary_search_algorithm).

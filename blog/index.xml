@@ -10,7 +10,1119 @@
 <atom:link href="https://www.statmania.info/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Posts on statistics theory, R &amp; Python, and developer tips from Stat Mania.</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Mon, 30 Nov 2026 18:00:00 GMT</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 18:00:00 GMT</lastBuildDate>
+<item>
+  <title>The Gaussian Integral and Why π Appears in the Normal Distribution</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/gaussian-integral.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>The bell curve has a mysterious <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cpi"> in its formula, even though it looks nothing like a circle. The reason is one famous integral, the <strong>Gaussian integral</strong>:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AI%20=%20%5Cint_%7B-%5Cinfty%7D%5E%7B%5Cinfty%7D%20e%5E%7B-x%5E2%7D%5C,%20dx%20=%20%5Csqrt%7B%5Cpi%7D%0A"></p>
+<p>In this post we prove it, then see how it explains the constant in the normal density.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/gaussian-integral.svg" class="img-fluid figure-img" alt="Left, the bell curve e to the minus x squared. Right, its two-dimensional version drawn as concentric circles, which is where pi comes from."></p>
+<figcaption>Squaring the bell curve turns it into circles, and circles bring in <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cpi">.</figcaption>
+</figure>
+</div>
+<section id="part-1-proving-i-sqrtpi" class="level2">
+<h2 class="anchored" data-anchor-id="part-1-proving-i-sqrtpi">Part 1: Proving <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DI%20=%20%5Csqrt%7B%5Cpi%7D"></h2>
+<p>The function <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-x%5E2%7D"> has no elementary antiderivative, so we cannot integrate it directly. The classic trick (due to Poisson) is to <strong>square</strong> the integral. That turns it into a double integral over the plane, where polar coordinates make it easy.</p>
+<section id="step-1-square-the-integral" class="level3">
+<h3 class="anchored" data-anchor-id="step-1-square-the-integral">Step 1: Square the integral</h3>
+<p>First, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DI%20%3E%200"> because <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-x%5E2%7D%20%3E%200"> everywhere. The integral also converges: for <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%7Cx%7C%20%5Cge%201"> we have <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-x%5E2%7D%20%5Cle%20e%5E%7B-%7Cx%7C%7D">, and the tail of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-%7Cx%7C%7D"> has a finite integral.</p>
+<p>The name of the integration variable does not matter, so we write <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DI"> once with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx"> and once with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dy">, then multiply:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AI%5E2%20=%20%5Cleft(%5Cint_%7B-%5Cinfty%7D%5E%7B%5Cinfty%7D%20e%5E%7B-x%5E2%7D%5C,%20dx%5Cright)%0A%5Cleft(%5Cint_%7B-%5Cinfty%7D%5E%7B%5Cinfty%7D%20e%5E%7B-y%5E2%7D%5C,%20dy%5Cright)%0A"></p>
+<p>The integrand is positive, so we may combine the product into one double integral over the whole <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dxy">-plane (Fubini–Tonelli):</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AI%5E2%20=%20%5Ciint_%7B%5Cmathbb%7BR%7D%5E2%7D%20e%5E%7B-(x%5E2%20+%20y%5E2)%7D%5C,%20dx%5C,%20dy%0A"></p>
+</section>
+<section id="step-2-switch-to-polar-coordinates" class="level3">
+<h3 class="anchored" data-anchor-id="step-2-switch-to-polar-coordinates">Step 2: Switch to polar coordinates</h3>
+<p>The exponent contains <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx%5E2%20+%20y%5E2">, the squared distance from the origin, so polar coordinates are the natural choice:</p>
+<ul>
+<li><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx%20=%20r%5Ccos%5Ctheta"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dy%20=%20r%5Csin%5Ctheta"></li>
+<li><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx%5E2%20+%20y%5E2%20=%20r%5E2"></li>
+<li>the area element becomes <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ddx%5C,%20dy%20=%20r%5C,%20dr%5C,%20d%5Ctheta"></li>
+<li>the whole plane is covered by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr%20%5Cin%20%5B0,%20%5Cinfty)"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctheta%20%5Cin%20%5B0,%202%5Cpi%5D"></li>
+</ul>
+<p>The factor <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> in the area element is the Jacobian determinant of this change of variables (see <a href="jacobian-explained.html">the Jacobian explained</a>). Therefore:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AI%5E2%20=%20%5Cint_%7B0%7D%5E%7B2%5Cpi%7D%20%5Cint_%7B0%7D%5E%7B%5Cinfty%7D%0Ae%5E%7B-r%5E2%7D%5C,%20r%5C,%20dr%5C,%20d%5Ctheta%0A"></p>
+</section>
+<section id="step-3-do-the-radial-integral" class="level3">
+<h3 class="anchored" data-anchor-id="step-3-do-the-radial-integral">Step 3: Do the radial integral</h3>
+<p>The extra factor <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> from the area element is what makes this integral easy. Let <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Du%20=%20r%5E2">, so <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr%5C,%20dr%20=%20%5Ctfrac%7B1%7D%7B2%7D%5C,%20du">:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0A%5Cint_%7B0%7D%5E%7B%5Cinfty%7D%20e%5E%7B-r%5E2%7D%5C,%20r%5C,%20dr%0A&amp;=%20%5Cint_%7B0%7D%5E%7B%5Cinfty%7D%20%5Ctfrac%7B1%7D%7B2%7D%5C,%20e%5E%7B-u%7D%5C,%20du%20%5C%5C%0A&amp;=%20%5Cleft%5B-%5Ctfrac%7B1%7D%7B2%7D%5C,%20e%5E%7B-u%7D%5Cright%5D_%7B0%7D%5E%7B%5Cinfty%7D%20%5C%5C%0A&amp;=%200%20-%20%5Cleft(-%5Ctfrac%7B1%7D%7B2%7D%5Cright)%20=%20%5Ctfrac%7B1%7D%7B2%7D%0A%5Cend%7Baligned%7D%0A"></p>
+</section>
+<section id="step-4-do-the-angular-integral-and-take-the-root" class="level3">
+<h3 class="anchored" data-anchor-id="step-4-do-the-angular-integral-and-take-the-root">Step 4: Do the angular integral and take the root</h3>
+<p>The radial part does not depend on <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctheta">, so:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AI%5E2%20=%20%5Cint_%7B0%7D%5E%7B2%5Cpi%7D%20%5Ctfrac%7B1%7D%7B2%7D%5C,%20d%5Ctheta%0A=%20%5Ctfrac%7B1%7D%7B2%7D%5Ccdot%202%5Cpi%20=%20%5Cpi%0A"></p>
+<p>Since <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DI%20%3E%200">, we take the positive root:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cboxed%7B%5C,I%20=%20%5Csqrt%7B%5Cpi%7D%5C,%7D%0A"></p>
+<p>The <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cpi"> comes from the angular integral: going once around a circle contributes <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%5Cpi">.</p>
+</section>
+<section id="a-quick-numerical-check" class="level3">
+<h3 class="anchored" data-anchor-id="a-quick-numerical-check">A quick numerical check</h3>
+<p>We can confirm the answer by integrating numerically.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" aria-controls="tabset-1-2" aria-selected="false" href="">Output</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">integrate</span>(<span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(x) <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">exp</span>(<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span>x<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">^</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">lower =</span> <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span><span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">Inf</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">upper =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">Inf</span>)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">sqrt</span>(pi)</span></code></pre></div></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">1.772454 with absolute error &lt; 4.3e-06</span>
+<span id="cb2-2">[1] 1.772454</span></code></pre></div></div>
+</div>
+</div>
+</div>
+<p>The numerical value and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B%5Cpi%7D"> agree.</p>
+</section>
+</section>
+<section id="part-2-other-scalings" class="level2">
+<h2 class="anchored" data-anchor-id="part-2-other-scalings">Part 2: Other scalings</h2>
+<p>Often the exponent has a constant in it. For any <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Da%20%3E%200">, substitute <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dt%20=%20%5Csqrt%7Ba%7D%5C,x">, so <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ddx%20=%20dt/%5Csqrt%7Ba%7D">:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cint_%7B-%5Cinfty%7D%5E%7B%5Cinfty%7D%20e%5E%7B-a%20x%5E2%7D%5C,%20dx%0A=%20%5Cfrac%7B1%7D%7B%5Csqrt%7Ba%7D%7D%20%5Cint_%7B-%5Cinfty%7D%5E%7B%5Cinfty%7D%20e%5E%7B-t%5E2%7D%5C,%20dt%0A=%20%5Csqrt%7B%5Cfrac%7B%5Cpi%7D%7Ba%7D%7D%0A"></p>
+<p>Two cases are worth remembering:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Da"></th>
+<th>Integral</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1"></td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B%5Cpi%7D"></td>
+<td>the basic Gaussian integral</td>
+</tr>
+<tr class="even">
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cdfrac%7B1%7D%7B2%7D"></td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B2%5Cpi%7D"></td>
+<td>the standard normal density</td>
+</tr>
+<tr class="odd">
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cdfrac%7B1%7D%7B2%5Csigma%5E2%7D"></td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csigma%5Csqrt%7B2%5Cpi%7D"></td>
+<td>any normal density</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="part-3-why-pi-appears-in-the-normal-distribution" class="level2">
+<h2 class="anchored" data-anchor-id="part-3-why-pi-appears-in-the-normal-distribution">Part 3: Why <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cpi"> appears in the normal distribution</h2>
+<p>The normal density is proportional to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-(x-%5Cmu)%5E2/(2%5Csigma%5E2)%7D">. That shape is not a probability density yet, because its total area is not <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1">. To fix this, we divide by the area. By Part 2 with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Da%20=%20%5Cfrac%7B1%7D%7B2%5Csigma%5E2%7D">, that area is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csigma%5Csqrt%7B2%5Cpi%7D">. Hence:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Af(x)%20=%20%5Cfrac%7B1%7D%7B%5Csigma%5Csqrt%7B2%5Cpi%7D%7D%0A%5Cexp%5C!%5Cleft(-%5Cfrac%7B(x-%5Cmu)%5E2%7D%7B2%5Csigma%5E2%7D%5Cright)%0A"></p>
+<p>So the <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B2%5Cpi%7D"> is nothing but the <strong>normalizing constant</strong>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>The same proof for the standard normal
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>We can also run the polar trick directly on <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-x%5E2/2%7D">. Then <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DI%5E2%20=%20%5Cint_0%5E%7B2%5Cpi%7D%5Cint_0%5E%5Cinfty%20e%5E%7B-r%5E2/2%7D%5C,%20r%5C,%20dr%5C,%20d%5Ctheta">. The radial part is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cint_0%5E%5Cinfty%20e%5E%7B-u%7D%5C,%20du%20=%201"> (with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Du%20=%20r%5E2/2">), and the angular part is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%5Cpi">. So <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DI%5E2%20=%202%5Cpi"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DI%20=%20%5Csqrt%7B2%5Cpi%7D">.</p>
+</div>
+</div>
+<section id="the-geometry-behind-it" class="level3">
+<h3 class="anchored" data-anchor-id="the-geometry-behind-it">The geometry behind it</h3>
+<p>There is a deeper reason this works. Take two independent standard normal variables <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DX"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DY">. Their joint density is proportional to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-(x%5E2+y%5E2)/2%7D">, which depends only on the distance from the origin. So:</p>
+<ul>
+<li>the level curves of the joint density are <strong>circles</strong>;</li>
+<li>the distribution is <strong>rotationally symmetric</strong>;</li>
+<li>the angle of the point <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(X,%20Y)"> is uniformly distributed around the full circle of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%5Cpi">.</li>
+</ul>
+<p>Any argument that uses this rotational symmetry naturally brings in <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cpi">. The bell curve is not a circle, but a pair of bell curves, one per axis, is.</p>
+</section>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cdisplaystyle%5Cint_%7B-%5Cinfty%7D%5E%7B%5Cinfty%7D%20e%5E%7B-x%5E2%7D%5C,%20dx%20=%20%5Csqrt%7B%5Cpi%7D">, proved by squaring and switching to polar coordinates.</li>
+<li>The angular integral gives <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%5Cpi">, and the radial integral is easy because of the extra factor <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr">.</li>
+<li>More generally, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cdisplaystyle%5Cint_%7B-%5Cinfty%7D%5E%7B%5Cinfty%7D%20e%5E%7B-a%20x%5E2%7D%5C,%20dx%20=%20%5Csqrt%7B%5Cpi/a%7D">.</li>
+<li>The normal density has <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csigma%5Csqrt%7B2%5Cpi%7D"> in its denominator because that is the area under the unnormalized curve <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-(x-%5Cmu)%5E2/(2%5Csigma%5E2)%7D">.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Gaussian_integral">Gaussian integral</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Mathematics</category>
+  <category>Statistics</category>
+  <category>Tutorial</category>
+  <guid>https://www.statmania.info/blog/posts/gaussian-integral.html</guid>
+  <pubDate>Fri, 04 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/gaussian-integral.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
+  <title>The Jacobian Explained Simply</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/jacobian-explained.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>When we change variables in an integral, the little pieces of area change size. The <strong>Jacobian</strong> is the correction factor that keeps track of this.</p>
+<p>In one sentence: <strong>the Jacobian determinant tells us how much a mapping stretches or shrinks area (or volume) near a point.</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/jacobian-explained.svg" class="img-fluid figure-img" alt="A unit square on the left, and on the right the parallelogram it becomes under x = 2u + v, y = u + 3v. The parallelogram has area 5."></p>
+<figcaption>A unit square of area 1 is mapped to a parallelogram of area 5, so the Jacobian determinant is 5.</figcaption>
+</figure>
+</div>
+<section id="two-words-two-meanings" class="level2">
+<h2 class="anchored" data-anchor-id="two-words-two-meanings">Two words, two meanings</h2>
+<ul>
+<li><strong>Jacobian matrix <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DJ">:</strong> the matrix of all first-order partial derivatives of the mapping. It is the multivariable version of the derivative <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Df'(x)">, the best <em>local linear approximation</em>.</li>
+<li><strong>Jacobian determinant <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cdet%20J">:</strong> a single number from that matrix. It is the factor by which area (or volume) is scaled. A negative sign means the orientation is flipped, so we use the absolute value <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%7C%5Cdet%20J%7C">.</li>
+</ul>
+</section>
+<section id="the-2d-recipe" class="level2">
+<h2 class="anchored" data-anchor-id="the-2d-recipe">The 2D recipe</h2>
+<p>Suppose old coordinates <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(x,%20y)"> are written in terms of new ones <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(u,%20v)">. The Jacobian matrix is</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ%20=%0A%5Cbegin%7Bbmatrix%7D%0A%5Cdfrac%7B%5Cpartial%20x%7D%7B%5Cpartial%20u%7D%20&amp;%20%5Cdfrac%7B%5Cpartial%20x%7D%7B%5Cpartial%20v%7D%20%5C%5C%5B2ex%5D%0A%5Cdfrac%7B%5Cpartial%20y%7D%7B%5Cpartial%20u%7D%20&amp;%20%5Cdfrac%7B%5Cpartial%20y%7D%7B%5Cpartial%20v%7D%0A%5Cend%7Bbmatrix%7D%0A"></p>
+<p>and a tiny cell of area <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ddu%5C,dv"> becomes a cell of area <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%7C%5Cdet%20J%7C%5C,du%5C,dv">. This is the change-of-variables rule for integrals:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ciint%20g(x,%20y)%5C,%20dx%5C,%20dy%0A=%20%5Ciint%20g%5Cbig(x(u,v),%5C,%20y(u,v)%5Cbig)%5C,%0A%7C%5Cdet%20J%7C%5C,%20du%5C,%20dv%0A"></p>
+<p>The same idea works in any dimension: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> variables give an <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%5Ctimes%20n"> matrix.</p>
+</section>
+<section id="example-1-a-linear-map" class="level2">
+<h2 class="anchored" data-anchor-id="example-1-a-linear-map">Example 1: A linear map</h2>
+<p>Let</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ax%20=%202u%20+%20v,%20%5Cqquad%20y%20=%20u%20+%203v%0A"></p>
+<p>Because the formulas are linear, the Jacobian is the same everywhere:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ%20=%20%5Cbegin%7Bbmatrix%7D%202%20&amp;%201%20%5C%5C%201%20&amp;%203%20%5Cend%7Bbmatrix%7D,%0A%5Cqquad%0A%5Cdet%20J%20=%20(2)(3)%20-%20(1)(1)%20=%205%0A"></p>
+<p>So the unit square with corners <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(0,0)">, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1,0)">, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(0,1)"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1,1)"> becomes a parallelogram with corners <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(0,0)">, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(2,1)">, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1,3)"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(3,4)">. Its area is exactly <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D5"> times larger, as the figure at the top shows.</p>
+<p>We can let the computer do the determinant:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" aria-controls="tabset-1-2" aria-selected="false" href="">Output</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">J <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">matrix</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>,</span>
+<span id="cb1-2">              <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3</span>), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">nrow =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">byrow =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)</span>
+<span id="cb1-3"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">det</span>(J)</span></code></pre></div></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">[1] 5</span></code></pre></div></div>
+</div>
+</div>
+</div>
+<section id="what-it-means-for-probability" class="level3">
+<h3 class="anchored" data-anchor-id="what-it-means-for-probability">What it means for probability</h3>
+<p>Suppose <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(U,%20V)"> has joint density <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Df_%7BU,V%7D">, and we define <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(X,%20Y)"> by the map above. The map makes the plane <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D5"> times bigger, so the same probability is spread over <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D5"> times the area. The density must therefore be <strong>divided</strong> by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D5">:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Af_%7BX,Y%7D(x,%20y)%0A=%20%5Cfrac%7B1%7D%7B5%7D%5C,%20f_%7BU,V%7D%5Cbig(u(x,y),%5C,%20v(x,y)%5Cbig)%0A"></p>
+<p>Dividing keeps the total probability equal to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1">.</p>
+</section>
+</section>
+<section id="example-2-polar-coordinates" class="level2">
+<h2 class="anchored" data-anchor-id="example-2-polar-coordinates">Example 2: Polar coordinates</h2>
+<p>Now take the map from polar to Cartesian coordinates:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ax%20=%20r%5Ccos%5Ctheta,%20%5Cqquad%20y%20=%20r%5Csin%5Ctheta%0A"></p>
+<p>The four partial derivatives give</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ%20=%0A%5Cbegin%7Bbmatrix%7D%0A%5Ccos%5Ctheta%20&amp;%20-r%5Csin%5Ctheta%20%5C%5C%0A%5Csin%5Ctheta%20&amp;%20r%5Ccos%5Ctheta%0A%5Cend%7Bbmatrix%7D%0A"></p>
+<p>and the determinant is</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cdet%20J%20=%20r%5Ccos%5E2%5Ctheta%20+%20r%5Csin%5E2%5Ctheta%20=%20r%0A"></p>
+<p>So <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Ddx%5C,dy%20=%20r%5C,dr%5C,d%5Ctheta">. The factor <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> makes sense: a small patch with sides <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5CDelta%20r"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5CDelta%5Ctheta"> is <strong>wider the farther it is from the origin</strong>, so its area is about <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr%5C,%5CDelta%20r%5C,%5CDelta%5Ctheta">.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Where this is used
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This is exactly the factor we needed to prove that <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cint_%7B-%5Cinfty%7D%5E%7B%5Cinfty%7D%20e%5E%7B-x%5E2%7D%5C,dx%20=%20%5Csqrt%7B%5Cpi%7D">. Without the extra <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr">, the radial integral could not be solved. See <a href="gaussian-integral.html">the Gaussian integral and why <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cpi"> appears in the normal distribution</a>.</p>
+</div>
+</div>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<ul>
+<li>The Jacobian matrix collects all first partial derivatives of a mapping.</li>
+<li>Its determinant is the local <strong>area (volume) scaling factor</strong>.</li>
+<li>In integrals, multiply by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%7C%5Cdet%20J%7C"> when changing variables.</li>
+<li>In probability, when a map stretches area by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%7C%5Cdet%20J%7C">, the density is divided by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%7C%5Cdet%20J%7C"> (as in Example 1).</li>
+<li>Polar coordinates have <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%7C%5Cdet%20J%7C%20=%20r">.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Jacobian_matrix_and_determinant">Jacobian matrix and determinant</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Mathematics</category>
+  <category>Statistics</category>
+  <category>Tutorial</category>
+  <guid>https://www.statmania.info/blog/posts/jacobian-explained.html</guid>
+  <pubDate>Fri, 04 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/jacobian-explained.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
+  <title>Time and Space Complexity with Simple Examples</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/time-and-space-complexity-with-examples.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>Two programs can solve the same problem, yet one finishes instantly and the other takes hours on big inputs. <strong>Complexity</strong> is how we describe that difference.</p>
+<ul>
+<li><strong>Time complexity:</strong> how the number of steps grows as the input size <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> grows.</li>
+<li><strong>Space complexity:</strong> how the extra memory grows as <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> grows.</li>
+</ul>
+<p>We write both with <strong>Big-O notation</strong>, such as <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)">. Big-O keeps only the <em>shape</em> of the growth and ignores small details.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/time-and-space-complexity.svg" class="img-fluid figure-img" alt="Bar chart of steps for 8 items: O(1) takes 1, O(log n) takes 3, O(n) takes 8, O(n squared) takes 64."></p>
+<figcaption>Steps needed to handle <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20=%208"> items. Some growth rates stay tiny, others explode.</figcaption>
+</figure>
+</div>
+<section id="three-rules-for-reading-big-o" class="level2">
+<h2 class="anchored" data-anchor-id="three-rules-for-reading-big-o">Three rules for reading Big-O</h2>
+<ol type="1">
+<li><strong>Count steps</strong> in terms of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn">. A step is one simple action: a comparison, an addition, a lookup.</li>
+<li><strong>Drop constants.</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D3n"> steps and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> steps both grow in a straight line, so both are <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)">.</li>
+<li><strong>Keep the biggest term.</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%5E2%20+%204n%20+%2010"> is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%5E2)">, because for large <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> the <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%5E2"> part swamps the rest.</li>
+</ol>
+<p>From slow growth (good) to fast growth (bad):</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AO(1)%20%3C%20O(%5Clog%20n)%20%3C%20O(n)%20%3C%20O(n%20%5Clog%20n)%0A%3C%20O(n%5E2)%20%3C%20O(2%5En)%0A"></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Auxiliary space</strong> means the <em>extra</em> memory an algorithm creates, not counting the input itself. When people say “space complexity”, they usually mean this. Function calls waiting to finish also use memory (the <em>call stack</em>), so they count too.</p>
+</div>
+</div>
+</section>
+<section id="constant-o1" class="level2">
+<h2 class="anchored" data-anchor-id="constant-o1">1. Constant: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)"></h2>
+<p><strong>Situation:</strong> taking the first book from a shelf. It makes no difference whether the shelf holds 10 books or 10 million.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1">first_item <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(items) {</span>
+<span id="cb1-2">  items[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>]          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># R counts from 1</span></span>
+<span id="cb1-3">}</span></code></pre></div></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> first_item(items):</span>
+<span id="cb2-2">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> items[<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span>]</span></code></pre></div></div>
+</div>
+</div>
+</div>
+<ul>
+<li><strong>Time:</strong> one lookup, always. <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)">.</li>
+<li><strong>Space:</strong> nothing new is stored. <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)">.</li>
+</ul>
+</section>
+<section id="linear-on" class="level2">
+<h2 class="anchored" data-anchor-id="linear-on">2. Linear: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)"></h2>
+<p><strong>Situation:</strong> adding up the prices on a receipt. Twice as many items means twice as much work.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li><li class="nav-item"><a class="nav-link" id="tabset-2-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-2" aria-controls="tabset-2-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1" class="tab-pane active" aria-labelledby="tabset-2-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1">total <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(prices) {</span>
+<span id="cb3-2">  s <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span></span>
+<span id="cb3-3">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> (p <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> prices) {   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># runs n times</span></span>
+<span id="cb3-4">    s <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> s <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> p          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># one addition each time</span></span>
+<span id="cb3-5">  }</span>
+<span id="cb3-6">  s</span>
+<span id="cb3-7">}</span></code></pre></div></div>
+</div>
+<div id="tabset-2-2" class="tab-pane" aria-labelledby="tabset-2-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> total(prices):</span>
+<span id="cb4-2">    s <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span></span>
+<span id="cb4-3">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> p <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> prices:      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># runs n times</span></span>
+<span id="cb4-4">        s <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+=</span> p            <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># one addition each time</span></span>
+<span id="cb4-5">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> s</span></code></pre></div></div>
+</div>
+</div>
+</div>
+<p>Let us count the steps for lists of different sizes:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"></th>
+<th style="text-align: right;">Additions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">100</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">1000</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Time:</strong> the number of steps equals <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn">. <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)">.</li>
+<li><strong>Space:</strong> only the variable <code>s</code>, however long the list is. <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)">.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A single loop over the input is usually <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)">. If the loop also <em>builds a new list</em> of size <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn">, the space becomes <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)"> too.</p>
+</div>
+</div>
+</section>
+<section id="quadratic-on2" class="level2">
+<h2 class="anchored" data-anchor-id="quadratic-on2">3. Quadratic: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%5E2)"></h2>
+<p><strong>Situation:</strong> everyone in a room shakes hands with everyone else. With <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> people, how many handshakes?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" aria-controls="tabset-3-1" aria-selected="true" href="">R</a></li><li class="nav-item"><a class="nav-link" id="tabset-3-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-2" aria-controls="tabset-3-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1" class="tab-pane active" aria-labelledby="tabset-3-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">handshakes <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(people) {</span>
+<span id="cb5-2">  n <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">length</span>(people)</span>
+<span id="cb5-3">  count <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span></span>
+<span id="cb5-4">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> (i <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>(n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)) {</span>
+<span id="cb5-5">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> (j <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> (i <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>)<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span>n) {      <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># each pair once</span></span>
+<span id="cb5-6">      count <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> count <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb5-7">    }</span>
+<span id="cb5-8">  }</span>
+<span id="cb5-9">  count</span>
+<span id="cb5-10">}</span></code></pre></div></div>
+</div>
+<div id="tabset-3-2" class="tab-pane" aria-labelledby="tabset-3-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> handshakes(people):</span>
+<span id="cb6-2">    count <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span></span>
+<span id="cb6-3">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> i <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">range</span>(<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(people)):</span>
+<span id="cb6-4">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">for</span> j <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">in</span> <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">range</span>(i <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">len</span>(people)):   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># each pair once</span></span>
+<span id="cb6-5">            count <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb6-6">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> count</span></code></pre></div></div>
+</div>
+</div>
+</div>
+<p>Running it:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> people</th>
+<th style="text-align: right;">Handshakes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">4950</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">499500</td>
+</tr>
+</tbody>
+</table>
+<p>Multiplying the people by 10 multiplies the work by about <strong>100</strong>. That is the signature of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%5E2">. The exact count is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cfrac%7Bn(n-1)%7D%7B2%7D">, and after dropping the constant <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cfrac12"> and the smaller term, we are left with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%5E2)">.</p>
+<ul>
+<li><strong>Time:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%5E2)">.</li>
+<li><strong>Space:</strong> only the counters. <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)">.</li>
+</ul>
+<p>Any “compare every item with every other item” idea ends up here, for example checking a list for duplicates with two loops.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Time–space trade-off.</strong> The duplicate check can be done in <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)"> time by remembering the items already seen in a set. We buy the speed with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)"> extra memory.</p>
+</div>
+</div>
+</section>
+<section id="logarithmic-olog-n" class="level2">
+<h2 class="anchored" data-anchor-id="logarithmic-olog-n">4. Logarithmic: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(%5Clog%20n)"></h2>
+<p><strong>Situation:</strong> a friend thinks of a number from 1 to 100 and answers only “higher” or “lower”. The smart move is to always guess the middle.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" aria-controls="tabset-4-1" aria-selected="true" href="">R</a></li><li class="nav-item"><a class="nav-link" id="tabset-4-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-2" aria-controls="tabset-4-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1" class="tab-pane active" aria-labelledby="tabset-4-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1">guess <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(secret, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">low =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">high =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>) {</span>
+<span id="cb7-2">  guesses <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span></span>
+<span id="cb7-3">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">while</span> (low <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;=</span> high) {</span>
+<span id="cb7-4">    mid <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> (low <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> high) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">%/%</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>   <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># guess the middle</span></span>
+<span id="cb7-5">    guesses <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> guesses <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb7-6">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (mid <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> secret) {</span>
+<span id="cb7-7">      <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">return</span>(guesses)</span>
+<span id="cb7-8">    } <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">else</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (mid <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> secret) {</span>
+<span id="cb7-9">      low <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> mid <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>            <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># throw away the lower half</span></span>
+<span id="cb7-10">    } <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">else</span> {</span>
+<span id="cb7-11">      high <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> mid <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>           <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># throw away the upper half</span></span>
+<span id="cb7-12">    }</span>
+<span id="cb7-13">  }</span>
+<span id="cb7-14">}</span></code></pre></div></div>
+</div>
+<div id="tabset-4-2" class="tab-pane" aria-labelledby="tabset-4-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> guess(secret, low<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, high<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">100</span>):</span>
+<span id="cb8-2">    guesses <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0</span></span>
+<span id="cb8-3">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">while</span> low <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;=</span> high:</span>
+<span id="cb8-4">        mid <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> (low <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> high) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">//</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>     <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># guess the middle</span></span>
+<span id="cb8-5">        guesses <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span></span>
+<span id="cb8-6">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> mid <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">==</span> secret:</span>
+<span id="cb8-7">            <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> guesses</span>
+<span id="cb8-8">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">elif</span> mid <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;</span> secret:</span>
+<span id="cb8-9">            low <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> mid <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>           <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># throw away the lower half</span></span>
+<span id="cb8-10">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">else</span>:</span>
+<span id="cb8-11">            high <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> mid <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>          <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># throw away the upper half</span></span></code></pre></div></div>
+</div>
+</div>
+</div>
+<p>Every guess removes <strong>half</strong> of the remaining numbers:</p>
+<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A100%20%5Cto%2050%20%5Cto%2025%20%5Cto%2013%20%5Cto%207%20%5Cto%204%20%5Cto%202%20%5Cto%201%0A"></p>
+<p>For the secret number 73 this takes 6 guesses, and for any number from 1 to 100 it never takes more than 7. How slowly does that grow?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Numbers to search</th>
+<th style="text-align: right;">Guesses needed (at most)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1000000</td>
+<td style="text-align: right;">20</td>
+</tr>
+</tbody>
+</table>
+<p>A million possibilities need just 20 guesses. This is <strong>binary search</strong>, and halving is what makes it <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(%5Clog%20n)">.</p>
+<ul>
+<li><strong>Time:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(%5Clog%20n)">. (Here <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Clog"> means <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Clog_2">; the base only changes a constant.)</li>
+<li><strong>Space:</strong> <code>low</code>, <code>high</code>, <code>mid</code>, <code>guesses</code>. <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)">.</li>
+</ul>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Binary search only works when the data is <strong>sorted</strong>. Higher/lower answers mean nothing in a shuffled list.</p>
+</div>
+</div>
+</section>
+<section id="linearithmic-on-log-n" class="level2">
+<h2 class="anchored" data-anchor-id="linearithmic-on-log-n">5. Linearithmic: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%20%5Clog%20n)"></h2>
+<p><strong>Situation:</strong> sorting a pile of 8 exam papers by splitting the pile in half again and again, then merging the sorted halves. This is <strong>merge sort</strong>.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" aria-controls="tabset-5-1" aria-selected="true" href="">Sketch</a></li></ul>
+<div class="tab-content">
+<div id="tabset-5-1" class="tab-pane active" aria-labelledby="tabset-5-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb9-1">8 papers</span>
+<span id="cb9-2">  split → 4 + 4</span>
+<span id="cb9-3">  split → 2 + 2 + 2 + 2</span>
+<span id="cb9-4">  split → 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1</span>
+<span id="cb9-5">  merge back up, sorting as we go</span></code></pre></div></div>
+</div>
+</div>
+</div>
+<ul>
+<li>Halving 8 papers down to single papers takes <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Clog_2%208%20=%203"> levels.</li>
+<li>On every level, merging touches each paper once: about <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> steps.</li>
+<li>Total: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn%20%5Ctimes%20%5Clog%20n"> steps, so <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%20%5Clog%20n)">.</li>
+</ul>
+<p>The merged halves need temporary room for the papers, so the <strong>space is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)"></strong>.</p>
+<p>In practice we rarely write this ourselves, because the built-in sorting (<code>sort()</code> in R, <code>sorted()</code> in Python) is already about <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%20%5Clog%20n)">.</p>
+</section>
+<section id="exponential-o2n" class="level2">
+<h2 class="anchored" data-anchor-id="exponential-o2n">6. Exponential: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(2%5En)"></h2>
+<p><strong>Situation:</strong> the Fibonacci numbers, where each number is the sum of the previous two (0, 1, 1, 2, 3, 5, 8, …). The direct translation of that rule into code is:</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" aria-controls="tabset-6-1" aria-selected="true" href="">R</a></li><li class="nav-item"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" aria-controls="tabset-6-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-6-1" class="tab-pane active" aria-labelledby="tabset-6-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1">fib <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(n) {</span>
+<span id="cb10-2">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) {</span>
+<span id="cb10-3">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">return</span>(n)</span>
+<span id="cb10-4">  }</span>
+<span id="cb10-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fib</span>(n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">fib</span>(n <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># two calls every time</span></span>
+<span id="cb10-6">}</span></code></pre></div></div>
+</div>
+<div id="tabset-6-2" class="tab-pane" aria-labelledby="tabset-6-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> fib(n):</span>
+<span id="cb11-2">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">&lt;=</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>:</span>
+<span id="cb11-3">        <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> n</span>
+<span id="cb11-4">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> fib(n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>) <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> fib(n <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">2</span>)    <span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;"># two calls every time</span></span></code></pre></div></div>
+</div>
+</div>
+</div>
+<p>Each call starts two more calls, so the work doubles at every level. Counting the calls:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;"><code>fib(n)</code></th>
+<th style="text-align: right;">Value</th>
+<th style="text-align: right;">Function calls</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">55</td>
+<td style="text-align: right;">177</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">6765</td>
+<td style="text-align: right;">21891</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">75025</td>
+<td style="text-align: right;">242785</td>
+</tr>
+</tbody>
+</table>
+<p>Adding just 5 to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> made the work about 11 times bigger. Growth like this quickly becomes impossible to run. The tight bound is a little smaller than <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%5En"> (about <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1.6%5En">), but the lesson is the same: this is <strong>exponential</strong>.</p>
+<ul>
+<li><strong>Time:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(2%5En)"> (as a simple upper bound).</li>
+<li><strong>Space:</strong> although there are many calls over time, finished calls free their memory. At any moment only one chain of at most <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> calls is waiting. <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)">.</li>
+</ul>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The slowness comes from solving the same small problems again and again. Remember each answer the first time (called <em>memoization</em>) and <code>fib</code> drops to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)"> time.</p>
+</div>
+</div>
+</section>
+<section id="cheat-sheet" class="level2">
+<h2 class="anchored" data-anchor-id="cheat-sheet">Cheat sheet</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>What the code does</th>
+<th>Time</th>
+<th>Extra space</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>One lookup or one arithmetic step</td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)"></td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)"></td>
+</tr>
+<tr class="even">
+<td>Halving the problem each step</td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(%5Clog%20n)"></td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)"> (loop)</td>
+</tr>
+<tr class="odd">
+<td>One loop over the input</td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)"></td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)"></td>
+</tr>
+<tr class="even">
+<td>Split in half, then merge</td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%20%5Clog%20n)"></td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)"></td>
+</tr>
+<tr class="odd">
+<td>Two nested loops over the input</td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n%5E2)"></td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(1)"></td>
+</tr>
+<tr class="even">
+<td>Two recursive calls per step</td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(2%5En)"></td>
+<td><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DO(n)"></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Python Wiki, <a href="https://wiki.python.org/moin/TimeComplexity">Time Complexity</a>, costs of built-in operations.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Big_O_notation">Big O notation</a>.</li>
+<li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Binary_search_algorithm">Binary search algorithm</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Programming</category>
+  <category>Algorithms</category>
+  <category>Tutorial</category>
+  <guid>https://www.statmania.info/blog/posts/time-and-space-complexity-with-examples.html</guid>
+  <pubDate>Thu, 03 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/time-and-space-complexity.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>Cosine Similarity vs Euclidean Distance</title>
   <dc:creator>Abdullah Al Mahmud</dc:creator>
@@ -4931,444 +6043,6 @@ Note
   <guid>https://www.statmania.info/blog/posts/understanding-permutation-combination-with-examples.html</guid>
   <pubDate>Mon, 23 Nov 2026 18:00:00 GMT</pubDate>
   <media:content url="https://www.statmania.info/blog/img/understanding-permutation-combination-with-examples.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>When Complex Numbers Are More Natural Than So-Called Real Ones</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/cases-when-complex-numbers-are-more-natural-than-so-called-real-ones.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/complex-numbers-more-natural.svg" class="img-fluid figure-img" alt="A diagram with a horizontal arrow of length 3 and a vertical arrow of length 4 adding up to a diagonal arrow of length 5 at 53 degrees, representing the combined wave 5cos(t + 53 degrees)."></p>
-<figcaption>Adding two waves becomes adding two arrows: 3 and 4i add up to a length-5 arrow at 53°.</figcaption>
-</figure>
-</div>
-<p>Complex numbers are the more natural choice whenever a problem involves <strong>rotations, oscillations, waves or roots of equations</strong>. Forcing a solution through real numbers alone needs messy trigonometry and heavy calculus, while complex numbers reduce the work to addition and multiplication. (If the basics are new, see <a href="complex-numbers.html">Complex Numbers: Why They Are as Real as Real Numbers</a>.)</p>
-<p>Let’s go through six cases. In each we set the real-number approach beside the complex one.</p>
-<section id="combining-waves-and-oscillations" class="level2">
-<h2 class="anchored" data-anchor-id="combining-waves-and-oscillations">1. Combining waves and oscillations</h2>
-<p><strong>Real numbers:</strong> adding sound waves, light waves or alternating currents that start at different times (phases) needs trigonometric identities such as the one for <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csin(A%20+%20B)">.</p>
-<p><strong>Complex numbers:</strong> write each wave as a complex number. Its <strong>length</strong> is the wave’s strength (amplitude) and its <strong>angle</strong> is the timing (phase). Adding waves is then just adding numbers.</p>
-<p><strong>Example:</strong> add <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D3%5Ccos%20t"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D4%5Ccos(t%20+%2090%5E%5Ccirc)">. Represent them as <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D3"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D4i"> (a quarter turn ahead):</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A3%20+%204i%20%5Cquad%5CRightarrow%5Cquad%20%5Ctext%7Blength%20%7D%20%5Csqrt%7B3%5E2%20+%204%5E2%7D%20=%205,%20%5Cquad%20%5Ctext%7Bangle%20%7D%20%5Ctan%5E%7B-1%7D(4/3)%20%5Capprox%2053%5E%5Ccirc%0A"></p>
-<p>So the combined wave is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D5%5Ccos(t%20+%2053%5E%5Ccirc)">, with no identities needed.</p>
-</section>
-<section id="d-rotations-and-geometry" class="level2">
-<h2 class="anchored" data-anchor-id="d-rotations-and-geometry">2. 2D rotations and geometry</h2>
-<p><strong>Real numbers:</strong> rotating a point <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(x,%20y)"> needs a <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%20%5Ctimes%202"> matrix of sines and cosines.</p>
-<p><strong>Complex numbers:</strong> a point is one number, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx%20+%20yi">, and rotating it is one multiplication. This makes complex numbers a natural choice for 2D physics engines and robotics.</p>
-<p><strong>Example:</strong> rotate <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1,%201)"> by 90 degrees. Multiply <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1%20+%20i"> by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Di">:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ai(1%20+%20i)%20=%20i%20+%20i%5E2%20=%20-1%20+%20i%0A"></p>
-<p>so <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(1,%201)"> moves to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(-1,%201)">.</p>
-</section>
-<section id="differential-equations" class="level2">
-<h2 class="anchored" data-anchor-id="differential-equations">3. Differential equations</h2>
-<p><strong>Real numbers:</strong> equations for vibrating springs, shock absorbers and RLC circuits often have solutions that oscillate while dying away. With real numbers we must guess combinations of sines, cosines and exponentials.</p>
-<p><strong>Complex numbers:</strong> growth, decay and oscillation are all one exponential, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Brt%7D">, with a complex <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr">. We just solve a quadratic.</p>
-<p><strong>Example:</strong> solve <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dy''%20+%202y'%20+%205y%20=%200">. Try <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dy%20=%20e%5E%7Brt%7D">:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ar%5E2%20+%202r%20+%205%20=%200%20%5Cquad%5CRightarrow%5Cquad%20r%20=%20%5Cfrac%7B-2%20%5Cpm%20%5Csqrt%7B4%20-%2020%7D%7D%7B2%7D%20=%20-1%20%5Cpm%202i%0A"></p>
-<p>The real part <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D-1"> gives the decay (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-t%7D">) and the imaginary part <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2"> gives the oscillation, so the solutions are <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-t%7D%5Ccos%202t"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-t%7D%5Csin%202t">. No guessing was needed.</p>
-</section>
-<section id="roots-of-polynomials" class="level2">
-<h2 class="anchored" data-anchor-id="roots-of-polynomials">4. Roots of polynomials</h2>
-<p><strong>Real numbers:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx%5E2%20+%201%20=%200"> has no solution, while <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx%5E2%20-%201%20=%200"> has two. The degree alone does not tell us how many roots to expect.</p>
-<p><strong>Complex numbers:</strong> they are <em>algebraically closed</em>: every polynomial of degree <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> has exactly <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> roots (counting repeats). This makes stability analysis in control theory predictable.</p>
-<p><strong>Example:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx%5E3%20-%201%20=%200"> has a single real root, but three complex ones:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ax%20=%201,%20%5Cqquad%20x%20=%20-%5Ctfrac%7B1%7D%7B2%7D%20+%20%5Ctfrac%7B%5Csqrt%7B3%7D%7D%7B2%7D%5C,i,%20%5Cqquad%20x%20=%20-%5Ctfrac%7B1%7D%7B2%7D%20-%20%5Ctfrac%7B%5Csqrt%7B3%7D%7D%7B2%7D%5C,i%0A"></p>
-<p>and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx%5E2%20+%201%20=%200"> has the two roots <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cpm%20i">.</p>
-</section>
-<section id="d-fluid-flow-and-electromagnetism" class="level2">
-<h2 class="anchored" data-anchor-id="d-fluid-flow-and-electromagnetism">5. 2D fluid flow and electromagnetism</h2>
-<p><strong>Real numbers:</strong> describing air flow around a wing, or an electric field around a wire, needs coupled partial differential equations in <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dy">.</p>
-<p><strong>Complex numbers:</strong> complex functions preserve angles (<em>conformal mapping</em>). For ideal, frictionless flow, we can solve the easy case of flow around a circle, then use one complex function to bend the circle into another shape. The classic map <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dw%20=%20z%20+%201/z"> turns a slightly off-centre circle into a wing-like profile, and the flow around the circle is carried along with it.</p>
-</section>
-<section id="hard-real-integrals" class="level2">
-<h2 class="anchored" data-anchor-id="hard-real-integrals">6. Hard real integrals</h2>
-<p><strong>Real numbers:</strong> many integrals, especially in physics and statistics, have no elementary antiderivative, so ordinary calculus gets stuck.</p>
-<p><strong>Complex numbers:</strong> step into the complex plane and use the <em>residue theorem</em>. The answer is still a real number.</p>
-<p><strong>Example:</strong></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cint_%7B-%5Cinfty%7D%5E%7B%5Cinfty%7D%20%5Cfrac%7B%5Ccos%20x%7D%7B1%20+%20x%5E2%7D%5C,dx%20=%20%5Cfrac%7B%5Cpi%7D%7Be%7D%20%5Capprox%201.156%0A"></p>
-<p>The trick is to replace <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ccos%20x"> by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Biz%7D"> and to look at the function <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Biz%7D/(1%20+%20z%5E2)">, which has a single trouble spot (a pole) at <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dz%20=%20i"> in the upper half-plane. The residue theorem gives <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%5Cpi%20i%20%5Ctimes%20%5Cdfrac%7Be%5E%7B-1%7D%7D%7B2i%7D%20=%20%5Cdfrac%7B%5Cpi%7D%7Be%7D">, and the real part of that is the integral we wanted.</p>
-</section>
-<section id="summary" class="level2">
-<h2 class="anchored" data-anchor-id="summary">Summary</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 18%">
-<col style="width: 44%">
-<col style="width: 36%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Problem</th>
-<th style="text-align: left;">Real-number approach</th>
-<th style="text-align: left;">Complex approach</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Adding waves</td>
-<td style="text-align: left;">Trig identities</td>
-<td style="text-align: left;">Add two numbers</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2D rotation</td>
-<td style="text-align: left;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%20%5Ctimes%202"> matrix</td>
-<td style="text-align: left;">Multiply by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Ctheta%7D"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Oscillating, decaying solutions</td>
-<td style="text-align: left;">Guess sines, cosines, exponentials</td>
-<td style="text-align: left;">Solve a quadratic, read off <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Counting roots</td>
-<td style="text-align: left;">Depends on the equation</td>
-<td style="text-align: left;">Always exactly <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Flow around shapes</td>
-<td style="text-align: left;">Coupled PDEs</td>
-<td style="text-align: left;">Map a simple shape with one function</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Hard integrals</td>
-<td style="text-align: left;">No elementary antiderivative</td>
-<td style="text-align: left;">Residues</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="key-takeaway" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaway">Key takeaway</h2>
-<ul>
-<li>Whenever the problem involves a <strong>cycle</strong>, a <strong>rotation</strong> or a <strong>wave</strong>, complex numbers describe it directly.</li>
-<li>They do not replace real numbers: the final answers (amplitudes, positions, integrals) are still real. Complex numbers are the shortcut we take to reach them.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Mathematics</category>
-  <category>Tutorial</category>
-  <guid>https://www.statmania.info/blog/posts/cases-when-complex-numbers-are-more-natural-than-so-called-real-ones.html</guid>
-  <pubDate>Sun, 22 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/complex-numbers-more-natural.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Complex Numbers in Statistics: Where They Quietly Do the Work</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/complex-numbers-in-statistics.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/complex-numbers-in-statistics.svg" class="img-fluid figure-img" alt="A unit circle on the complex plane with two points at 10 and 350 degrees. The complex average points to 0 degrees, while the naive average of 180 degrees is marked as wrong."></p>
-<figcaption>Averaging 350° and 10° on the complex unit circle gives 0°, while the ordinary average of the two numbers, 180°, points the wrong way.</figcaption>
-</figure>
-</div>
-<p>Complex numbers act as a mathematical shortcut in statistics: they turn messy calculus and probability problems into simple algebra. If complex numbers are new to us, <a href="complex-numbers.html">the earlier post on complex numbers</a> covers the basics. Here we only need one fact: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Ctheta%7D%20=%20%5Ccos%5Ctheta%20+%20i%5Csin%5Ctheta"> is a point on the unit circle.</p>
-<section id="characteristic-functions" class="level2">
-<h2 class="anchored" data-anchor-id="characteristic-functions">1. Characteristic functions</h2>
-<p>Every probability distribution has a “fingerprint” called its <strong>characteristic function</strong>:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cvarphi_X(t)%20=%20E%5Cleft%5Be%5E%7BitX%7D%5Cright%5D%0A"></p>
-<p>Unlike the moment-generating function, it exists for <strong>every</strong> distribution, because <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7BitX%7D"> always stays on a circle of radius 1 and never explodes. That includes chaotic ones such as the Cauchy distribution, where the mean and variance do not exist.</p>
-<section id="example-adding-independent-variables" class="level3">
-<h3 class="anchored" data-anchor-id="example-adding-independent-variables">Example: adding independent variables</h3>
-<p>For a coin flip <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DX"> (1 with probability <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dp">, otherwise 0):</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cvarphi_X(t)%20=%20(1%20-%20p)%20+%20p%5C,e%5E%7Bit%7D%0A"></p>
-<p>The total of two independent flips would normally need a convolution (a sum or integral over all ways to get each total). With characteristic functions, adding independent variables just <strong>multiplies</strong> them:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cvarphi_%7BX_1%20+%20X_2%7D(t)%20=%20%5Cleft%5B(1%20-%20p)%20+%20p%5C,e%5E%7Bit%7D%5Cright%5D%5E2%0A"></p>
-<p>This is exactly the characteristic function of a Binomial(2, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dp">), which is the right answer. Calculus has become multiplication.</p>
-</section>
-<section id="example-why-the-cauchy-average-never-settles" class="level3">
-<h3 class="anchored" data-anchor-id="example-why-the-cauchy-average-never-settles">Example: why the Cauchy average never settles</h3>
-<p>The standard Cauchy distribution has <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cvarphi(t)%20=%20e%5E%7B-%7Ct%7C%7D">. For the average of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> independent Cauchy values, we multiply <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dn"> copies and rescale <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dt"> by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D1/n">:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cvarphi_%7B%5Cbar%7BX%7D%7D(t)%20=%20%5Cleft%5Be%5E%7B-%7Ct%7C/n%7D%5Cright%5D%5En%20=%20e%5E%7B-%7Ct%7C%7D%0A"></p>
-<p>The average has the <strong>same</strong> distribution as a single observation. Collecting more data never helps, which is why the <a href="what-is-law-of-large-numbers-what-it-is-not.html">law of large numbers</a> fails for the Cauchy. The same machinery is the standard proof route for the <a href="charishma-of-clt.html">central limit theorem</a>: the characteristic function of a standardised average approaches <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7B-t%5E2/2%7D">, that of the normal distribution.</p>
-</section>
-</section>
-<section id="circular-statistics-averaging-angles" class="level2">
-<h2 class="anchored" data-anchor-id="circular-statistics-averaging-angles">2. Circular statistics: averaging angles</h2>
-<p>Real numbers struggle with angles. The directions <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D350%5E%5Ccirc"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D10%5E%5Ccirc"> are only 20 degrees apart, yet their ordinary average is</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cfrac%7B350%20+%2010%7D%7B2%7D%20=%20180%5E%5Ccirc%0A"></p>
-<p>which points the opposite way. On the complex unit circle, each angle <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctheta"> becomes the point <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Ctheta%7D">. We average the points, then read off the angle:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cfrac%7Be%5E%7Bi%5C,350%5E%5Ccirc%7D%20+%20e%5E%7Bi%5C,10%5E%5Ccirc%7D%7D%7B2%7D%20=%20%5Cfrac%7B(%5Ccos%20350%5E%5Ccirc%20+%20%5Ccos%2010%5E%5Ccirc)%20+%20i(%5Csin%20350%5E%5Ccirc%20+%20%5Csin%2010%5E%5Ccirc)%7D%7B2%7D%20=%20%5Ccos%2010%5E%5Ccirc%20%5Capprox%200.985%0A"></p>
-<p>The sines cancel (<img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csin%20350%5E%5Ccirc%20=%20-%5Csin%2010%5E%5Ccirc">), leaving a point on the positive real axis. Its angle is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D0%5E%5Ccirc">, the sensible answer. The length of the average, 0.985, is also useful: it is close to 1 when the angles are tightly clustered and close to 0 when they are spread all around.</p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/complex-numbers-in-statistics_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="The unit circle in the complex plane with Real and Imaginary axes. Two blue points sit at 10 and 350 degrees; their average, a red point inside the circle on the positive real axis, lies at angle 0." width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>This is how statisticians average wind directions, bird migration paths, times of day and circadian rhythms.</p>
-</section>
-<section id="time-series-and-spectral-analysis" class="level2">
-<h2 class="anchored" data-anchor-id="time-series-and-spectral-analysis">3. Time series and spectral analysis</h2>
-<p>When data fluctuates over time (ocean tides, brain waves, monthly sales), the <strong>Fourier transform</strong> maps it into complex numbers whose sizes show which cycles are present. A series with a yearly rhythm in monthly data shows a peak at a period of 12 months. Spectral analysis is a standard way to find hidden cycles and periodic trends.</p>
-</section>
-<section id="complex-normal-data" class="level2">
-<h2 class="anchored" data-anchor-id="complex-normal-data">4. Complex normal data</h2>
-<p>In radar, wireless communication and MRI, each measurement arrives as an amplitude and a phase, that is, a pair of numbers. Writing the pair as one complex number <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dz%20=%20x%20+%20iy"> keeps the geometry intact (size and angle) instead of splitting it into two separate real values, and gives a compact way to model signal plus noise.</p>
-</section>
-<section id="why-this-is-useful" class="level2">
-<h2 class="anchored" data-anchor-id="why-this-is-useful">Why this is useful</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 11%">
-<col style="width: 47%">
-<col style="width: 41%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Idea</th>
-<th style="text-align: left;">Without complex numbers</th>
-<th style="text-align: left;">With complex numbers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Sum of independent variables</td>
-<td style="text-align: left;">Convolution (an integral)</td>
-<td style="text-align: left;">Multiply characteristic functions</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Existence of a transform</td>
-<td style="text-align: left;">Moment-generating function may not exist</td>
-<td style="text-align: left;">Characteristic function always exists</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Averaging angles</td>
-<td style="text-align: left;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D350%5E%5Ccirc"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D10%5E%5Ccirc"> give <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D180%5E%5Ccirc"></td>
-<td style="text-align: left;">Gives <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D0%5E%5Ccirc">, as it should</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Two-part measurements</td>
-<td style="text-align: left;">Two separate real values</td>
-<td style="text-align: left;">One complex value</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="key-takeaway" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaway">Key takeaway</h2>
-<ul>
-<li>Complex numbers are not a curiosity in statistics: they make sums of random variables, proofs and angle averages simpler.</li>
-<li>The unit-circle point <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Ctheta%7D"> is the key object, since it stays bounded and encodes angles naturally.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Statistics</category>
-  <category>Mathematics</category>
-  <guid>https://www.statmania.info/blog/posts/complex-numbers-in-statistics.html</guid>
-  <pubDate>Sun, 22 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/complex-numbers-in-statistics.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Waves and Turns: Why Complex Numbers Beat Trigonometry</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/complex-numbers-waves-and-turns-vs-trigonometry.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/complex-numbers-waves-and-turns.svg" class="img-fluid figure-img" alt="A path of three legs: 4 km east, 3 km after a 60 degree left turn, and 2 km after a further 45 degree turn. A dashed arrow from the start to the finish shows the total, 6.73 km at 42 degrees."></p>
-<figcaption>A boatman rows 4 km east, turns left 60° and rows 3 km, then turns 45° more and rows 2 km. The three legs add up, as complex numbers, to 4.98 + 4.53i.</figcaption>
-</figure>
-</div>
-<p>A boatman who keeps changing direction, and waves that start at different times, are the same kind of problem, and both are clumsy with trigonometry. (In <a href="cases-when-complex-numbers-are-more-natural-than-so-called-real-ones.html">an earlier post</a> we saw that complex numbers handle them easily.) Let’s work through examples <strong>both ways</strong>, starting with the boatman.</p>
-<section id="the-idea" class="level2">
-<h2 class="anchored" data-anchor-id="the-idea">The idea</h2>
-<p>A <strong>boat leg</strong>, a distance <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dd"> in a heading <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctheta">, is the arrow <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dd%5C,e%5E%7Bi%5Ctheta%7D">: length <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dd">, angle <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctheta">. A <strong>wave</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DA%5Ccos(t%20+%20%5Cphi)"> with strength <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DA"> and timing <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cphi"> works the same way, as the arrow <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DA%5C,e%5E%7Bi%5Cphi%7D">. In both cases:</p>
-<ul>
-<li><strong>Adding waves (or legs) is adding arrows.</strong></li>
-<li><strong>Turning by an angle <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Calpha"> is multiplying by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Calpha%7D">.</strong></li>
-</ul>
-</section>
-<section id="example-1-a-boatman-who-turns" class="level2">
-<h2 class="anchored" data-anchor-id="example-1-a-boatman-who-turns">Example 1: a boatman who turns</h2>
-<p>A boatman rows <strong>4 km east</strong>, turns <strong>left by 60°</strong>, and rows <strong>3 km</strong>. How far is he from the start, and in which direction?</p>
-<section id="the-trigonometry-way" class="level3">
-<h3 class="anchored" data-anchor-id="the-trigonometry-way">The trigonometry way</h3>
-<p>The two legs and the straight line back to the start form a triangle. The angle inside the triangle at the turn is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D180%5E%5Ccirc%20-%2060%5E%5Ccirc%20=%20120%5E%5Ccirc"> (an easy place to slip).</p>
-<ol type="1">
-<li><p><strong>Law of cosines</strong> for the distance:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dd%5E2%20=%204%5E2%20+%203%5E2%20-%202(4)(3)%5Ccos%20120%5E%5Ccirc%20=%2025%20+%2012%20=%2037,%20%5Cqquad%20d%20%5Capprox%206.08%20%5Ctext%7B%20km%7D"></p></li>
-<li><p><strong>Law of sines</strong> for the direction at the start:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csin%5Calpha%20=%20%5Cfrac%7B3%5Csin%20120%5E%5Ccirc%7D%7B6.08%7D%20%5Capprox%200.427%20%5Cquad%5CRightarrow%5Cquad%20%5Calpha%20%5Capprox%2025.3%5E%5Ccirc"></p>
-<p>(The sine rule can give two possible angles, so we must check that the acute one is right.)</p></li>
-</ol>
-</section>
-<section id="the-complex-way" class="level3">
-<h3 class="anchored" data-anchor-id="the-complex-way">The complex way</h3>
-<p>East is the direction <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi0%5E%5Ccirc%7D%20=%201">. After a 60° left turn he faces <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi60%5E%5Ccirc%7D">:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A4%20+%203e%5E%7Bi60%5E%5Ccirc%7D%20=%204%20+%203(0.5%20+%200.866i)%20=%205.5%20+%202.598i%0A"></p>
-<p>Distance: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B5.5%5E2%20+%202.598%5E2%7D%20=%20%5Csqrt%7B37%7D%20%5Capprox%206.08"> km. Direction: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctan%5E%7B-1%7D(2.598/5.5)%20%5Capprox%2025.3%5E%5Ccirc"> north of east. The same result with no triangle drawing and no ambiguity.</p>
-</section>
-</section>
-<section id="example-2-he-turns-again" class="level2">
-<h2 class="anchored" data-anchor-id="example-2-he-turns-again">Example 2: he turns again</h2>
-<p>After the second leg, the boatman turns left by another <strong>45°</strong> and rows <strong>2 km</strong> more. His heading is now <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D60%5E%5Ccirc%20+%2045%5E%5Ccirc%20=%20105%5E%5Ccirc">.</p>
-<section id="the-trigonometry-way-1" class="level3">
-<h3 class="anchored" data-anchor-id="the-trigonometry-way-1">The trigonometry way</h3>
-<p>We must start a new triangle with the <em>result so far</em> (6.08 km at 25.3°) and the new leg (2 km at 105°):</p>
-<ol type="1">
-<li>Angle between them: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D105%5E%5Ccirc%20-%2025.3%5E%5Ccirc%20=%2079.7%5E%5Ccirc">, so the angle inside the triangle is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D180%5E%5Ccirc%20-%2079.7%5E%5Ccirc%20=%20100.3%5E%5Ccirc">.</li>
-<li>Law of cosines: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dd%5E2%20=%206.08%5E2%20+%202%5E2%20-%202(6.08)(2)%5Ccos%20100.3%5E%5Ccirc%20%5Capprox%2037%20+%204%20+%204.37%20=%2045.4">, so <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dd%20%5Capprox%206.73"> km.</li>
-<li>Law of sines: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csin%5Cbeta%20=%20%5Cdfrac%7B2%5Csin%20100.3%5E%5Ccirc%7D%7B6.73%7D%20%5Capprox%200.292">, so <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cbeta%20%5Capprox%2017.0%5E%5Ccirc">.</li>
-<li>Direction: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D25.3%5E%5Ccirc%20+%2017.0%5E%5Ccirc%20=%2042.3%5E%5Ccirc">.</li>
-</ol>
-<p>Every extra leg needs a new triangle, a new interior angle to track, and the earlier rounding errors carry along.</p>
-</section>
-<section id="the-complex-way-1" class="level3">
-<h3 class="anchored" data-anchor-id="the-complex-way-1">The complex way</h3>
-<p>The third leg is just another arrow, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2e%5E%7Bi105%5E%5Ccirc%7D%20=%20-0.518%20+%201.932i">. Add it to what we have:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A4%20+%203e%5E%7Bi60%5E%5Ccirc%7D%20+%202e%5E%7Bi105%5E%5Ccirc%7D%20=%205.5%20+%202.598i%20+%20(-0.518%20+%201.932i)%20=%204.982%20+%204.530i%0A"></p>
-<p>Distance: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B4.982%5E2%20+%204.530%5E2%7D%20%5Capprox%206.73"> km. Direction: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctan%5E%7B-1%7D(4.530/4.982)%20%5Capprox%2042.3%5E%5Ccirc">. A fourth leg would be one more term.</p>
-</section>
-</section>
-<section id="example-3-two-waves" class="level2">
-<h2 class="anchored" data-anchor-id="example-3-two-waves">Example 3: two waves</h2>
-<p>Add <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D3%5Ccos%20t"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D4%5Ccos(t%20+%2030%5E%5Ccirc)">.</p>
-<section id="the-trigonometry-way-2" class="level3">
-<h3 class="anchored" data-anchor-id="the-trigonometry-way-2">The trigonometry way</h3>
-<ol type="1">
-<li><p>Expand the second wave with <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ccos(A%20+%20B)%20=%20%5Ccos%20A%5Ccos%20B%20-%20%5Csin%20A%5Csin%20B">:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D4%5Ccos(t%20+%2030%5E%5Ccirc)%20=%204%5Ccos%20t%5C,%5Ccos%2030%5E%5Ccirc%20-%204%5Csin%20t%5C,%5Csin%2030%5E%5Ccirc%20=%203.464%5Ccos%20t%20-%202%5Csin%20t"></p></li>
-<li><p>Add the first wave:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D3%5Ccos%20t%20+%203.464%5Ccos%20t%20-%202%5Csin%20t%20=%206.464%5Ccos%20t%20-%202%5Csin%20t"></p></li>
-<li><p>This is not yet one wave. We want <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DR%5Ccos(t%20+%20%5Cvarphi)%20=%20R%5Ccos%5Cvarphi%5Ccos%20t%20-%20R%5Csin%5Cvarphi%5Csin%20t">, so we match coefficients:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DR%5Ccos%5Cvarphi%20=%206.464,%20%5Cqquad%20R%5Csin%5Cvarphi%20=%202"></p></li>
-<li><p>Square and add to get the strength: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DR%20=%20%5Csqrt%7B6.464%5E2%20+%202%5E2%7D%20=%20%5Csqrt%7B45.78%7D%20%5Capprox%206.77">.</p></li>
-<li><p>Divide to get the timing: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctan%5Cvarphi%20=%202/6.464">, so <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cvarphi%20%5Capprox%2017.2%5E%5Ccirc">.</p></li>
-</ol>
-<p><strong>Result:</strong> <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D6.77%5Ccos(t%20+%2017.2%5E%5Ccirc)">, after five steps and an identity we had to remember.</p>
-</section>
-<section id="the-complex-way-2" class="level3">
-<h3 class="anchored" data-anchor-id="the-complex-way-2">The complex way</h3>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A3%20+%204e%5E%7Bi30%5E%5Ccirc%7D%20=%203%20+%204(%5Ccos%2030%5E%5Ccirc%20+%20i%5Csin%2030%5E%5Ccirc)%20=%206.464%20+%202i%0A"></p>
-<p>The length is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B6.464%5E2%20+%202%5E2%7D%20%5Capprox%206.77"> and the angle is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctan%5E%7B-1%7D(2/6.464)%20%5Capprox%2017.2%5E%5Ccirc">. The same answer, but there was no identity to recall and no matching step. The length and angle come straight off the number.</p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/complex-numbers-waves-and-turns-vs-trigonometry_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" alt="Three wave curves over one cycle, 0 to 360 degrees: 3cos t, 4cos(t + 30 degrees) and their sum, a larger wave of height about 6.77 shifted by about 17 degrees." width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-</section>
-<section id="example-4-three-waves" class="level2">
-<h2 class="anchored" data-anchor-id="example-4-three-waves">Example 4: three waves</h2>
-<p>Now add a third wave, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D2%5Ccos(t%20+%20120%5E%5Ccirc)">, to the first two.</p>
-<section id="the-trigonometry-way-3" class="level3">
-<h3 class="anchored" data-anchor-id="the-trigonometry-way-3">The trigonometry way</h3>
-<p>We must expand <strong>every</strong> shifted wave, then collect the cosine and sine terms:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0A4%5Ccos(t%20+%2030%5E%5Ccirc)%20&amp;=%203.464%5Ccos%20t%20-%202%5Csin%20t%20%5C%5C%0A2%5Ccos(t%20+%20120%5E%5Ccirc)%20&amp;=%20-1%5Ccos%20t%20-%201.732%5Csin%20t%0A%5Cend%7Baligned%7D%0A"></p>
-<p>Total: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D(3%20+%203.464%20-%201)%5Ccos%20t%20+%20(-2%20-%201.732)%5Csin%20t%20=%205.464%5Ccos%20t%20-%203.732%5Csin%20t">.</p>
-<p>Then match to <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DR%5Ccos(t%20+%20%5Cvarphi)"> again: <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DR%20=%20%5Csqrt%7B5.464%5E2%20+%203.732%5E2%7D%20%5Capprox%206.62"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctan%5Cvarphi%20=%203.732/5.464">, giving <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Cvarphi%20%5Capprox%2034.3%5E%5Ccirc">.</p>
-<p>Each extra wave costs another identity expansion.</p>
-</section>
-<section id="the-complex-way-3" class="level3">
-<h3 class="anchored" data-anchor-id="the-complex-way-3">The complex way</h3>
-<p>Just add another arrow:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A3%20+%204e%5E%7Bi30%5E%5Ccirc%7D%20+%202e%5E%7Bi120%5E%5Ccirc%7D%20=%20(6.464%20+%202i)%20+%20(-1%20+%201.732i)%20=%205.464%20+%203.732i%0A"></p>
-<p>Its length is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Csqrt%7B5.464%5E2%20+%203.732%5E2%7D%20%5Capprox%206.62"> and its angle is <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctan%5E%7B-1%7D(3.732/5.464)%20%5Capprox%2034.3%5E%5Ccirc">. A fourth or fifth wave is one more term in the sum.</p>
-</section>
-</section>
-<section id="why-trigonometry-is-clumsy-here" class="level2">
-<h2 class="anchored" data-anchor-id="why-trigonometry-is-clumsy-here">Why trigonometry is clumsy here</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 16%">
-<col style="width: 37%">
-<col style="width: 45%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Task</th>
-<th style="text-align: left;">Trigonometry</th>
-<th style="text-align: left;">Complex numbers</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">Keep track of a turn</td>
-<td style="text-align: left;">Interior angles and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D180%5E%5Ccirc%20-%20%5Ctheta"></td>
-<td style="text-align: left;">Multiply by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Calpha%7D"></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Direction</td>
-<td style="text-align: left;">Law of sines (two possible angles)</td>
-<td style="text-align: left;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%5Ctan%5E%7B-1%7D"> of the sum</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Add one more leg or wave</td>
-<td style="text-align: left;">New triangle or new expansion</td>
-<td style="text-align: left;">One more term</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Add a shifted wave</td>
-<td style="text-align: left;">Expand with an identity, then match <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DR%5Ccos(t%20+%20%5Cvarphi)"></td>
-<td style="text-align: left;">Add one arrow</td>
-</tr>
-</tbody>
-</table>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Note
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>The final arithmetic is the same: both methods end up with the same cosines and sines of angles. What complex numbers remove is the <strong>bookkeeping</strong>: identities to recall, triangles to draw, and angles to track. That is why engineers use them for AC circuits, where dozens of waves with different phases have to be added.</p>
-</div>
-</div>
-</section>
-<section id="key-takeaway" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaway">Key takeaway</h2>
-<ul>
-<li>A wave with a phase, or a boat leg with a heading, is an arrow <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DA%5C,e%5E%7Bi%5Ctheta%7D">.</li>
-<li>Adding is adding arrows, and turning is multiplying by <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7De%5E%7Bi%5Calpha%7D">.</li>
-<li>Trigonometry does the same job, but each extra wave or leg means another identity or another triangle.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Mathematics</category>
-  <category>Tutorial</category>
-  <guid>https://www.statmania.info/blog/posts/complex-numbers-waves-and-turns-vs-trigonometry.html</guid>
-  <pubDate>Sun, 22 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/complex-numbers-waves-and-turns.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
