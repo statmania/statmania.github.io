@@ -1,0 +1,124 @@
+---
+title: "Indeterminate vs Undefined: Why 0 by 0 Differs from 1 by 0"
+description: "Undefined means no value works; indeterminate means the form alone cannot pick one. See the difference with simple multiplication, limits and R."
+date: "2026-12-08"
+categories: [Mathematics, Tutorial]
+tags: [math, calculus, beginners]
+author: "Abdullah Al Mahmud"
+image: ../img/indeterminate-vs-undefined.png
+---
+
+$\frac{1}{0}$ and $\frac{0}{0}$ look like the same mistake: both divide by zero. But they fail for opposite reasons. One has **no answer**, and the other has **too many**.
+
+The key is to turn each division into a multiplication question, since $\dfrac{a}{b} = c$ means $b \times c = a$.
+
+![No number turns 0 into 1, but every number turns 0 into 0](../img/indeterminate-vs-undefined.svg){fig-alt="Two panels. For 1 over 0, no number times 0 gives 1, so it is undefined. For 0 over 0, every number times 0 gives 0, so it is indeterminate."}
+
+## Undefined: no solution
+
+Let us ask:
+
+$$
+\frac{1}{0} = \;?
+\qquad\text{means}\qquad
+0 \times \,? = 1
+$$
+
+Which number must we multiply by 0 to get 1? There is no such number, because 0 times anything is 0. So $\frac{1}{0}$ is **undefined**.
+
+We look at this case more closely, including why the answer is not infinity, in [Is 1 divided by zero infinity, 0 or undefined?](is-1-divided-by-zero-infinity-or-undefined.qmd)
+
+## Indeterminate: infinitely many solutions
+
+Now ask:
+
+$$
+\frac{0}{0} = \;?
+\qquad\text{means}\qquad
+0 \times \,? = 0
+$$
+
+Which number must we multiply by 0 to get 0? Any number works: 5, $-2$, 1000, even 0. There are infinitely many solutions and no reason to prefer one. So $\frac{0}{0}$ is called **indeterminate**.
+
+::: {.callout-note}
+As plain arithmetic, $\frac{0}{0}$ is *also* undefined: we cannot give it a value. The word **indeterminate** says something extra, and it matters most in limits, as we see next.
+:::
+
+## What limits show us
+
+In calculus, we often meet a fraction whose top and bottom **both approach** 0. The answer then depends on *how fast* each of them gets there.
+
+| Fraction            | As $x \to 0$, it approaches |
+|---------------------|-----------------------------|
+| $\dfrac{x}{x}$      | 1                           |
+| $\dfrac{5x}{x}$     | 5                           |
+| $\dfrac{x^2}{x}$    | 0                           |
+| $\dfrac{x}{x^3}$    | $\infty$                    |
+
+All four have the form $\frac{0}{0}$, yet they end up in different places. Knowing the form is not enough to determine the limit, and that is exactly what "indeterminate" means.
+
+A famous example is $\dfrac{\sin x}{x}$, with $x$ in radians:
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+x <- c(0.1, 0.01, 0.001)
+print(sin(x) / x, digits = 10)
+```
+:::
+
+The values head to 1.
+
+Compare this with a limit of the form $\frac{1}{0}$, where the top approaches 1 and the bottom approaches 0. It never settles on a finite number: the size of the fraction just keeps growing.
+
+## Other indeterminate forms
+
+$\frac{0}{0}$ is not the only one. These are the usual seven, where each symbol stands for what a part of the expression *approaches*:
+
+$$
+\frac{0}{0}, \quad \frac{\infty}{\infty}, \quad 0 \times \infty, \quad \infty - \infty,
+$$
+
+$$
+0^0, \quad 1^\infty, \quad \infty^0
+$$
+
+For example, $\left(1 + \dfrac{1}{n}\right)^n$ has the form $1^\infty$ as $n$ grows. The answer is not 1 but $e \approx 2.718$.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+n <- c(10, 1000, 100000)
+(1 + 1 / n)^n
+```
+:::
+
+## What R says
+
+R returns `NaN` ("not a number") for several of these, but not for all.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+c(1 / 0, 0 / 0, Inf - Inf, 0 * Inf)
+c(0^0, 1^Inf, Inf^0)
+```
+:::
+
+The second line gives 1 every time. These are **conventions** for the exact numbers, such as $0^0 = 1$, which keeps many formulas simple. They do not tell us the limit of an expression that merely *approaches* that form, as the example with $e$ shows.
+
+## Summary
+
+| Question           | Undefined                  | Indeterminate                          |
+|--------------------|----------------------------|----------------------------------------|
+| Typical example    | $\dfrac{1}{0}$             | $\dfrac{0}{0}$                         |
+| Multiplication form | $0 \times \,? = 1$        | $0 \times \,? = 0$                     |
+| Solutions          | none                       | infinitely many                        |
+| In a limit         | no finite value            | could be anything: we must look closer |
+
+## References
+
+-   Wikipedia, [Indeterminate form](https://en.wikipedia.org/wiki/Indeterminate_form).
