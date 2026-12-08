@@ -1718,6 +1718,611 @@ font-style: inherit;">log</span>(price)))</span></code></pre></div></div>
   <media:content url="https://www.statmania.info/blog/img/regression-coefficient-slope-derivative.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 <item>
+  <title>When Is a Pie Chart Better Than a Bar Chart? Clear Examples in R</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>A bar chart places values on a shared scale, and we judge position and length more accurately than angles or areas. So the bar chart is usually the safer choice. A pie chart earns its place when the main message is <strong>how much of the whole</strong> a share takes, there are <strong>few categories</strong>, and the values add up to a meaningful total.</p>
+<p>Here we look only at the cases where the pie wins. For the general comparison, see <a href="pie-vs-bar-chart.html">Pie Chart vs Bar Chart</a>.</p>
+<section id="four-conditions-for-a-pie-chart" class="level2">
+<h2 class="anchored" data-anchor-id="four-conditions-for-a-pie-chart">Four Conditions for a Pie Chart</h2>
+<p>We use a pie chart only when all of these hold:</p>
+<ul>
+<li><strong>A true part-to-whole:</strong> the slices do not overlap and together make up 100%.</li>
+<li><strong>Few slices:</strong> two to four is ideal. Small slices soon become hard to compare and to label.</li>
+<li><strong>Easy landmarks:</strong> shares near a quarter, a half or three quarters, or one dominant slice.</li>
+<li><strong>Rough shares are enough:</strong> we do not need to rank slices of similar size.</li>
+</ul>
+</section>
+<section id="setting-up-the-charts" class="level2">
+<h2 class="anchored" data-anchor-id="setting-up-the-charts">Setting Up the Charts</h2>
+<p>We draw each data set both ways. In <code>ggplot2</code> a pie is a single stacked bar in polar coordinates, and <code>patchwork</code> puts the two charts side by side. The two helper functions below are used in all the examples.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<details class="code-fold">
+<summary>Reveal code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggplot2)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(patchwork)</span>
+<span id="cb1-3"></span>
+<span id="cb1-4">pie_chart <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(d) {</span>
+<span id="cb1-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(d, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> share, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> group)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-6">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span>,</span>
+<span id="cb1-7">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">position =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">position_stack</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">reverse =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-8">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(group, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, share, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>)),</span>
+<span id="cb1-9">              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">position =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">position_stack</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">vjust =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">reverse =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>),</span>
+<span id="cb1-10">              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.5</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-11">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">coord_polar</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">theta =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"y"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-12">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_fill_brewer</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">palette =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Set2"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-13">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Pie"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-14">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">legend.position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"none"</span>,</span>
+<span id="cb1-15">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.title =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.text =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(),</span>
+<span id="cb1-16">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.ticks =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>())</span>
+<span id="cb1-17">}</span>
+<span id="cb1-18"></span>
+<span id="cb1-19">bar_chart <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(d) {</span>
+<span id="cb1-20">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(d, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> group, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> share, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> group)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-21">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-22">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_fill_brewer</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">palette =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Set2"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-23">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Bar"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Share (%)"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-24">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">legend.position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"none"</span>)</span>
+<span id="cb1-25">}</span>
+<span id="cb1-26"></span>
+<span id="cb1-27">both <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(group, share) {</span>
+<span id="cb1-28">  d <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">group =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(group, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> group), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">share =</span> share)</span>
+<span id="cb1-29">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pie_chart</span>(d) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bar_chart</span>(d)</span>
+<span id="cb1-30">}</span></code></pre></div></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="is-there-a-majority" class="level2">
+<h2 class="anchored" data-anchor-id="is-there-a-majority">1. Is There a Majority?</h2>
+<p>Suppose Party A wins 54% of the vote, Party B 38% and the others 8%. The question is whether anyone has more than half.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1" class="tab-pane active" aria-labelledby="tabset-2-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Party A"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Party B"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Others"</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">54</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">38</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>))</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Pie and bar charts of vote shares. Party A 54 percent, Party B 38 percent, Others 8 percent. In the pie, Party A covers slightly more than half of the circle." width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>In the pie, Party A’s slice passes the straight line through the centre, so the majority is visible without reading any number. In the bar chart we have to check the axis for the 50% mark.</p>
+</section>
+<section id="a-two-way-split" class="level2">
+<h2 class="anchored" data-anchor-id="a-two-way-split">2. A Two-Way Split</h2>
+<p>Pass or fail, yes or no, done or not done: two slices that complete each other.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" aria-controls="tabset-3-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1" class="tab-pane active" aria-labelledby="tabset-3-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Passed"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Failed"</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">82</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">18</span>))</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Pie and bar charts of exam results: 82 percent passed and 18 percent failed." width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>The pie shows the 18% as <strong>what is left</strong> of the whole. The bar chart shows two separate numbers, and the reader has to work out that they belong together.</p>
+</section>
+<section id="halves-and-quarters" class="level2">
+<h2 class="anchored" data-anchor-id="halves-and-quarters">3. Halves and Quarters</h2>
+<p>A household spends half its income on housing and a quarter on food.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" aria-controls="tabset-4-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1" class="tab-pane active" aria-labelledby="tabset-4-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Housing"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Food"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Transport"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Savings"</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">25</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">15</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>))</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" alt="Pie and bar charts of a budget: Housing 50 percent, Food 25 percent, Transport 15 percent, Savings 10 percent. The pie shows an exact half and an exact quarter." width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>A half circle and a right angle are shapes we recognise at once. The pie says “half” and “a quarter”, while the bars say “50” and “25”.</p>
+</section>
+<section id="combined-shares" class="level2">
+<h2 class="anchored" data-anchor-id="combined-shares">4. Combined Shares</h2>
+<p>This is perhaps the strongest case. Four sources bring visitors to a website. Do search and direct visits together make up more than the other two?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" aria-controls="tabset-5-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1" class="tab-pane active" aria-labelledby="tabset-5-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Search"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Direct"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Social"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Email"</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">33</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">27</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">18</span>))</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Pie and bar charts of website visitors: Search 33 percent, Direct 27 percent, Social 22 percent, Email 18 percent. In the pie, Search and Direct together cover more than half." width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Neighbouring slices merge into one bigger slice, so we see that search and direct together exceed half. With bars we must add the heights in our heads. Experiments by Spence and Lewandowsky (1991) found little to choose between the two charts overall, with a slight advantage for the pie when the judgement was more complicated.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This works only if the slices to be combined sit <strong>next to each other</strong>, so we should order the categories with the intended grouping in mind.</p>
+</div>
+</div>
+</section>
+<section id="when-the-bar-chart-wins-instead" class="level2">
+<h2 class="anchored" data-anchor-id="when-the-bar-chart-wins-instead">When the Bar Chart Wins Instead</h2>
+<p>Now compare pass rates in five departments. Each rate is a share of a different group, so they do not add up to 100% and a pie would be meaningless.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" aria-controls="tabset-6-1" aria-selected="true" href="">Chart</a></li><li class="nav-item"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" aria-controls="tabset-6-2" aria-selected="false" href="">R</a></li></ul>
+<div class="tab-content">
+<div id="tabset-6-1" class="tab-pane active" aria-labelledby="tabset-6-1-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/pass-rates-1.png" class="img-fluid figure-img" alt="A horizontal bar chart of pass rates in five departments, from 68 percent to 91 percent, sorted by size." width="624"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-6-2" class="tab-pane" aria-labelledby="tabset-6-2-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">rates <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb6-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">department =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Physics"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Chemistry"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Mathematics"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Statistics"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Botany"</span>),</span>
+<span id="cb6-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pass =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">74</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">81</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">68</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">91</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">84</span>)</span>
+<span id="cb6-4">)</span>
+<span id="cb6-5"></span>
+<span id="cb6-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(rates, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> pass, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">reorder</span>(department, pass))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"steelblue"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Pass rate by department"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Pass rate (%)"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>)</span></code></pre></div></div>
+</div>
+</div>
+</div>
+</div>
+<p>The same applies to our other examples once the question changes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pie chart works for</th>
+<th>Switch to a bar chart when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Whether one party has a majority</td>
+<td>Comparing many small parties, or several elections</td>
+</tr>
+<tr class="even">
+<td>Pass and fail in one exam</td>
+<td>Comparing pass rates across departments</td>
+</tr>
+<tr class="odd">
+<td>A budget with a half and a quarter</td>
+<td>Ten items of similar size, such as 11%, 10%, 9%</td>
+</tr>
+<tr class="even">
+<td>One yes or no survey question</td>
+<td>Five levels of agreement, or several groups of people</td>
+</tr>
+</tbody>
+</table>
+<p>For more situations where bars are the right tool, see <a href="cases-when-bar-charts-are-useful.html">six cases when bar charts are useful</a>. If we are stuck with a long list of categories, <a href="pie-chart-in-r-with-many-categories.html">a pie chart with many categories</a> shows how to group the small ones.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Rule of thumb:</strong> if the reader needs the printed percentages to tell which slice is bigger, use a bar chart.</p>
+</div>
+</div>
+<p>Not sure the data suit either chart? Start from the data type with <a href="choice-of-charts-by-data-type-categorical-quantitative.html">choosing a chart: categorical, quantitative or both</a>. For shares that change over time, a stacked <a href="area-charts-in-statistics.html">area chart</a> is often clearer than a row of pies.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Cleveland, W. S. and McGill, R. (1984). <a href="https://doi.org/10.1080/01621459.1984.10478080">Graphical perception: theory, experimentation, and application to the development of graphical methods</a>. <em>Journal of the American Statistical Association</em>, 79(387), 531-554.</li>
+<li>Spence, I. and Lewandowsky, S. (1991). <a href="https://doi.org/10.1002/acp.2350050106">Displaying proportions and percentages</a>. <em>Applied Cognitive Psychology</em>, 5(1), 61-77.</li>
+</ol>
+
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>Statistics</category>
+  <category>Visualization</category>
+  <guid>https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart.html</guid>
+  <pubDate>Mon, 07 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/pie-vs-bar-chart.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
   <title>How Integration Gives Area</title>
   <dc:creator>Abdullah Al Mahmud</dc:creator>
   <link>https://www.statmania.info/blog/posts/how-integration-gives-area.html</link>
@@ -6373,242 +6978,6 @@ font-style: inherit;">len</span>(orders))</span></code></pre></div></div>
   <guid>https://www.statmania.info/blog/posts/minhashing-explained-with-examples.html</guid>
   <pubDate>Sat, 28 Nov 2026 18:00:00 GMT</pubDate>
   <media:content url="https://www.statmania.info/blog/img/minhashing-explained.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Open a Git Branch as a Separate Folder with git worktree</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/git-worktree-branch-as-folder.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/git-worktree-branch-as-folder.svg" class="img-fluid figure-img" alt="A box for a single Git repository connects to two folders. The folder named project shows the main branch with report.md. The folder named project-draft shows the draft branch with report.md and notes.md."></p>
-<figcaption>One repository, two folders, each showing its own branch.</figcaption>
-</figure>
-</div>
-<p>A file manager shows only the files of the branch that is currently checked out. To look at another branch, we usually switch to it, and the files in the folder change under our feet.</p>
-<p><code>git worktree</code> offers an easier way: it opens a branch <strong>as a separate folder</strong>. Both folders stay available, and we can browse them like any other folders.</p>
-<section id="the-problem-with-switching" class="level2">
-<h2 class="anchored" data-anchor-id="the-problem-with-switching">The problem with switching</h2>
-<p>Suppose we have a project with two branches, <code>main</code> and <code>draft</code>, and <code>draft</code> holds an extra file, <code>notes.md</code>. On <code>main</code>, we cannot see it:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ls</span></span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">report.md</span></code></pre></div></div>
-<p>We could run <code>git switch draft</code>, look at the file, and switch back. That gets tiring, and unfinished changes can follow us from one branch to the other or block the switch.</p>
-</section>
-<section id="give-the-branch-its-own-folder" class="level2">
-<h2 class="anchored" data-anchor-id="give-the-branch-its-own-folder">Give the branch its own folder</h2>
-<p>From inside the project folder, we run:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree add ../project-draft draft</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">Preparing worktree (checking out 'draft')</span>
-<span id="cb4-2">HEAD is now at 4f9ea19 Add notes</span></code></pre></div></div>
-<p>The command has two parts:</p>
-<ul>
-<li><code>../project-draft</code> is the new folder, created next to the project folder.</li>
-<li><code>draft</code> is the branch to open in it.</li>
-</ul>
-<p>Now the new folder has the files of <code>draft</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ls</span> ../project-draft</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb6-1">notes.md</span>
-<span id="cb6-2">report.md</span></code></pre></div></div>
-<p>The original folder is still on <code>main</code>. We can open <code>project-draft</code> in the file manager, in an editor or in another terminal, and keep both in view.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Create the new folder <strong>outside</strong> the project folder, as <code>../</code> does here. A folder inside the project would show up as untracked content in the first branch.</p>
-</div>
-</div>
-<p>To list all the folders and their branches:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree list</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb8-1">/home/user/project        b2a07bd [main]</span>
-<span id="cb8-2">/home/user/project-draft  4f9ea19 [draft]</span></code></pre></div></div>
-</section>
-<section id="edit-and-commit" class="level2">
-<h2 class="anchored" data-anchor-id="edit-and-commit">Edit and commit</h2>
-<p>A commit made in a folder goes to <strong>that folder’s branch</strong>. Let’s add a line to <code>notes.md</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">cd</span> ../project-draft</span>
-<span id="cb9-2"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">echo</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'More text.'</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">&gt;&gt;</span> notes.md</span>
-<span id="cb9-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> add notes.md</span>
-<span id="cb9-4"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> commit <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">-m</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Extend notes"</span></span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb10-1">[draft 999734f] Extend notes</span>
-<span id="cb10-2"> 1 file changed, 1 insertion(+)</span></code></pre></div></div>
-<p>The <code>[draft ...]</code> part confirms where the commit went. There is no need to copy anything back: both folders share one repository, so <code>main</code>’s folder can already see the commit.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">cd</span> ../project</span>
-<span id="cb11-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> log <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">--oneline</span> draft</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb12-1">999734f Extend notes</span>
-<span id="cb12-2">4f9ea19 Add notes</span>
-<span id="cb12-3">b2a07bd Add report</span></code></pre></div></div>
-<p>If the project has a remote, we push from either folder. The first push of a new branch needs its name:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> push <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">-u</span> origin draft</span></code></pre></div></div>
-</section>
-<section id="things-to-know" class="level2">
-<h2 class="anchored" data-anchor-id="things-to-know">Things to know</h2>
-<section id="one-branch-one-folder" class="level3">
-<h3 class="anchored" data-anchor-id="one-branch-one-folder">One branch, one folder</h3>
-<p>A branch can be checked out in only one folder at a time. Trying to switch to <code>draft</code> in the first folder now fails:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> switch draft</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb15-1">fatal: 'draft' is already checked out at '/home/user/project-draft'</span></code></pre></div></div>
-<p>This is helpful: it stops two folders from changing the same branch behind each other’s back.</p>
-</section>
-<section id="only-committed-files-appear" class="level3">
-<h3 class="anchored" data-anchor-id="only-committed-files-appear">Only committed files appear</h3>
-<p>The new folder is filled from the branch’s commits. Uncommitted changes, untracked files and ignored files stay in the original folder. If a script needs an ignored file, such as a local settings file, we copy it over ourselves.</p>
-</section>
-<section id="it-is-not-a-second-clone" class="level3">
-<h3 class="anchored" data-anchor-id="it-is-not-a-second-clone">It is not a second clone</h3>
-<p>The new folder holds no copy of the history. Its <code>.git</code> is a small file that points back to the main repository:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">cat</span> ../project-draft/.git</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb17-1">gitdir: /home/user/project/.git/worktrees/project-draft</span></code></pre></div></div>
-<p>So we should keep the main project folder where it is.</p>
-</section>
-</section>
-<section id="create-a-new-branch-and-its-folder-together" class="level2">
-<h2 class="anchored" data-anchor-id="create-a-new-branch-and-its-folder-together">Create a new branch and its folder together</h2>
-<p>The <code>-b</code> option makes a new branch, starting from the current one:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree add <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">-b</span> experiment ../project-experiment</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb19-1">Preparing worktree (new branch 'experiment')</span>
-<span id="cb19-2">HEAD is now at b2a07bd Add report</span></code></pre></div></div>
-</section>
-<section id="remove-the-folder" class="level2">
-<h2 class="anchored" data-anchor-id="remove-the-folder">Remove the folder</h2>
-<p>When we have finished, we remove the folder with Git:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree remove ../project-experiment</span></code></pre></div></div>
-<p>If the folder has changes or new files that are not committed, Git refuses, so that we do not lose them:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb21-1">fatal: '../project-experiment' contains modified or untracked files, use --force to delete it</span></code></pre></div></div>
-<p>We commit or delete those files and try again. Removing the folder <strong>keeps the branch</strong> and its commits.</p>
-<p>If we have already deleted a folder in the file manager, Git still remembers it. This clears the record:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree prune</span></code></pre></div></div>
-</section>
-<section id="switch-or-worktree" class="level2">
-<h2 class="anchored" data-anchor-id="switch-or-worktree">Switch or worktree?</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Task</th>
-<th style="text-align: left;">Better choice</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">A quick look at another branch, with nothing unfinished</td>
-<td style="text-align: left;"><code>git switch</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Browsing two branches side by side</td>
-<td style="text-align: left;"><code>git worktree</code></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">Urgent fix while the current work is half done</td>
-<td style="text-align: left;"><code>git worktree</code></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">Comparing the output of two versions</td>
-<td style="text-align: left;"><code>git worktree</code></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="quick-reference" class="level2">
-<h2 class="anchored" data-anchor-id="quick-reference">Quick reference</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23" style="background: #f1f3f5;"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree add ../folder branch          <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># open an existing branch</span></span>
-<span id="cb23-2"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree add <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">-b</span> newbranch ../folder    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># new branch in a new folder</span></span>
-<span id="cb23-3"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree list                          <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># show folders and branches</span></span>
-<span id="cb23-4"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree remove ../folder              <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># remove a folder</span></span>
-<span id="cb23-5"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">git</span> worktree prune                         <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># forget deleted folders</span></span></code></pre></div></div>
-
-
-</section>
-
- ]]></description>
-  <category>Git</category>
-  <category>Tools</category>
-  <category>Tutorial</category>
-  <guid>https://www.statmania.info/blog/posts/git-worktree-branch-as-folder.html</guid>
-  <pubDate>Fri, 27 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/git-worktree-branch-as-folder.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>

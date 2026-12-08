@@ -10,7 +10,612 @@
 <atom:link href="https://www.statmania.info/blog/index-r.xml" rel="self" type="application/rss+xml"/>
 <description>Posts on statistics theory, R &amp; Python, and developer tips from Stat Mania.</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Fri, 20 Nov 2026 18:00:00 GMT</lastBuildDate>
+<lastBuildDate>Mon, 07 Dec 2026 18:00:00 GMT</lastBuildDate>
+<item>
+  <title>When Is a Pie Chart Better Than a Bar Chart? Clear Examples in R</title>
+  <dc:creator>Abdullah Al Mahmud</dc:creator>
+  <link>https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>A bar chart places values on a shared scale, and we judge position and length more accurately than angles or areas. So the bar chart is usually the safer choice. A pie chart earns its place when the main message is <strong>how much of the whole</strong> a share takes, there are <strong>few categories</strong>, and the values add up to a meaningful total.</p>
+<p>Here we look only at the cases where the pie wins. For the general comparison, see <a href="pie-vs-bar-chart.html">Pie Chart vs Bar Chart</a>.</p>
+<section id="four-conditions-for-a-pie-chart" class="level2">
+<h2 class="anchored" data-anchor-id="four-conditions-for-a-pie-chart">Four Conditions for a Pie Chart</h2>
+<p>We use a pie chart only when all of these hold:</p>
+<ul>
+<li><strong>A true part-to-whole:</strong> the slices do not overlap and together make up 100%.</li>
+<li><strong>Few slices:</strong> two to four is ideal. Small slices soon become hard to compare and to label.</li>
+<li><strong>Easy landmarks:</strong> shares near a quarter, a half or three quarters, or one dominant slice.</li>
+<li><strong>Rough shares are enough:</strong> we do not need to rank slices of similar size.</li>
+</ul>
+</section>
+<section id="setting-up-the-charts" class="level2">
+<h2 class="anchored" data-anchor-id="setting-up-the-charts">Setting Up the Charts</h2>
+<p>We draw each data set both ways. In <code>ggplot2</code> a pie is a single stacked bar in polar coordinates, and <code>patchwork</code> puts the two charts side by side. The two helper functions below are used in all the examples.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<div class="cell">
+<details class="code-fold">
+<summary>Reveal code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(ggplot2)</span>
+<span id="cb1-2"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">library</span>(patchwork)</span>
+<span id="cb1-3"></span>
+<span id="cb1-4">pie_chart <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(d) {</span>
+<span id="cb1-5">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(d, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> share, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> group)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-6">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">1</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"white"</span>,</span>
+<span id="cb1-7">             <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">position =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">position_stack</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">reverse =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-8">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">paste0</span>(group, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">\n</span><span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"</span>, share, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"%"</span>)),</span>
+<span id="cb1-9">              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">position =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">position_stack</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">vjust =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">0.5</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">reverse =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">TRUE</span>),</span>
+<span id="cb1-10">              <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">size =</span> <span class="fl" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">3.5</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-11">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">coord_polar</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">theta =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"y"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-12">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_fill_brewer</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">palette =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Set2"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-13">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Pie"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-14">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">legend.position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"none"</span>,</span>
+<span id="cb1-15">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.title =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.text =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(),</span>
+<span id="cb1-16">          <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">axis.ticks =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>(), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">panel.grid =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">element_blank</span>())</span>
+<span id="cb1-17">}</span>
+<span id="cb1-18"></span>
+<span id="cb1-19">bar_chart <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(d) {</span>
+<span id="cb1-20">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(d, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> group, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> share, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> group)) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-21">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>() <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-22">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">scale_fill_brewer</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">palette =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Set2"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-23">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Bar"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Share (%)"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb1-24">    <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">theme</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">legend.position =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"none"</span>)</span>
+<span id="cb1-25">}</span>
+<span id="cb1-26"></span>
+<span id="cb1-27">both <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span>(group, share) {</span>
+<span id="cb1-28">  d <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">group =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">factor</span>(group, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">levels =</span> group), <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">share =</span> share)</span>
+<span id="cb1-29">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">pie_chart</span>(d) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">bar_chart</span>(d)</span>
+<span id="cb1-30">}</span></code></pre></div></div>
+</details>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="is-there-a-majority" class="level2">
+<h2 class="anchored" data-anchor-id="is-there-a-majority">1. Is There a Majority?</h2>
+<p>Suppose Party A wins 54% of the vote, Party B 38% and the others 8%. The question is whether anyone has more than half.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-2-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-2-1" aria-controls="tabset-2-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-2-1" class="tab-pane active" aria-labelledby="tabset-2-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Party A"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Party B"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Others"</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">54</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">38</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">8</span>))</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Pie and bar charts of vote shares. Party A 54 percent, Party B 38 percent, Others 8 percent. In the pie, Party A covers slightly more than half of the circle." width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>In the pie, Party A’s slice passes the straight line through the centre, so the majority is visible without reading any number. In the bar chart we have to check the axis for the 50% mark.</p>
+</section>
+<section id="a-two-way-split" class="level2">
+<h2 class="anchored" data-anchor-id="a-two-way-split">2. A Two-Way Split</h2>
+<p>Pass or fail, yes or no, done or not done: two slices that complete each other.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-3-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-3-1" aria-controls="tabset-3-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-3-1" class="tab-pane active" aria-labelledby="tabset-3-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Passed"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Failed"</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">82</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">18</span>))</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Pie and bar charts of exam results: 82 percent passed and 18 percent failed." width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>The pie shows the 18% as <strong>what is left</strong> of the whole. The bar chart shows two separate numbers, and the reader has to work out that they belong together.</p>
+</section>
+<section id="halves-and-quarters" class="level2">
+<h2 class="anchored" data-anchor-id="halves-and-quarters">3. Halves and Quarters</h2>
+<p>A household spends half its income on housing and a quarter on food.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-4-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-4-1" aria-controls="tabset-4-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-4-1" class="tab-pane active" aria-labelledby="tabset-4-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Housing"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Food"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Transport"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Savings"</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">50</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">25</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">15</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">10</span>))</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" alt="Pie and bar charts of a budget: Housing 50 percent, Food 25 percent, Transport 15 percent, Savings 10 percent. The pie shows an exact half and an exact quarter." width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>A half circle and a right angle are shapes we recognise at once. The pie says “half” and “a quarter”, while the bars say “50” and “25”.</p>
+</section>
+<section id="combined-shares" class="level2">
+<h2 class="anchored" data-anchor-id="combined-shares">4. Combined Shares</h2>
+<p>This is perhaps the strongest case. Four sources bring visitors to a website. Do search and direct visits together make up more than the other two?</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-5-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-5-1" aria-controls="tabset-5-1" aria-selected="true" href="">R</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-5-1" class="tab-pane active" aria-labelledby="tabset-5-1-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">both</span>(<span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Search"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Direct"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Social"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Email"</span>), <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">33</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">27</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">22</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">18</span>))</span></code></pre></div></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" alt="Pie and bar charts of website visitors: Search 33 percent, Direct 27 percent, Social 22 percent, Email 18 percent. In the pie, Search and Direct together cover more than half." width="768"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p>Neighbouring slices merge into one bigger slice, so we see that search and direct together exceed half. With bars we must add the heights in our heads. Experiments by Spence and Lewandowsky (1991) found little to choose between the two charts overall, with a slight advantage for the pie when the judgement was more complicated.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This works only if the slices to be combined sit <strong>next to each other</strong>, so we should order the categories with the intended grouping in mind.</p>
+</div>
+</div>
+</section>
+<section id="when-the-bar-chart-wins-instead" class="level2">
+<h2 class="anchored" data-anchor-id="when-the-bar-chart-wins-instead">When the Bar Chart Wins Instead</h2>
+<p>Now compare pass rates in five departments. Each rate is a share of a different group, so they do not add up to 100% and a pie would be meaningless.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-6-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-1" aria-controls="tabset-6-1" aria-selected="true" href="">Chart</a></li><li class="nav-item"><a class="nav-link" id="tabset-6-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-6-2" aria-controls="tabset-6-2" aria-selected="false" href="">R</a></li></ul>
+<div class="tab-content">
+<div id="tabset-6-1" class="tab-pane active" aria-labelledby="tabset-6-1-tab">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart_files/figure-html/pass-rates-1.png" class="img-fluid figure-img" alt="A horizontal bar chart of pass rates in five departments, from 68 percent to 91 percent, sorted by size." width="624"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div id="tabset-6-2" class="tab-pane" aria-labelledby="tabset-6-2-tab">
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1">rates <span class="ot" style="color: #003B4F;
+background-color: null;
+font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">data.frame</span>(</span>
+<span id="cb6-2">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">department =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Physics"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Chemistry"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Mathematics"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Statistics"</span>, <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Botany"</span>),</span>
+<span id="cb6-3">  <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">pass =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">74</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">81</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">68</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">91</span>, <span class="dv" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">84</span>)</span>
+<span id="cb6-4">)</span>
+<span id="cb6-5"></span>
+<span id="cb6-6"><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">ggplot</span>(rates, <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> pass, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">reorder</span>(department, pass))) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-7">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"steelblue"</span>) <span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">+</span></span>
+<span id="cb6-8">  <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Pass rate by department"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"Pass rate (%)"</span>, <span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">y =</span> <span class="cn" style="color: #8f5902;
+background-color: null;
+font-style: inherit;">NULL</span>)</span></code></pre></div></div>
+</div>
+</div>
+</div>
+</div>
+<p>The same applies to our other examples once the question changes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pie chart works for</th>
+<th>Switch to a bar chart when</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Whether one party has a majority</td>
+<td>Comparing many small parties, or several elections</td>
+</tr>
+<tr class="even">
+<td>Pass and fail in one exam</td>
+<td>Comparing pass rates across departments</td>
+</tr>
+<tr class="odd">
+<td>A budget with a half and a quarter</td>
+<td>Ten items of similar size, such as 11%, 10%, 9%</td>
+</tr>
+<tr class="even">
+<td>One yes or no survey question</td>
+<td>Five levels of agreement, or several groups of people</td>
+</tr>
+</tbody>
+</table>
+<p>For more situations where bars are the right tool, see <a href="cases-when-bar-charts-are-useful.html">six cases when bar charts are useful</a>. If we are stuck with a long list of categories, <a href="pie-chart-in-r-with-many-categories.html">a pie chart with many categories</a> shows how to group the small ones.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><strong>Rule of thumb:</strong> if the reader needs the printed percentages to tell which slice is bigger, use a bar chart.</p>
+</div>
+</div>
+<p>Not sure the data suit either chart? Start from the data type with <a href="choice-of-charts-by-data-type-categorical-quantitative.html">choosing a chart: categorical, quantitative or both</a>. For shares that change over time, a stacked <a href="area-charts-in-statistics.html">area chart</a> is often clearer than a row of pies.</p>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ol type="1">
+<li>Cleveland, W. S. and McGill, R. (1984). <a href="https://doi.org/10.1080/01621459.1984.10478080">Graphical perception: theory, experimentation, and application to the development of graphical methods</a>. <em>Journal of the American Statistical Association</em>, 79(387), 531-554.</li>
+<li>Spence, I. and Lewandowsky, S. (1991). <a href="https://doi.org/10.1002/acp.2350050106">Displaying proportions and percentages</a>. <em>Applied Cognitive Psychology</em>, 5(1), 61-77.</li>
+</ol>
+
+
+</section>
+
+ ]]></description>
+  <category>R</category>
+  <category>Statistics</category>
+  <category>Visualization</category>
+  <guid>https://www.statmania.info/blog/posts/when-pie-chart-is-better-than-bar-chart.html</guid>
+  <pubDate>Mon, 07 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/pie-vs-bar-chart.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>The Charisma of the Central Limit Theorem</title>
   <dc:creator>Abdullah Al Mahmud</dc:creator>
@@ -10348,707 +10953,6 @@ font-style: inherit;">share_20_40 =</span> share)</span></code></pre></div></div
   <guid>https://www.statmania.info/blog/posts/insights-from-frequency-distribution-and-histogram.html</guid>
   <pubDate>Sat, 31 Oct 2026 18:00:00 GMT</pubDate>
   <media:content url="https://www.statmania.info/blog/img/frequency-distribution-histogram-insights.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>Pie Chart vs Bar Chart: When to Use Each (with ggplot2 Examples)</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/pie-vs-bar-chart.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/pie-vs-bar-chart.png" class="img-fluid figure-img" alt="A pie chart with four slices next to a bar chart of the same four values."></p>
-<figcaption>The same four numbers as a pie chart and as a bar chart.</figcaption>
-</figure>
-</div>
-<p>Both charts show categories, but they answer different questions. A <strong>pie chart</strong> shows how a whole is divided. A <strong>bar chart</strong> compares values. Let’s see when each one works, and how to draw them with <code>ggplot2</code>.</p>
-<section id="when-to-use-a-pie-chart" class="level2">
-<h2 class="anchored" data-anchor-id="when-to-use-a-pie-chart">When to Use a Pie Chart</h2>
-<p>Use a pie chart only when the categories are parts of a whole and add up to 100%.</p>
-<p><strong>Best conditions</strong></p>
-<ul>
-<li>There are few categories, ideally five or fewer.</li>
-<li>We want to emphasise one dominant slice or a clear share, such as a half or a quarter.</li>
-</ul>
-<p><strong>Examples</strong></p>
-<ul>
-<li>What percentage of total company revenue comes from each product line?</li>
-<li>What portion of the human body’s mass consists of different chemical elements?</li>
-</ul>
-<p><strong>Limitations</strong></p>
-<ul>
-<li>It is hard to read when slices are similar in size.</li>
-<li>It becomes cluttered with too many categories.</li>
-</ul>
-<section id="a-pie-chart-in-ggplot2" class="level3">
-<h3 class="anchored" data-anchor-id="a-pie-chart-in-ggplot2">A pie chart in ggplot2</h3>
-<p><code>ggplot2</code> has no <code>geom_pie()</code>. A pie chart is a stacked bar drawn in polar coordinates: one bar of width 1, then <code>coord_polar("y")</code>.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(ggplot2)</span>
-<span id="cb1-2"></span>
-<span id="cb1-3">revenue <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">data.frame</span>(</span>
-<span id="cb1-4">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">product =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Software"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Services"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Hardware"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Training"</span>),</span>
-<span id="cb1-5">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">share   =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">52</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">28</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">14</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">6</span>)</span>
-<span id="cb1-6">)</span>
-<span id="cb1-7"></span>
-<span id="cb1-8"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(revenue, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">""</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> share, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> product)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-9">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"white"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-10">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coord_polar</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">theta =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"y"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-11">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">paste0</span>(share, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"%"</span>)),</span>
-<span id="cb1-12">            <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">position =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">position_stack</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">vjust =</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.5</span>), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"white"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-13">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale_fill_brewer</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">palette =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Dark2"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb1-14">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Share of revenue by product line"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">NULL</span>)</span></code></pre></div></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/pie-vs-bar-chart_files/figure-html/unnamed-chunk-1-1.png" class="img-fluid figure-img" width="576"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>The pie works here: four categories, one clearly dominant, and the slices sum to 100%. Even so, labelling each slice with its percentage helps, because we judge angles poorly.</p>
-</section>
-</section>
-<section id="when-to-use-a-bar-chart" class="level2">
-<h2 class="anchored" data-anchor-id="when-to-use-a-bar-chart">When to Use a Bar Chart</h2>
-<p>Use a bar chart to compare values across categories or to follow change over time. It is the safer and clearer choice for almost all data sets.</p>
-<p><strong>Best conditions</strong></p>
-<ul>
-<li>We are comparing quantities, counts, averages or independent numbers.</li>
-<li>There are many categories, or small differences that need precision.</li>
-<li>We are showing data over time, such as monthly sales or yearly growth.</li>
-</ul>
-<p><strong>Examples</strong></p>
-<ul>
-<li>How many units did each store sell last month?</li>
-<li>How do the average test scores compare across ten classrooms?</li>
-</ul>
-<p><strong>Advantage</strong></p>
-<ul>
-<li>Bars share a common baseline (the axis), so comparing lengths is easy and accurate.</li>
-</ul>
-<section id="the-same-data-as-a-bar-chart" class="level3">
-<h3 class="anchored" data-anchor-id="the-same-data-as-a-bar-chart">The same data as a bar chart</h3>
-<p>Here are the revenue shares again. Sorting the bars makes the ranking obvious.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(revenue, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">reorder</span>(product, share), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> share)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb2-2">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"steelblue"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb2-3">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_text</span>(<span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">label =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">paste0</span>(share, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"%"</span>)), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">hjust =</span> <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span><span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0.2</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb2-4">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coord_flip</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb2-5">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale_y_continuous</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">limits =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">60</span>)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb2-6">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Share of revenue by product line"</span>,</span>
-<span id="cb2-7">       <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">NULL</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Share of revenue (%)"</span>)</span></code></pre></div></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/pie-vs-bar-chart_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="576"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="where-pies-fail-similar-slices" class="level3">
-<h3 class="anchored" data-anchor-id="where-pies-fail-similar-slices">Where pies fail: similar slices</h3>
-<p>Suppose five regions have almost equal sales. We draw both charts side by side with the <code>patchwork</code> package (<code>install.packages("patchwork")</code>).</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">library</span>(patchwork)</span>
-<span id="cb3-2"></span>
-<span id="cb3-3">regions <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">data.frame</span>(</span>
-<span id="cb3-4">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">region =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"North"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"South"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"East"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"West"</span>, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Central"</span>),</span>
-<span id="cb3-5">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">sales  =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">22</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">21</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">20</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">19</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">18</span>)</span>
-<span id="cb3-6">)</span>
-<span id="cb3-7"></span>
-<span id="cb3-8">pie <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(regions, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">""</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> sales, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> region)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb3-9">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">width =</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">colour =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"white"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb3-10">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coord_polar</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">theta =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"y"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb3-11">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">scale_fill_brewer</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">palette =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Set2"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb3-12">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Pie"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">NULL</span>)</span>
-<span id="cb3-13"></span>
-<span id="cb3-14">bar <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(regions, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">reorder</span>(region, <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span>sales), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> sales)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb3-15">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"steelblue"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb3-16">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Bar"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">NULL</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Sales"</span>)</span>
-<span id="cb3-17"></span>
-<span id="cb3-18">pie <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> bar</span></code></pre></div></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/pie-vs-bar-chart_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="768"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>In the pie, which region is biggest? The slices look nearly identical. In the bar chart, the ranking is immediate.</p>
-</section>
-<section id="many-categories" class="level3">
-<h3 class="anchored" data-anchor-id="many-categories">Many categories</h3>
-<p>With ten classrooms, a pie would be a mess of thin slices. A horizontal bar chart, sorted, stays readable and leaves room for long labels.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1">scores <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">data.frame</span>(</span>
-<span id="cb4-2">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">class =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">paste</span>(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Class"</span>, LETTERS[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">:</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">10</span>]),</span>
-<span id="cb4-3">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">mean  =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">71</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">64</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">78</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">69</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">82</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">75</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">60</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">73</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">67</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">80</span>)</span>
-<span id="cb4-4">)</span>
-<span id="cb4-5"></span>
-<span id="cb4-6"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(scores, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">reorder</span>(class, mean), <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> mean)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb4-7">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"darkorange"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb4-8">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">coord_flip</span>() <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb4-9">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Average test score by classroom"</span>,</span>
-<span id="cb4-10">       <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">NULL</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Average score"</span>)</span></code></pre></div></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/pie-vs-bar-chart_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="576"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="change-over-time" class="level3">
-<h3 class="anchored" data-anchor-id="change-over-time">Change over time</h3>
-<p>A pie cannot show a trend. A bar (or line) chart can.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1">sales <span class="ot" style="color: #003B4F;
-background-color: null;
-font-style: inherit;">&lt;-</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">data.frame</span>(</span>
-<span id="cb5-2">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">month =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">factor</span>(month.abb, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">levels =</span> month.abb),</span>
-<span id="cb5-3">  <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">units =</span> <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">c</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">120</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">135</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">128</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">150</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">162</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">158</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">175</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">181</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">170</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">190</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">205</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">230</span>)</span>
-<span id="cb5-4">)</span>
-<span id="cb5-5"></span>
-<span id="cb5-6"><span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">ggplot</span>(sales, <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">aes</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> month, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> units)) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb5-7">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">geom_col</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">fill =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"seagreen"</span>) <span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span></span>
-<span id="cb5-8">  <span class="fu" style="color: #4758AB;
-background-color: null;
-font-style: inherit;">labs</span>(<span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">title =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Units sold per month"</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">x =</span> <span class="cn" style="color: #8f5902;
-background-color: null;
-font-style: inherit;">NULL</span>, <span class="at" style="color: #657422;
-background-color: null;
-font-style: inherit;">y =</span> <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Units"</span>)</span></code></pre></div></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/posts/pie-vs-bar-chart_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Bar charts should start at zero. Truncating the axis exaggerates differences, because the reader compares bar lengths.</p>
-</div>
-</div>
-</section>
-</section>
-<section id="quick-comparison" class="level2">
-<h2 class="anchored" data-anchor-id="quick-comparison">Quick Comparison</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Feature</th>
-<th>Pie chart</th>
-<th>Bar chart</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Primary purpose</td>
-<td>Part-to-whole relationships (percentages)</td>
-<td>Comparing quantities and ranking categories</td>
-</tr>
-<tr class="even">
-<td>Data requirement</td>
-<td>Must sum to 100%</td>
-<td>Any numeric metric or count</td>
-</tr>
-<tr class="odd">
-<td>Category limit</td>
-<td>Best with 5 or fewer</td>
-<td>Handles many categories easily</td>
-</tr>
-<tr class="even">
-<td>General rule</td>
-<td>Use sparingly</td>
-<td>When in doubt, use a bar chart</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="references" class="level2">
-<h2 class="anchored" data-anchor-id="references">References</h2>
-<ol type="1">
-<li><a href="https://www.atlassian.com/data/charts/how-to-choose-pie-chart-vs-bar-chart">How to choose between a pie chart and a bar chart</a>, Atlassian</li>
-<li><a href="https://dreveal.com/why-pie-charts-are-hard-to-read-and-why-bar-charts-are-better/">Why pie charts are hard to read, and why bar charts are better</a></li>
-<li><a href="https://stats.libretexts.org/Courses/Red_Rocks_Community_College/Introduction_to_Statistics_(RRCC)/03%3A_Visualizing_Data/3.01%3A_Graphical_Displays_for_Categorical_Data-_Bar_Charts_Pie_Charts">Graphical displays for categorical data: bar charts and pie charts</a>, Statistics LibreTexts</li>
-</ol>
-
-
-</section>
-
- ]]></description>
-  <category>R</category>
-  <category>Statistics</category>
-  <category>Visualization</category>
-  <guid>https://www.statmania.info/blog/posts/pie-vs-bar-chart.html</guid>
-  <pubDate>Sat, 31 Oct 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/pie-vs-bar-chart.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>

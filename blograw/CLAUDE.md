@@ -116,6 +116,11 @@ draw a stacked fraction (numerator, bar, denominator), not a slash. Code (`1 / 0
 - **Show code in tabs, even a single block:** wrap it in `::: {.panel-tabset group="language"}` with a
   `#### R` heading (one tab is fine, Quarto renders a single tab). Program output or sketches go in their own
   tab, e.g. `#### Output`.
+- **Long figure code that isn't the focus:** show the figure first and keep the code behind a tab:
+  `#### Chart` (default) then `#### R`. Leave out `group="language"` here, otherwise a reader's remembered
+  "R" tab would hide the figure. The code is written once: the chart chunk has a label and `echo: false`,
+  and the `R` tab repeats it with `ref.label`, `echo: true`, `eval: false`
+  (see `when-pie-chart-is-better-than-bar-chart.qmd`).
 - **Language of examples:** unless a post is explicitly about Python (or another language's) coding, write
   the code in **R**. Give both when it helps, in a `::: {.panel-tabset group="language"}` with **R as the
   first (default) tab** and Python second (see `data-mining-and-machine-learning.qmd`). Run both and paste

@@ -1,0 +1,191 @@
+---
+title: "When Is a Pie Chart Better Than a Bar Chart? Clear Examples in R"
+description: "Bar charts usually win, but not always. See the cases where a pie chart reads faster (majorities, two-way splits, quarters and halves, combined shares), each drawn next to a bar chart in R."
+date: "2026-12-08"
+categories: [R, Statistics, Visualization]
+tags: [r, visualization, descriptive-statistics]
+author: "Abdullah Al Mahmud"
+image: ../img/pie-vs-bar-chart.png
+---
+
+A bar chart places values on a shared scale, and we judge position and length more accurately than angles or areas. So the bar chart is usually the safer choice. A pie chart earns its place when the main message is **how much of the whole** a share takes, there are **few categories**, and the values add up to a meaningful total.
+
+Here we look only at the cases where the pie wins. For the general comparison, see [Pie Chart vs Bar Chart](pie-vs-bar-chart.html).
+
+## Four Conditions for a Pie Chart
+
+We use a pie chart only when all of these hold:
+
+- **A true part-to-whole:** the slices do not overlap and together make up 100%.
+- **Few slices:** two to four is ideal. Small slices soon become hard to compare and to label.
+- **Easy landmarks:** shares near a quarter, a half or three quarters, or one dominant slice.
+- **Rough shares are enough:** we do not need to rank slices of similar size.
+
+## Setting Up the Charts
+
+We draw each data set both ways. In `ggplot2` a pie is a single stacked bar in polar coordinates, and `patchwork` puts the two charts side by side. The two helper functions below are used in all the examples.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+#| code-fold: true
+#| code-summary: "Reveal code"
+library(ggplot2)
+library(patchwork)
+
+pie_chart <- function(d) {
+  ggplot(d, aes(x = 1, y = share, fill = group)) +
+    geom_col(width = 1, colour = "white",
+             position = position_stack(reverse = TRUE)) +
+    geom_text(aes(label = paste0(group, "\n", share, "%")),
+              position = position_stack(vjust = 0.5, reverse = TRUE),
+              size = 3.5) +
+    coord_polar(theta = "y") +
+    scale_fill_brewer(palette = "Set2") +
+    labs(title = "Pie") +
+    theme(legend.position = "none",
+          axis.title = element_blank(), axis.text = element_blank(),
+          axis.ticks = element_blank(), panel.grid = element_blank())
+}
+
+bar_chart <- function(d) {
+  ggplot(d, aes(x = group, y = share, fill = group)) +
+    geom_col() +
+    scale_fill_brewer(palette = "Set2") +
+    labs(title = "Bar", x = NULL, y = "Share (%)") +
+    theme(legend.position = "none")
+}
+
+both <- function(group, share) {
+  d <- data.frame(group = factor(group, levels = group), share = share)
+  pie_chart(d) + bar_chart(d)
+}
+```
+:::
+
+## 1. Is There a Majority?
+
+Suppose Party A wins 54% of the vote, Party B 38% and the others 8%. The question is whether anyone has more than half.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Pie and bar charts of vote shares. Party A 54 percent, Party B 38 percent, Others 8 percent. In the pie, Party A covers slightly more than half of the circle."
+both(c("Party A", "Party B", "Others"), c(54, 38, 8))
+```
+:::
+
+In the pie, Party A's slice passes the straight line through the centre, so the majority is visible without reading any number. In the bar chart we have to check the axis for the 50% mark.
+
+## 2. A Two-Way Split
+
+Pass or fail, yes or no, done or not done: two slices that complete each other.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Pie and bar charts of exam results: 82 percent passed and 18 percent failed."
+both(c("Passed", "Failed"), c(82, 18))
+```
+:::
+
+The pie shows the 18% as **what is left** of the whole. The bar chart shows two separate numbers, and the reader has to work out that they belong together.
+
+## 3. Halves and Quarters
+
+A household spends half its income on housing and a quarter on food.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Pie and bar charts of a budget: Housing 50 percent, Food 25 percent, Transport 15 percent, Savings 10 percent. The pie shows an exact half and an exact quarter."
+both(c("Housing", "Food", "Transport", "Savings"), c(50, 25, 15, 10))
+```
+:::
+
+A half circle and a right angle are shapes we recognise at once. The pie says "half" and "a quarter", while the bars say "50" and "25".
+
+## 4. Combined Shares
+
+This is perhaps the strongest case. Four sources bring visitors to a website. Do search and direct visits together make up more than the other two?
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+#| fig-width: 8
+#| fig-height: 3.8
+#| fig-alt: "Pie and bar charts of website visitors: Search 33 percent, Direct 27 percent, Social 22 percent, Email 18 percent. In the pie, Search and Direct together cover more than half."
+both(c("Search", "Direct", "Social", "Email"), c(33, 27, 22, 18))
+```
+:::
+
+Neighbouring slices merge into one bigger slice, so we see that search and direct together exceed half. With bars we must add the heights in our heads. Experiments by Spence and Lewandowsky (1991) found little to choose between the two charts overall, with a slight advantage for the pie when the judgement was more complicated.
+
+::: {.callout-note}
+This works only if the slices to be combined sit **next to each other**, so we should order the categories with the intended grouping in mind.
+:::
+
+## When the Bar Chart Wins Instead
+
+Now compare pass rates in five departments. Each rate is a share of a different group, so they do not add up to 100% and a pie would be meaningless.
+
+::: {.panel-tabset}
+#### Chart
+
+```{r}
+#| label: pass-rates
+#| echo: false
+#| fig-width: 6.5
+#| fig-height: 3.6
+#| fig-alt: "A horizontal bar chart of pass rates in five departments, from 68 percent to 91 percent, sorted by size."
+rates <- data.frame(
+  department = c("Physics", "Chemistry", "Mathematics", "Statistics", "Botany"),
+  pass = c(74, 81, 68, 91, 84)
+)
+
+ggplot(rates, aes(x = pass, y = reorder(department, pass))) +
+  geom_col(fill = "steelblue") +
+  labs(title = "Pass rate by department", x = "Pass rate (%)", y = NULL)
+```
+
+#### R
+
+```{r}
+#| ref.label: pass-rates
+#| echo: true
+#| eval: false
+```
+:::
+
+The same applies to our other examples once the question changes:
+
+| Pie chart works for | Switch to a bar chart when |
+|---|---|
+| Whether one party has a majority | Comparing many small parties, or several elections |
+| Pass and fail in one exam | Comparing pass rates across departments |
+| A budget with a half and a quarter | Ten items of similar size, such as 11%, 10%, 9% |
+| One yes or no survey question | Five levels of agreement, or several groups of people |
+
+For more situations where bars are the right tool, see [six cases when bar charts are useful](cases-when-bar-charts-are-useful.html). If we are stuck with a long list of categories, [a pie chart with many categories](pie-chart-in-r-with-many-categories.html) shows how to group the small ones.
+
+::: {.callout-tip}
+**Rule of thumb:** if the reader needs the printed percentages to tell which slice is bigger, use a bar chart.
+:::
+
+Not sure the data suit either chart? Start from the data type with [choosing a chart: categorical, quantitative or both](choice-of-charts-by-data-type-categorical-quantitative.html). For shares that change over time, a stacked [area chart](area-charts-in-statistics.html) is often clearer than a row of pies.
+
+## References
+
+1. Cleveland, W. S. and McGill, R. (1984). [Graphical perception: theory, experimentation, and application to the development of graphical methods](https://doi.org/10.1080/01621459.1984.10478080). *Journal of the American Statistical Association*, 79(387), 531-554.
+2. Spence, I. and Lewandowsky, S. (1991). [Displaying proportions and percentages](https://doi.org/10.1002/acp.2350050106). *Applied Cognitive Psychology*, 5(1), 61-77.
