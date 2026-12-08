@@ -4,7 +4,7 @@
 Add to _quarto.yml:
 
     project:
-      pre-render: _extensions/blogkit/build_site_data.py
+      pre-render: _extensions/statmania/blogkit/build_site_data.py
 
 On every `quarto render` (the whole project or a single post) it
 
@@ -15,7 +15,7 @@ On every `quarto render` (the whole project or a single post) it
     (the browser script that builds the archive, tag cloud, related posts,
     author cards, tags page and author pages from that data),
   * (re)writes authors/<slug>.qmd for every author in authors.yml, and
-  * creates tags.qmd and categories.qmd if the project does not have them yet.
+  * creates tags.qmd, categories.qmd and (if there are authors) authors.qmd, if missing.
 
 Nothing about other posts is baked into rendered pages, so rendering just the
 new post updates the archive, tags, related posts and author pages everywhere.
@@ -204,6 +204,19 @@ FACET_PAGES = {
 }
 
 
+AUTHORS_QMD = """---
+title: "Authors"
+description: "Everyone who writes here."
+page-layout: article
+toc: false
+---
+
+```{=html}
+<div id="bk-authors-page"></div>
+```
+"""
+
+
 HERO_LABELS = {"searchPosts": "Search posts", "moreTopics": "more", "posts": "posts",
                "topics": "topics", "updated": "updated", "rss": "RSS"}
 HERO_ICONS = {
@@ -274,6 +287,8 @@ def main():
         (ROOT / "authors").mkdir(exist_ok=True)
         for slug, a in authors.items():
             (ROOT / "authors" / f"{slug}.qmd").write_text(author_stub(slug, a), encoding="utf-8")
+        if not (ROOT / "authors.qmd").exists():
+            (ROOT / "authors.qmd").write_text(AUTHORS_QMD, encoding="utf-8")
     for name, vals in FACET_PAGES.items():
         if not (ROOT / name).exists():
             (ROOT / name).write_text(FACET_QMD.format(**vals), encoding="utf-8")

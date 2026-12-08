@@ -302,7 +302,7 @@
     body.appendChild(el('div', 'bk-author-card-name', a.name));
     body.appendChild(el('p', null, a.tagline || a.bio));
     body.appendChild(link(base + 'authors/' + a.slug + '.html',
-      'All ' + a.posts.length + ' posts by ' + a.name + ' →', 'bk-author-more'));
+      t('allBy', {n: a.posts.length, name: a.name}) + ' →', 'bk-author-more'));
     card.appendChild(body);
     return card;
   }
@@ -526,6 +526,32 @@
                   title: 'categories', hint: 'pickCategory', counts: catCounts, href: catHref});
   }
 
+  function authorsPage(D) {   // authors.qmd: everyone in authors.yml, most posts first
+    var root = document.getElementById('bk-authors-page');
+    if (!root) return;
+    Object.keys(D.authors).map(function (slug) { return D.authors[slug]; })
+      .sort(function (a, b) { return b.posts.length - a.posts.length || a.name.localeCompare(b.name); })
+      .forEach(function (a) {
+        var href = base + 'authors/' + a.slug + '.html';
+        var card = el('div', 'bk-author-card');
+        if (a.image) {
+          var img = el('img', 'bk-author-img');
+          img.src = assetHref(a.image);
+          img.alt = '';
+          card.appendChild(img);
+        }
+        var body = el('div');
+        var name = el('h2', 'bk-author-card-name');
+        name.appendChild(link(href, a.name));
+        body.appendChild(name);
+        if (a.tagline || a.bio) body.appendChild(el('p', null, a.tagline || a.bio));
+        var n = a.posts.length;
+        body.appendChild(link(href, n + ' ' + (n === 1 ? t('post') : t('posts')) + ' \u2192', 'bk-author-more'));
+        card.appendChild(body);
+        root.appendChild(card);
+      });
+  }
+
   function authorPage(D) {
     var root = document.getElementById('bk-author-root');
     if (!root) return;
@@ -645,6 +671,7 @@
     tagsPage(D);
     categoriesPage(D);
     authorPage(D);
+    authorsPage(D);
     homepageBylines(D);
     adaptCards(D);
     heroTools(D);
