@@ -1,0 +1,251 @@
+---
+title: "Why a Regression Coefficient Is a Slope, a Derivative and a Rate of Change"
+description: "The regression coefficient is the slope of the fitted line and the derivative of the prediction. See how it connects to velocity, marginal cost and elasticity, with R examples."
+date: "2026-12-08"
+categories: [Statistics, Regression, Explainer]
+tags: [regression, math, statistics, r]
+author: "Abdullah Al Mahmud"
+image: ../img/regression-coefficient-slope-derivative.png
+---
+
+I first met this idea in a regression class at Dhaka University, taught by Golam Rabbani sir, and it amazed me: the coefficient we estimate in regression is the slope from school geometry, and also the derivative from calculus. Three subjects that we study separately are talking about one thing: **how fast one quantity changes when another changes**.
+
+![On a line the slope is the same everywhere; on a curve the derivative gives the slope at each point](../img/regression-coefficient-slope-derivative.svg){fig-alt="Left: a regression line with a run of one unit and a rise equal to the coefficient b1. Right: a curve with a tangent line whose slope is the derivative at that point."}
+
+## Slope from two points
+
+Suppose a student who studies for 2 hours scores 50 marks, and one who studies for 6 hours scores 70. As coordinates, these are
+
+$$
+(x_1, y_1) = (2, 50), \qquad (x_2, y_2) = (6, 70)
+$$
+
+The slope of the line joining them is the change in $y$ divided by the change in $x$:
+
+$$
+\begin{aligned}
+\text{slope} &= \frac{y_2 - y_1}{x_2 - x_1} \\
+             &= \frac{70 - 50}{6 - 2} \\
+             &= \frac{20}{4} = 5
+\end{aligned}
+$$
+
+![Rise of 20 marks over a run of 4 hours gives a slope of 5](../img/slope-two-points.svg){fig-alt="A line through the points (2, 50) and (6, 70), with a horizontal run of 4 hours and a vertical rise of 20 marks."}
+
+What does the value 5 tell us?
+
+-   **Size:** along this line, each additional hour of study goes with **5 more marks**. The 4 extra hours account for $4 \times 5 = 20$ marks.
+-   **Unit:** it is not just 5, but 5 **marks per hour**.
+-   **Sign:** it is positive, so marks rise as hours rise. A negative slope would mean that $y$ falls as $x$ rises, and a slope of 0 gives a flat line.
+
+Real data have many points that do not lie on one line. Regression finds the line that fits them best, and its slope is read in the same way.
+
+## The coefficient is the slope
+
+A fitted simple regression is a straight line:
+
+$$
+\hat{y} = b_0 + b_1 x
+$$
+
+Let us increase $x$ by one unit and subtract the old prediction from the new one:
+
+$$
+\begin{aligned}
+\hat{y}(x+1) - \hat{y}(x)
+  &= [\,b_0 + b_1 (x+1)\,] - [\,b_0 + b_1 x\,] \\
+  &= b_1
+\end{aligned}
+$$
+
+So $b_1$ is the change in the predicted value for a one-unit increase in $x$. That is the "rise over run" of the line:
+
+$$
+\text{slope} = \frac{\Delta \hat{y}}{\Delta x} = b_1
+$$
+
+Neither $b_0$ nor the starting value of $x$ survives the subtraction. A straight line climbs at the same rate everywhere.
+
+## And the derivative
+
+A derivative is what the rise-over-run ratio approaches when the run becomes very small:
+
+$$
+\frac{d\hat{y}}{dx}
+  = \lim_{h \to 0} \frac{\hat{y}(x+h) - \hat{y}(x)}{h}
+$$
+
+For our line the numerator is $b_1 h$, so the ratio is $b_1$ for **every** $h$:
+
+$$
+\frac{d\hat{y}}{dx} = b_1
+$$
+
+For a straight line, the one-unit change, the slope and the derivative are the same number.
+
+## Velocity: a slope we already know
+
+Suppose we record how far a cyclist has travelled at the end of each second. The readings are a little noisy.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+time     <- 1:8                                      # seconds
+distance <- c(5.2, 9.8, 15.3, 19.9, 25.4, 29.6, 35.1, 40.0)  # metres
+
+fit <- lm(distance ~ time)
+coef(fit)
+```
+:::
+
+The slope is about 4.98. Its unit is the unit of $y$ per unit of $x$, here **metres per second**. The regression coefficient is the estimated **velocity**.
+
+If we fit velocity against time instead, the slope is in metres per second, per second: the **acceleration**.
+
+## A slope made of many slopes
+
+Any two of our readings give a slope of their own:
+
+$$
+s_{ij} = \frac{y_j - y_i}{x_j - x_i}
+$$
+
+The least squares coefficient is a weighted average of all of them, where pairs that are farther apart in $x$ get more weight:
+
+$$
+b_1 = \frac{\sum_{i<j} w_{ij}\, s_{ij}}{\sum_{i<j} w_{ij}},
+\qquad w_{ij} = (x_j - x_i)^2
+$$
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+pairs <- combn(length(time), 2)   # every pair of points
+dx <- time[pairs[2, ]] - time[pairs[1, ]]
+dy <- distance[pairs[2, ]] - distance[pairs[1, ]]
+
+weighted.mean(dy / dx, w = dx^2)
+```
+:::
+
+It is exactly the number that `lm()` gave. So even with scattered points, the coefficient really is a slope: an average one.
+
+## When the model is a curve
+
+Now let the model be quadratic:
+
+$$
+\hat{y} = b_0 + b_1 x + b_2 x^2
+$$
+
+The derivative is
+
+$$
+\frac{d\hat{y}}{dx} = b_1 + 2 b_2 x
+$$
+
+The slope now depends on where we are, and $b_1$ alone is only the slope at $x = 0$. The derivative is the idea that keeps working when "the coefficient" stops being enough.
+
+A falling ball is an example. Its distance is $4.9\,t^2$ metres after $t$ seconds (ignoring air resistance), so its velocity is $9.8\,t$ metres per second, different at every instant.
+
+## Several predictors: partial derivatives
+
+With two predictors,
+
+$$
+\hat{y} = b_0 + b_1 x_1 + b_2 x_2
+$$
+
+each coefficient is a **partial derivative**, the rate of change in one direction while the other variable is held fixed:
+
+$$
+\frac{\partial \hat{y}}{\partial x_1} = b_1,
+\qquad
+\frac{\partial \hat{y}}{\partial x_2} = b_2
+$$
+
+This is where the phrase "holding other variables constant" comes from. With an [interaction term](regression-interaction.qmd) $b_3 x_1 x_2$, the partial derivative with respect to $x_1$ becomes $b_1 + b_3 x_2$.
+
+A [dummy variable](dummy-variable-in-statistics-regression.qmd) jumps from 0 to 1, with nothing in between. Its coefficient is a difference between two groups rather than a derivative.
+
+## Marginal cost
+
+Economists use the word **marginal** for a derivative. If $C(q)$ is the cost of producing $q$ units, the marginal cost is
+
+$$
+MC = \frac{dC}{dq}
+$$
+
+In the fitted line $\hat{C} = b_0 + b_1 q$, the intercept $b_0$ is the fixed cost and the slope $b_1$ is the marginal cost: roughly, what one more unit costs.
+
+## Elasticity: change in percentages
+
+A slope depends on units. "Demand falls by 20 units per taka" says something different if the usual demand is 100 or 1,00,000. **Elasticity** compares percentage changes instead:
+
+$$
+E = \frac{\;\dfrac{dy}{y}\;}{\dfrac{dx}{x}}
+  = \frac{dy}{dx} \cdot \frac{x}{y}
+$$
+
+So elasticity is not the slope. It is the slope multiplied by $\dfrac{x}{y}$. On a straight line the slope stays the same, but the elasticity changes from point to point.
+
+If we take logarithms of **both** variables, the slope itself becomes the elasticity:
+
+$$
+\ln y = b_0 + b_1 \ln x
+\quad\Longrightarrow\quad
+b_1 = \frac{d \ln y}{d \ln x}
+    = \frac{dy}{dx} \cdot \frac{x}{y}
+$$
+
+Here is made-up data on price and quantity sold:
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+price    <- c(10, 12, 15, 18, 20, 25, 30)
+quantity <- c(198, 155, 109, 83, 71, 50, 38)
+
+coef(lm(log(quantity) ~ log(price)))
+```
+:::
+
+The elasticity is about $-1.5$: a 1% rise in price goes with roughly a 1.5% fall in quantity.
+
+## Reading a coefficient after taking logs
+
+| Model             | What $b_1$ tells us (approximately)                      |
+|-------------------|----------------------------------------------------------|
+| $y$ on $x$        | 1 unit more $x$: $y$ changes by $b_1$ units              |
+| $\ln y$ on $x$    | 1 unit more $x$: $y$ changes by $100\,b_1$ percent       |
+| $y$ on $\ln x$    | 1% more $x$: $y$ changes by $\dfrac{b_1}{100}$ units     |
+| $\ln y$ on $\ln x$ | 1% more $x$: $y$ changes by $b_1$ percent (elasticity)  |
+
+The percentage readings are good for small changes. For $\ln y$ on $x$ with a large $b_1$, the exact percentage change is $100\,(e^{b_1} - 1)$.
+
+::: {.callout-warning}
+## A slope is not a cause
+
+A derivative of the *fitted* equation tells us how the **prediction** changes. It does not prove that changing $x$ in the real world will change $y$ by that much. For that we need a suitable design, such as a randomised experiment, or strong assumptions.
+:::
+
+## One idea, many names
+
+| Field       | $y$ against $x$        | Name of the rate of change |
+|-------------|------------------------|----------------------------|
+| Geometry    | height against distance | slope                     |
+| Calculus    | any function            | derivative                |
+| Statistics  | response against predictor | regression coefficient |
+| Physics     | position against time   | velocity                  |
+| Physics     | velocity against time   | acceleration              |
+| Economics   | cost against output     | marginal cost             |
+| Economics   | log demand against log price | elasticity           |
+
+## References
+
+-   OpenStax, *Calculus Volume 1*, [3.4 Derivatives as Rates of Change](https://openstax.org/books/calculus-volume-1/pages/3-4-derivatives-as-rates-of-change).
+-   OpenStax, *Principles of Economics 3e*, [5.1 Price Elasticity of Demand and Price Elasticity of Supply](https://openstax.org/books/principles-economics-3e/pages/5-1-price-elasticity-of-demand-and-price-elasticity-of-supply).
+-   Benoit, K. (2011). [Linear Regression Models with Logarithmic Transformations](https://kenbenoit.net/assets/courses/ME104/logmodels2.pdf).

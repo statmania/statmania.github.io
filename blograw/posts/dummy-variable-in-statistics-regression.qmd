@@ -1,0 +1,194 @@
+---
+title: "Dummy Variables in Regression: Coding and Interpreting Categories"
+description: "How to put categories into a regression with 0/1 dummy variables, how to read their coefficients, and why k categories need only k − 1 dummies."
+date: "2026-12-08"
+categories: [Statistics, Regression, Tutorial]
+tags: [regression, statistics, r]
+author: "Abdullah Al Mahmud"
+image: ../img/dummy-variable-regression.png
+---
+
+Suppose we want to know whether salary depends on where people work. Our data might look like this:
+
+| Employee | Location | Salary |
+|:--------:|----------|-------:|
+|    1     | Urban    | 41,000 |
+|    2     | Rural    | 33,000 |
+|    3     | Suburban | 37,000 |
+
+Location is a **nominal variable**: its values are names of categories, with no order among them. A regression equation, however, needs numbers:
+
+$$
+\text{Salary} = \beta_0 + \beta_1 \times \text{Location} + \varepsilon
+$$
+
+We cannot multiply $\beta_1$ by "Urban".
+
+Numbering the categories 1, 2, 3 does not solve it. That would claim that the categories are ordered and equally spaced, so that moving from 1 to 2 changes salary exactly as much as moving from 2 to 3. Relabelling them would then change the results.
+
+## What is a dummy variable?
+
+The way out is to ask a yes-or-no question about each observation, such as "Is this employee urban?", and record the answer as a number.
+
+A **dummy variable** (or *indicator variable*) is a 0/1 variable that represents a category in a regression model:
+
+-   **1** means the observation belongs to the group (Urban, Yes, Treatment).
+-   **0** means it does not. The group coded 0 everywhere is the **baseline** or **reference group**.
+
+Which group gets the 0 is our choice. It changes how the coefficients read, but not what the model predicts.
+
+![A dummy variable shifts the regression line up or down without changing its slope](../img/dummy-variable-regression.svg){fig-alt="Two parallel regression lines of salary against experience, rural (D = 0) below and urban (D = 1) above, separated by the dummy coefficient of 8,000."}
+
+## Example: predicting salary
+
+Suppose we want to predict an employee's **salary** ($Y$) from two things:
+
+1.  **Years of experience** ($X$), a numerical variable.
+2.  **Location**, a categorical variable (Urban or Rural).
+
+For location we create a single dummy $D$:
+
+-   $D = 1$ if the employee works in an **urban** area.
+-   $D = 0$ if the employee works in a **rural** area (the baseline).
+
+The model is
+
+$$
+Y = \beta_0 + \beta_1 X + \beta_2 D + \varepsilon
+$$
+
+## Fitting it in R
+
+The data below are made up so that the numbers come out clean: each salary is a straight-line value plus or minus 1,000.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+salary_data <- data.frame(
+  experience = rep(c(1, 3, 5, 7), each = 2, times = 2),
+  urban      = rep(c(0, 1), each = 8)
+)
+
+salary_data$salary <- 30000 +
+  2000 * salary_data$experience +
+  8000 * salary_data$urban +
+  rep(c(-1000, 1000), 8)
+
+fit <- lm(salary ~ experience + urban, data = salary_data)
+coef(fit)
+```
+:::
+
+So the fitted model is
+
+$$
+\hat{Y} = 30000 + 2000 X + 8000 D
+$$
+
+## Interpreting the coefficients
+
+### The intercept: 30,000
+
+This is the predicted salary when every predictor is 0. Since $D = 0$ means rural, it is the predicted salary of a **rural** worker with **no experience**.
+
+### The slope: 2,000
+
+Holding location fixed, each additional year of experience adds 2,000 to the predicted salary. The slope is the same for urban and rural workers.
+
+### The dummy coefficient: 8,000
+
+Holding experience fixed, an urban worker is predicted to earn 8,000 **more than a rural worker**. A dummy coefficient is always a comparison with the baseline.
+
+Plugging in the two values of $D$ gives two parallel lines:
+
+$$
+\begin{aligned}
+\text{Rural } (D = 0): \quad & \hat{Y} = 30000 + 2000 X \\
+\text{Urban } (D = 1): \quad & \hat{Y} = 38000 + 2000 X
+\end{aligned}
+$$
+
+If we expect the *slope* to differ between the groups too, we add the product $X \times D$. That is an [interaction effect](regression-interaction.qmd).
+
+## Three or more categories
+
+Suppose location is Urban, Suburban or Rural. With $k = 3$ categories we need $k - 1 = 2$ dummies:
+
+| Location          | $D_1$ | $D_2$ |
+|-------------------|:-----:|:-----:|
+| Rural (baseline)  |   0   |   0   |
+| Urban             |   1   |   0   |
+| Suburban          |   0   |   1   |
+
+The model becomes
+
+$$
+Y = \beta_0 + \beta_1 X + \beta_2 D_1 + \beta_3 D_2 + \varepsilon
+$$
+
+-   $\beta_0$: expected salary of a rural worker with no experience.
+-   $\beta_2$: urban minus rural, at the same experience.
+-   $\beta_3$: suburban minus rural, at the same experience.
+
+## R creates the dummies for us
+
+We rarely build dummy columns by hand. If a predictor is a `factor`, `lm()` codes it automatically. The first level is the baseline, and `model.matrix()` shows the columns R actually uses.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+location <- factor(c("Rural", "Urban", "Suburban"),
+                   levels = c("Rural", "Urban", "Suburban"))
+model.matrix(~ location)
+```
+:::
+
+Without `levels =`, R orders the categories alphabetically. To change the baseline of an existing factor, we use `relevel()`:
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+levels(relevel(location, ref = "Urban"))
+```
+:::
+
+## The dummy variable trap
+
+Why not use three dummies for three categories? Every worker is in exactly one location, so
+
+$$
+D_{\text{Rural}} + D_{\text{Urban}} + D_{\text{Suburban}} = 1
+$$
+
+That sum is identical to the column of 1s that stands for the intercept. This is **perfect multicollinearity**: there is no unique solution for the coefficients. R notices and drops one of them (`NA`).
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+d <- data.frame(
+  salary = c(30, 32, 38, 40, 35, 37),
+  rural    = c(1, 1, 0, 0, 0, 0),
+  urban    = c(0, 0, 1, 1, 0, 0),
+  suburban = c(0, 0, 0, 0, 1, 1)
+)
+coef(lm(salary ~ rural + urban + suburban, data = d))
+```
+:::
+
+::: {.callout-note}
+The $k - 1$ rule applies to a model **with an intercept**. If we remove the intercept, we can keep all $k$ dummies, and each coefficient is then a group's own level instead of a difference from the baseline.
+:::
+
+## Next: only dummies gives ANOVA
+
+Drop experience from the model and keep only the location dummies. The intercept becomes the mean of the rural group, the other coefficients become differences between group means, and the overall F-test asks whether all the means are equal. That is exactly a one-way ANOVA.
+
+We show this with numbers in [ANOVA Is Regression: Why They Give the Same F-test](anova-regression-equivalence.qmd).
+
+## References
+
+-   R Core Team. [*An Introduction to R*, "Statistical models in R"](https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Statistical-models-in-R) (see "Contrasts").

@@ -104,6 +104,9 @@ Don't geenrate svg if an existing image name (svg or png) matches with the post 
 
 Adjust them for mobile viewing (gets long on small screen), so use linebreaks. 
 
+Write fractions properly with `\frac{a}{b}` (or `\dfrac` in display math), never as `a / b` or `1/0` in text. Applies to figures too:
+draw a stacked fraction (numerator, bar, denominator), not a slash. Code (`1 / 0` in R) stays as code.
+
 ## Writing conventions
 
 - Name files by topic (`c-struct.qmd`), not by number. **Never use spaces in file names**: use hyphens

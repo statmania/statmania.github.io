@@ -1,0 +1,82 @@
+---
+title: "How to Install the Bijoy Bangla Keyboard on Linux"
+description: "Type Bangla with the Bijoy layout, both Classic and Unicode, on Ubuntu-based Linux such as Pop!_OS using IBus and m17n."
+date: "2026-12-08"
+categories: [Linux, Tools, Tutorial]
+tags: [linux, command-line, writing]
+author: "Abdullah Al Mahmud"
+image: ../img/linux-prog.jpeg
+---
+
+Using Linux instead of Windows is great fun. Writing, however, and especially working on a book, can land us in a fix: the publisher wants text in the Bijoy format.
+
+Linux and Bijoy are complete opposites in character. Linux wants software to be free and open, and Bijoy is the reverse. Bijoy can type Unicode too, although the phonetic Avro keyboard has made that job much easier. But offices, courts and the design world in Bangladesh are still tied to Bijoy.
+
+So, after a lot of trouble, I installed Bijoy on my own Linux machine (Pop!_OS). The fun part is that I wrote the original [Bangla version](https://www.facebook.com/photo/?fbid=27281632094837028) of this post with Bijoy Unicode.
+
+![Setting up the Bijoy keyboard on Linux](../img/linux-prog.jpeg){fig-alt="A person typing at a Linux computer beside a coffee mug with Bangla lettering."}
+
+The job is easy, but discovering that it is easy is not easy at all. I finally managed it by joining two separate tutorials: one had the beginning and the other had the end. And where there was a tutorial, the necessary files were missing.
+
+For fellow unfortunates, here is how to do it.
+
+## 1. Download the files
+
+Download [Bijoy for Linux.zip](https://archive.org/download/Bijoy-Linux/Bijoy%20for%20Linux.zip) and unzip it. Inside, the `Bijoy Linux` folder has two `.mim` files (the keyboard layouts) and two `.png` files (their icons).
+
+## 2. Install IBus m17n
+
+```bash
+sudo apt-get install ibus-m17n
+```
+
+Then restart, or log out and log in again.
+
+## 3. Copy the files
+
+Open a terminal inside the `Bijoy Linux` folder and copy the icons and the layouts to their places:
+
+```bash
+sudo cp bn-bijoyClassic.png bn-bijoyUnicode.png /usr/share/m17n/icons/
+sudo cp bn-bijoyClassic.mim bn-bijoyUnicode.mim /usr/share/m17n/
+```
+
+## 4. Register the files
+
+Open the file list of the `m17n-db` package:
+
+```bash
+sudo nano /var/lib/dpkg/info/m17n-db.list
+```
+
+Add these lines at the end, then save and close:
+
+```default
+/usr/share/m17n/icons/bn-bijoyClassic.png
+/usr/share/m17n/bn-bijoyClassic.mim
+/usr/share/m17n/icons/bn-bijoyUnicode.png
+/usr/share/m17n/bn-bijoyUnicode.mim
+```
+
+## 5. Start IBus automatically
+
+Search for **Startup Applications**, click **Add**, and fill in:
+
+| Field   | Value                               |
+|---------|-------------------------------------|
+| Name    | IBus Daemon                         |
+| Command | `/usr/bin/ibus-daemon -d`           |
+| Comment | Start IBus daemon when Gnome starts |
+
+Click **Save** and close the window.
+
+## 6. Add the keyboards
+
+Go to the keyboard **Input Sources** settings. Click **Add** (or **+**) and add `bijoyClassic (m17n)` and `bijoyUnicode (m17n)`. If they do not show up, scroll to the bottom and click **Other**.
+
+Now write and keep writing, in both Bijoy Classic and Unicode.
+
+## References
+
+-   Ping BD, [Install Bijoy Ekushe to Linux/Ubuntu](https://www.pingbd.com/blog_details/543).
+-   Internet Archive, [Bijoy For Linux](https://archive.org/details/Bijoy-Linux).

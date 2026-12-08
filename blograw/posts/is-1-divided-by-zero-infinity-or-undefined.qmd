@@ -1,0 +1,118 @@
+---
+title: "Is 1 Divided by Zero Infinity, 0 or Undefined?"
+description: "Why 1/0 is undefined rather than infinity: the inverse-operation argument, the two sides of the limit, what computers do, and why a vertical line has no slope."
+date: "2026-12-05"
+categories: [Mathematics, Tutorial]
+tags: [math, beginners]
+author: "Abdullah Al Mahmud"
+image: ../img/one-divided-by-zero.png
+---
+
+In standard arithmetic, **$\frac{1}{0}$ is undefined. It is not infinity.**
+
+"Infinity" is not a real number, and forcing a single value onto $\frac{1}{0}$ breaks the basic rules of arithmetic. Let us see why in three ways.
+
+![The graph of $\frac{1}{x}$: it climbs without bound on the right of zero and falls without bound on the left.](../img/one-divided-by-zero.svg){fig-alt="Graph of y = 1/x. The right branch rises toward plus infinity as x approaches zero, and the left branch falls toward minus infinity."}
+
+## 1. No number can work
+
+Division is the inverse of multiplication: $\dfrac{a}{b} = c$ means $b \cdot c = a$.
+
+Suppose $\frac{1}{0} = x$ for some number $x$. Then we would need
+
+$$
+0 \cdot x = 1
+$$
+
+But zero times any number is zero, so $0 \cdot x = 0$. That would give $0 = 1$, a contradiction. So no number $x$ satisfies the equation, and $\frac{1}{0}$ has no value.
+
+::: {.callout-note}
+This is also how false "proofs" that $1 = 2$ work. Somewhere in the steps, both sides are divided by a quantity that is secretly zero.
+:::
+
+## 2. The limit has two sides
+
+Many people say "$\frac{1}{0}$ is infinity" because of what happens to $\frac{1}{x}$ when $x$ gets very close to $0$. Let us try both directions.
+
+| $x$ | $\frac{1}{x}$ | | $x$ | $\frac{1}{x}$ |
+|---:|---:|---|---:|---:|
+| $0.1$ | $10$ | | $-0.1$ | $-10$ |
+| $0.001$ | $1{,}000$ | | $-0.001$ | $-1{,}000$ |
+| $0.000001$ | $1{,}000{,}000$ | | $-0.000001$ | $-1{,}000{,}000$ |
+
+* Coming from the **positive** side ($x \to 0^+$), $\frac{1}{x}$ grows without bound, towards $+\infty$.
+* Coming from the **negative** side ($x \to 0^-$), $\frac{1}{x}$ falls without bound, towards $-\infty$.
+
+The two sides disagree, so the two-sided limit
+
+$$
+\lim_{x \to 0} \frac{1}{x}
+$$
+
+**does not exist.** Saying "infinity" quietly ignores the negative side.
+
+## 3. What about infinity itself?
+
+Even if we add $\infty$ as a symbol, it does not behave like a number. For example, $\infty - \infty$ and $0 \cdot \infty$ have no sensible single value, and a "number" with $\infty + 1 = \infty$ would break ordinary algebra.
+
+Computers follow a convention instead. Floating-point arithmetic returns `Inf` for $\frac{1}{0}$, because it is practical for programs, but it still reports "not a number" for the cases that make no sense.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```r
+1 / 0
+-1 / 0
+0 / 0
+Inf - Inf
+```
+
+#### Output
+
+```default
+[1] Inf
+[1] -Inf
+[1] NaN
+[1] NaN
+```
+
+:::
+
+So `Inf` here is a convenient *label for "too big"*, not a proof that $\frac{1}{0} = \infty$. Notice that the computer needs `-Inf` too, which is exactly the two-sided problem from Section 2.
+
+## 4. Is a vertical line infinitely steep?
+
+**It looks infinitely steep, but its slope is still undefined.**
+
+Slope is a specific ratio, not a feeling of steepness:
+
+$$
+m = \frac{\Delta y}{\Delta x}
+$$
+
+![Lines through the same point get steeper as the slope grows. The vertical line has $\Delta x = 0$, so its slope would need division by zero.](../img/vertical-line-slope.svg){fig-alt="Lines with slopes 1, 3 and 10 through the point (2, 0), getting steeper, and a vertical dashed line through (2, -2) and (2, 4) whose slope would be 6 divided by 0."}
+
+### Why it seems infinitely steep
+
+* Steeper lines have larger slopes. Rising $1$ unit per $1$ unit right gives slope $1$. Rising $100$ units per $1$ unit right gives slope $100$.
+* As a line tilts towards vertical, the ratio keeps growing, so "infinitely steep" feels natural.
+
+### Why its slope is undefined
+
+* **Zero run.** Take two points on a vertical line, such as $(2, -2)$ and $(2, 4)$. Then $\Delta x = 2 - 2 = 0$, so the slope is $\frac{6}{0}$, which is undefined by Section 1.
+* **Not a function.** One $x$ value belongs to many $y$ values, so a vertical line cannot be written as $y = mx + b$.
+* **Use the angle instead.** A vertical line makes a $90^\circ$ angle with the horizontal axis. This describes verticality cleanly, without using an undefined ratio. (Note that $\tan 90^\circ$ is undefined too.)
+
+## Summary
+
+| Viewpoint | Value of $\frac{1}{0}$ | Why |
+|---|---|---|
+| Arithmetic and algebra | **Undefined** | No number $x$ satisfies $0 \cdot x = 1$. |
+| Calculus, one-sided limits | $+\infty$ or $-\infty$ | Depends on the side from which $x$ approaches $0$. |
+| Calculus, two-sided limit | **Does not exist** | The left and right sides disagree. |
+| Computer arithmetic | `Inf` | A practical convention, not a mathematical value. |
+
+## References
+
+* Wikipedia, [Division by zero](https://en.wikipedia.org/wiki/Division_by_zero).

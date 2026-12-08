@@ -1,0 +1,173 @@
+---
+title: "ANOVA Is Regression: Why They Give the Same F-test"
+description: "ANOVA and regression are the same linear model. We check it in R with a t-test, a one-way ANOVA and a two-way ANOVA, including where main-effect p-values differ."
+date: "2026-12-08"
+categories: [Statistics, Regression, Explainer]
+tags: [regression, hypothesis-testing, statistics, r]
+author: "Abdullah Al Mahmud"
+image: ../img/anova-regression-equivalence.png
+---
+
+ANOVA (analysis of variance) and regression look like different tools, but both are cases of the **general linear model**. The difference is mainly in the type of predictor:
+
+-   **ANOVA**: the predictors are **categorical** (Drug A, Drug B, Placebo).
+-   **Regression**: usually introduced with **numerical** predictors (height, age, temperature).
+-   **ANCOVA** (analysis of covariance): the name used when we mix both.
+
+![Group means in ANOVA are the intercept and dummy coefficients in regression](../img/anova-regression-equivalence.svg){fig-alt="Three diet groups with their mean weight loss: Keto is the intercept, and the gaps from Keto to Vegan and Paleo are the two dummy coefficients."}
+
+## The same equation
+
+Both methods use
+
+$$
+Y = \beta_0 + \beta_1 X_1 + \beta_2 X_2 + \dots + \varepsilon
+$$
+
+In ANOVA, the $X$'s are [dummy variables](dummy-variable-in-statistics-regression.qmd): 0s and 1s that mark group membership. If dummy coding is new to us, that post is the place to start.
+
+The F-test is the same too. ANOVA asks whether the variation between groups is large compared with the variation within groups. Regression asks whether the model explains much more than the overall mean does. With dummy predictors, these are one question:
+
+$$
+F = \frac{SS_{\text{model}} \,/\, df_{\text{model}}}
+         {SS_{\text{error}} \,/\, df_{\text{error}}}
+$$
+
+## Example 1: one-way ANOVA
+
+We compare weight loss (kg) on three diets: Keto, Vegan and Paleo. The ANOVA hypothesis is
+
+$$
+H_0: \mu_{\text{Keto}} = \mu_{\text{Vegan}} = \mu_{\text{Paleo}}
+$$
+
+For regression we need $k - 1 = 2$ dummies, with Keto as the baseline:
+
+$$
+Y = \beta_0 + \beta_1 D_{\text{Vegan}} + \beta_2 D_{\text{Paleo}} + \varepsilon
+$$
+
+-   $\beta_0$: mean weight loss on Keto.
+-   $\beta_1$: Vegan mean minus Keto mean.
+-   $\beta_2$: Paleo mean minus Keto mean.
+
+So $H_0$ above is the same as $\beta_1 = \beta_2 = 0$.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+diet <- data.frame(
+  diet = factor(rep(c("Keto", "Vegan", "Paleo"), each = 5),
+                levels = c("Keto", "Vegan", "Paleo")),
+  loss = c(6, 7, 5, 8, 9,
+           4, 5, 3, 6, 4.5,
+           5, 6.5, 4, 6, 7)
+)
+
+# group means
+tapply(diet$loss, diet$diet, mean)
+
+# ANOVA
+summary(aov(loss ~ diet, data = diet))
+
+# regression
+fit <- lm(loss ~ diet, data = diet)
+coef(fit)
+summary(fit)$fstatistic
+```
+:::
+
+Both give $F = 4.51$ on 2 and 12 degrees of freedom. The intercept is the Keto mean (7), and the other two coefficients are the differences from it ($-2.5$ and $-1.3$).
+
+## Example 2: the two-sample t-test
+
+With only two groups there is one dummy:
+
+$$
+Y = \beta_0 + \beta_1 D + \varepsilon
+$$
+
+The t-statistic of $\beta_1$ equals the t-statistic of the **equal-variance** two-sample t-test (apart from its sign, which depends on the order of subtraction), and $t^2 = F$.
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+two <- droplevels(subset(diet, diet != "Paleo"))
+
+t.test(loss ~ diet, data = two, var.equal = TRUE)$statistic
+coef(summary(lm(loss ~ diet, data = two)))
+```
+:::
+
+R's `t.test()` runs Welch's test by default, which does not assume equal variances. That is why we need `var.equal = TRUE` for an exact match. For more on moving from two groups to many, see [From t-test to ANOVA](t-test-to-anova.qmd).
+
+## Example 3: two-way ANOVA with interaction
+
+Now we measure crop yield under two fertilizers (Chemical, Organic) and two water levels (Low, High), with three plots for each combination. We also ask whether the effect of fertilizer depends on the water level.
+
+The regression has two dummies and their product:
+
+$$
+\begin{aligned}
+Y = \beta_0 &+ \beta_1 D_{\text{Organic}} + \beta_2 D_{\text{High}} \\
+            &+ \beta_3 (D_{\text{Organic}} \times D_{\text{High}}) + \varepsilon
+\end{aligned}
+$$
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+crop <- expand.grid(plot  = 1:3,
+                    fert  = c("Chemical", "Organic"),
+                    water = c("Low", "High"))
+crop$yield <- c(20, 22, 21,  24, 25, 23,
+                28, 27, 29,  37, 39, 38)
+
+# ANOVA
+summary(aov(yield ~ fert * water, data = crop))
+
+# regression with 0/1 dummies
+coef(summary(lm(yield ~ fert * water, data = crop)))
+```
+:::
+
+The **interaction** matches: its p-value is the same in both tables, and $t^2 = 6.062^2 = 36.75 = F$.
+
+The **main effects do not match**, and this is not a mistake. With 0/1 coding and an interaction in the model:
+
+-   $\beta_1$ is the effect of organic fertilizer **at low water only**.
+-   The ANOVA main effect of fertilizer is **averaged over both water levels**.
+
+To make regression test the averaged effects, we code each factor as $+1$ and $-1$ instead (*effect* or *sum* coding, `contr.sum` in R):
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+fit_sum <- lm(yield ~ fert * water, data = crop,
+              contrasts = list(fert = "contr.sum", water = "contr.sum"))
+coef(summary(fit_sum))
+```
+:::
+
+Now all three p-values agree with the ANOVA table, and each $t^2$ equals the corresponding $F$.
+
+::: {.callout-warning}
+Our design is **balanced** (the same number of plots in every cell). In unbalanced data the sums of squares depend on how they are computed (Type I, II or III), and `aov()` reports sequential (Type I) ones, so the order of the factors matters.
+:::
+
+## So why two names?
+
+1.  **History**: the two grew up in different kinds of work, ANOVA largely with designed experiments, and each got its own shortcuts for hand calculation.
+2.  **Focus**: ANOVA emphasises differences between group means and the splitting of variation. Regression emphasises coefficients and prediction.
+3.  **Reporting**: ANOVA reports a table of sums of squares and mean squares. Regression reports coefficients and $R^2$.
+
+**In short:** ANOVA is a linear regression in which all the predictors are coded categories. The coding decides what each individual coefficient means, while the overall fit stays the same.
+
+## References
+
+-   Cohen, J. (1968). [Multiple regression as a general data-analytic system](https://doi.org/10.1037/h0026714). *Psychological Bulletin*, 70(6), 426–443.
+-   R Core Team. [*An Introduction to R*, "Statistical models in R"](https://cran.r-project.org/doc/manuals/r-release/R-intro.html#Statistical-models-in-R) (see "Contrasts" and "Analysis of variance").
