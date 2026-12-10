@@ -1,0 +1,145 @@
+---
+title: "Sign in with Google in Supabase: A Step-by-Step Setup"
+description: "Add Google login to a web app with Supabase: create the OAuth client in Google Cloud, connect it to Supabase, allow the redirect URLs and call signInWithOAuth."
+date: "2026-12-10"
+categories: [Programming, Tutorial]
+tags: [beginners, workflow]
+author: "Stat Mania"
+image: ../img/supabase-login-with-google.png
+---
+
+Adding a **Sign in with Google** button spares our users one more password. With Supabase we don't have to write the OAuth exchange ourselves. We only need to introduce Google and Supabase to each other and then call one function.
+
+![The sign-in round trip: our app, Supabase, Google and back.](../img/supabase-login-with-google.svg){fig-alt="Flow diagram of Google sign-in with Supabase: the app calls signInWithOAuth, Supabase sends the user to Google, Google returns to the Supabase callback URL, and Supabase sends the user back to the app with a session."}
+
+Note the two different return addresses, since mixing them up is an easy mistake:
+
+- **Callback URL**: where *Google* returns to. It belongs to Supabase and goes into Google Cloud.
+- **Redirect URL**: where *Supabase* returns to. It belongs to our app and goes into Supabase.
+
+::: {.callout-note}
+This post is about logging users into **our own app**. It is not about how we log into the Supabase dashboard itself.
+:::
+
+## Step 1: Copy the Supabase callback URL
+
+1. Open the project in the Supabase dashboard.
+2. Go to **Authentication**, then the **Google** provider in the list of sign-in providers.
+3. Copy the **Callback URL** shown there.
+
+For a hosted project it usually looks like this:
+
+```default
+https://<project-ref>.supabase.co/auth/v1/callback
+```
+
+If we run Supabase locally with the CLI, the callback URL is:
+
+```default
+http://127.0.0.1:54321/auth/v1/callback
+```
+
+## Step 2: Create the OAuth client in Google Cloud
+
+Open the [Google Auth Platform console](https://console.cloud.google.com/auth/clients) and create or select a project.
+
+1. Under **Branding**, set the app name and support email.
+2. Under **Audience**, choose who can sign in. While the app is in testing, add your own address as a test user.
+3. Under **Data Access**, make sure these three scopes are present (`openid` may need to be added by hand):
+
+    ```default
+    openid
+    .../auth/userinfo.email
+    .../auth/userinfo.profile
+    ```
+
+4. Under **Clients**, create an OAuth client ID with the application type **Web application**.
+5. Under **Authorized JavaScript origins**, add the address of the app without any path, such as `https://example.com`. For local development, add the local address too, such as `http://localhost:3000`.
+6. Under **Authorized redirect URIs**, paste the callback URL from Step 1.
+7. Click **Create** and copy the **Client ID** and **Client Secret**.
+
+::: {.callout-warning}
+The client secret is a password. Paste it into Supabase only, and never put it in front-end code or in a public repository.
+:::
+
+Asking for more than the three basic scopes may require verification by Google, which can take a long time.
+
+## Step 3: Enable Google in Supabase
+
+1. Return to the Google provider page in the Supabase dashboard.
+2. Switch the provider on.
+3. Paste the **Client ID** and **Client Secret**, then save.
+
+## Step 4: Allow the redirect URLs
+
+Go to **Authentication**, then **URL Configuration**.
+
+- **Site URL**: the production address of the app. It is also the usual fallback. The default is `http://localhost:3000`, so we should change it before going live.
+- **Redirect URLs**: every address we pass as `redirectTo` must be on this list, for example:
+
+```default
+http://localhost:3000/**
+https://example.com/dashboard
+```
+
+If `redirectTo` isn't on the list, Supabase ignores it and sends the user somewhere else, usually to the Site URL. The `**` wildcard is handy for local development, while exact paths are safer in production.
+
+## Step 5: Add the login button
+
+Here `supabaseUrl` and `supabaseKey` are the project URL and the publishable (or anon) key from the dashboard.
+
+::: {.panel-tabset group="language"}
+
+#### JavaScript
+
+```javascript
+import { createClient } from '@supabase/supabase-js'
+
+const supabase = createClient(supabaseUrl, supabaseKey)
+
+// Call this when the login button is clicked
+async function signInWithGoogle() {
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: 'google',
+    options: {
+      redirectTo: `${window.location.origin}/dashboard`,
+    },
+  })
+  if (error) console.error(error.message)
+}
+
+// Runs whenever the user signs in or out
+supabase.auth.onAuthStateChange((event, session) => {
+  console.log(event, session?.user.email)
+})
+
+async function signOut() {
+  await supabase.auth.signOut()
+}
+```
+
+:::
+
+Clicking the button takes the user to Google and, after approval, back to `/dashboard` with a session.
+
+### Server-side rendered apps
+
+The code above suits an app that runs in the browser. With Next.js, SvelteKit and other server-side rendering, use `createBrowserClient` from `@supabase/ssr` instead, point `redirectTo` to a callback route, and call `exchangeCodeForSession(code)` in that route. With the plain client, the server never sees the session. The [Supabase guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google) has the callback code for several frameworks.
+
+## After the first login
+
+Supabase adds the user to the `auth.users` table and issues a token (JWT) for the session. Logging in does not protect our data by itself: for that, we have to enable **Row Level Security** (RLS) on our tables and write policies that say who may read or change which rows.
+
+## Quick checks when it fails
+
+| Symptom | What to check |
+|---|---|
+| `redirect_uri_mismatch` from Google | The callback URL in Google Cloud must match the one in Supabase exactly |
+| Lands on the wrong page after login | `redirectTo` is missing from **Redirect URLs** |
+| Only some accounts can sign in | The app is still in testing under **Audience** |
+| Consent screen shows `<project-id>.supabase.co` | Expected, unless we set up a custom domain |
+
+## References
+
+- Supabase Docs, [Login with Google](https://supabase.com/docs/guides/auth/social-sign-in/auth-google).
+- Supabase Docs, [Redirect URLs](https://supabase.com/docs/guides/auth/redirect-urls).

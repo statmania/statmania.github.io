@@ -10,7 +10,343 @@
 <atom:link href="https://www.statmania.info/blog/index.xml" rel="self" type="application/rss+xml"/>
 <description>Posts on statistics theory, R &amp; Python, and developer tips from Stat Mania.</description>
 <generator>quarto-1.9.38</generator>
-<lastBuildDate>Mon, 07 Dec 2026 18:00:00 GMT</lastBuildDate>
+<lastBuildDate>Wed, 09 Dec 2026 18:00:00 GMT</lastBuildDate>
+<item>
+  <title>Sign in with Google in Supabase: A Step-by-Step Setup</title>
+  <dc:creator>Stat Mania</dc:creator>
+  <link>https://www.statmania.info/blog/posts/supabase-login-with-google.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+
+<p>Adding a <strong>Sign in with Google</strong> button spares our users one more password. With Supabase we don’t have to write the OAuth exchange ourselves. We only need to introduce Google and Supabase to each other and then call one function.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="https://www.statmania.info/blog/img/supabase-login-with-google.svg" class="img-fluid figure-img" alt="Flow diagram of Google sign-in with Supabase: the app calls signInWithOAuth, Supabase sends the user to Google, Google returns to the Supabase callback URL, and Supabase sends the user back to the app with a session."></p>
+<figcaption>The sign-in round trip: our app, Supabase, Google and back.</figcaption>
+</figure>
+</div>
+<p>Note the two different return addresses, since mixing them up is an easy mistake:</p>
+<ul>
+<li><strong>Callback URL</strong>: where <em>Google</em> returns to. It belongs to Supabase and goes into Google Cloud.</li>
+<li><strong>Redirect URL</strong>: where <em>Supabase</em> returns to. It belongs to our app and goes into Supabase.</li>
+</ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>This post is about logging users into <strong>our own app</strong>. It is not about how we log into the Supabase dashboard itself.</p>
+</div>
+</div>
+<section id="step-1-copy-the-supabase-callback-url" class="level2">
+<h2 class="anchored" data-anchor-id="step-1-copy-the-supabase-callback-url">Step 1: Copy the Supabase callback URL</h2>
+<ol type="1">
+<li>Open the project in the Supabase dashboard.</li>
+<li>Go to <strong>Authentication</strong>, then the <strong>Google</strong> provider in the list of sign-in providers.</li>
+<li>Copy the <strong>Callback URL</strong> shown there.</li>
+</ol>
+<p>For a hosted project it usually looks like this:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1">https://&lt;project-ref&gt;.supabase.co/auth/v1/callback</span></code></pre></div></div>
+<p>If we run Supabase locally with the CLI, the callback URL is:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">http://127.0.0.1:54321/auth/v1/callback</span></code></pre></div></div>
+</section>
+<section id="step-2-create-the-oauth-client-in-google-cloud" class="level2">
+<h2 class="anchored" data-anchor-id="step-2-create-the-oauth-client-in-google-cloud">Step 2: Create the OAuth client in Google Cloud</h2>
+<p>Open the <a href="https://console.cloud.google.com/auth/clients">Google Auth Platform console</a> and create or select a project.</p>
+<ol type="1">
+<li><p>Under <strong>Branding</strong>, set the app name and support email.</p></li>
+<li><p>Under <strong>Audience</strong>, choose who can sign in. While the app is in testing, add your own address as a test user.</p></li>
+<li><p>Under <strong>Data Access</strong>, make sure these three scopes are present (<code>openid</code> may need to be added by hand):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb3-1">openid</span>
+<span id="cb3-2">.../auth/userinfo.email</span>
+<span id="cb3-3">.../auth/userinfo.profile</span></code></pre></div></div></li>
+<li><p>Under <strong>Clients</strong>, create an OAuth client ID with the application type <strong>Web application</strong>.</p></li>
+<li><p>Under <strong>Authorized JavaScript origins</strong>, add the address of the app without any path, such as <code>https://example.com</code>. For local development, add the local address too, such as <code>http://localhost:3000</code>.</p></li>
+<li><p>Under <strong>Authorized redirect URIs</strong>, paste the callback URL from Step 1.</p></li>
+<li><p>Click <strong>Create</strong> and copy the <strong>Client ID</strong> and <strong>Client Secret</strong>.</p></li>
+</ol>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Warning
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The client secret is a password. Paste it into Supabase only, and never put it in front-end code or in a public repository.</p>
+</div>
+</div>
+<p>Asking for more than the three basic scopes may require verification by Google, which can take a long time.</p>
+</section>
+<section id="step-3-enable-google-in-supabase" class="level2">
+<h2 class="anchored" data-anchor-id="step-3-enable-google-in-supabase">Step 3: Enable Google in Supabase</h2>
+<ol type="1">
+<li>Return to the Google provider page in the Supabase dashboard.</li>
+<li>Switch the provider on.</li>
+<li>Paste the <strong>Client ID</strong> and <strong>Client Secret</strong>, then save.</li>
+</ol>
+</section>
+<section id="step-4-allow-the-redirect-urls" class="level2">
+<h2 class="anchored" data-anchor-id="step-4-allow-the-redirect-urls">Step 4: Allow the redirect URLs</h2>
+<p>Go to <strong>Authentication</strong>, then <strong>URL Configuration</strong>.</p>
+<ul>
+<li><strong>Site URL</strong>: the production address of the app. It is also the usual fallback. The default is <code>http://localhost:3000</code>, so we should change it before going live.</li>
+<li><strong>Redirect URLs</strong>: every address we pass as <code>redirectTo</code> must be on this list, for example:</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">http://localhost:3000/**</span>
+<span id="cb4-2">https://example.com/dashboard</span></code></pre></div></div>
+<p>If <code>redirectTo</code> isn’t on the list, Supabase ignores it and sends the user somewhere else, usually to the Site URL. The <code>**</code> wildcard is handy for local development, while exact paths are safer in production.</p>
+</section>
+<section id="step-5-add-the-login-button" class="level2">
+<h2 class="anchored" data-anchor-id="step-5-add-the-login-button">Step 5: Add the login button</h2>
+<p>Here <code>supabaseUrl</code> and <code>supabaseKey</code> are the project URL and the publishable (or anon) key from the dashboard.</p>
+<div class="tabset-margin-container"></div><div class="panel-tabset" data-group="language">
+<ul class="nav nav-tabs"><li class="nav-item"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" aria-controls="tabset-1-1" aria-selected="true" href="">JavaScript</a></li></ul>
+<div class="tab-content" data-group="language">
+<div id="tabset-1-1" class="tab-pane active" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" style="background: #f1f3f5;"><pre class="sourceCode javascript code-with-copy"><code class="sourceCode javascript"><span id="cb5-1"><span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">import</span> { createClient } <span class="im" style="color: #00769E;
+background-color: null;
+font-style: inherit;">from</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'@supabase/supabase-js'</span></span>
+<span id="cb5-2"></span>
+<span id="cb5-3"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> supabase <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">createClient</span>(supabaseUrl<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> supabaseKey)</span>
+<span id="cb5-4"></span>
+<span id="cb5-5"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">// Call this when the login button is clicked</span></span>
+<span id="cb5-6"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">async</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">signInWithGoogle</span>() {</span>
+<span id="cb5-7">  <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">const</span> { error } <span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">=</span> <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">await</span> supabase<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">auth</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">signInWithOAuth</span>({</span>
+<span id="cb5-8">    <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">provider</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">'google'</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb5-9">    <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">options</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> {</span>
+<span id="cb5-10">      <span class="dt" style="color: #AD0000;
+background-color: null;
+font-style: inherit;">redirectTo</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">:</span> <span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">`</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">${</span><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">window</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">location</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">origin</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="vs" style="color: #20794D;
+background-color: null;
+font-style: inherit;">/dashboard`</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb5-11">    }<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span></span>
+<span id="cb5-12">  })</span>
+<span id="cb5-13">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">if</span> (error) <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">console</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">error</span>(error<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">message</span>)</span>
+<span id="cb5-14">}</span>
+<span id="cb5-15"></span>
+<span id="cb5-16"><span class="co" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">// Runs whenever the user signs in or out</span></span>
+<span id="cb5-17">supabase<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">auth</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">onAuthStateChange</span>((<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">event</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> session) <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">=&gt;</span> {</span>
+<span id="cb5-18">  <span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">console</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">log</span>(<span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">event</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">,</span> session<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">?.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">user</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">email</span>)</span>
+<span id="cb5-19">})</span>
+<span id="cb5-20"></span>
+<span id="cb5-21"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">async</span> <span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">function</span> <span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">signOut</span>() {</span>
+<span id="cb5-22">  <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">await</span> supabase<span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="at" style="color: #657422;
+background-color: null;
+font-style: inherit;">auth</span><span class="op" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">.</span><span class="fu" style="color: #4758AB;
+background-color: null;
+font-style: inherit;">signOut</span>()</span>
+<span id="cb5-23">}</span></code></pre></div></div>
+</div>
+</div>
+</div>
+<p>Clicking the button takes the user to Google and, after approval, back to <code>/dashboard</code> with a session.</p>
+<section id="server-side-rendered-apps" class="level3">
+<h3 class="anchored" data-anchor-id="server-side-rendered-apps">Server-side rendered apps</h3>
+<p>The code above suits an app that runs in the browser. With Next.js, SvelteKit and other server-side rendering, use <code>createBrowserClient</code> from <code>@supabase/ssr</code> instead, point <code>redirectTo</code> to a callback route, and call <code>exchangeCodeForSession(code)</code> in that route. With the plain client, the server never sees the session. The <a href="https://supabase.com/docs/guides/auth/social-sign-in/auth-google">Supabase guide</a> has the callback code for several frameworks.</p>
+</section>
+</section>
+<section id="after-the-first-login" class="level2">
+<h2 class="anchored" data-anchor-id="after-the-first-login">After the first login</h2>
+<p>Supabase adds the user to the <code>auth.users</code> table and issues a token (JWT) for the session. Logging in does not protect our data by itself: for that, we have to enable <strong>Row Level Security</strong> (RLS) on our tables and write policies that say who may read or change which rows.</p>
+</section>
+<section id="quick-checks-when-it-fails" class="level2">
+<h2 class="anchored" data-anchor-id="quick-checks-when-it-fails">Quick checks when it fails</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>redirect_uri_mismatch</code> from Google</td>
+<td>The callback URL in Google Cloud must match the one in Supabase exactly</td>
+</tr>
+<tr class="even">
+<td>Lands on the wrong page after login</td>
+<td><code>redirectTo</code> is missing from <strong>Redirect URLs</strong></td>
+</tr>
+<tr class="odd">
+<td>Only some accounts can sign in</td>
+<td>The app is still in testing under <strong>Audience</strong></td>
+</tr>
+<tr class="even">
+<td>Consent screen shows <code>&lt;project-id&gt;.supabase.co</code></td>
+<td>Expected, unless we set up a custom domain</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<ul>
+<li>Supabase Docs, <a href="https://supabase.com/docs/guides/auth/social-sign-in/auth-google">Login with Google</a>.</li>
+<li>Supabase Docs, <a href="https://supabase.com/docs/guides/auth/redirect-urls">Redirect URLs</a>.</li>
+</ul>
+
+
+</section>
+
+ ]]></description>
+  <category>Programming</category>
+  <category>Tutorial</category>
+  <guid>https://www.statmania.info/blog/posts/supabase-login-with-google.html</guid>
+  <pubDate>Wed, 09 Dec 2026 18:00:00 GMT</pubDate>
+  <media:content url="https://www.statmania.info/blog/img/supabase-login-with-google.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>ANOVA Is Regression: Why They Give the Same F-test</title>
   <dc:creator>Abdullah Al Mahmud</dc:creator>
@@ -6386,598 +6722,6 @@ font-style: inherit;">13</span>))</span></code></pre></div></div>
   <guid>https://www.statmania.info/blog/posts/brute-force-algorithm-explained.html</guid>
   <pubDate>Sat, 28 Nov 2026 18:00:00 GMT</pubDate>
   <media:content url="https://www.statmania.info/blog/img/brute-force-algorithm.png" medium="image" type="image/png" height="76" width="144"/>
-</item>
-<item>
-  <title>MinHashing Explained with Worked Examples</title>
-  <dc:creator>Abdullah Al Mahmud</dc:creator>
-  <link>https://www.statmania.info/blog/posts/minhashing-explained-with-examples.html</link>
-  <description><![CDATA[ 
-
-
-
-
-
-
-<div class="quarto-figure quarto-figure-center">
-<figure class="figure">
-<p><img src="https://www.statmania.info/blog/img/minhashing-explained.svg" class="img-fluid figure-img" alt="A five-row table with columns C1 and C2 and the ones highlighted. An arrow labelled smallest hash value per column leads to a two-row signature table, where C1 holds 1 and 2 and C2 holds 0 and 0."></p>
-<figcaption>MinHash looks at the 1s in each long column and keeps a few small numbers.</figcaption>
-</figure>
-</div>
-<p><strong>MinHashing</strong> compresses a large set into a short list of integers, called a <strong>signature</strong>, from which we can estimate how similar two sets are. It is widely used to find near-duplicate documents.</p>
-<p>For text, we first break each document into <strong>shingles</strong> (short overlapping pieces, such as pairs of words). A document then becomes a set of shingles, and we compare sets with the <strong>Jaccard similarity</strong>:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ(A,%20B)%20=%20%5Cfrac%7B%7CA%20%5Ccap%20B%7C%7D%7B%7CA%20%5Ccup%20B%7C%7D%0A"></p>
-<p>Instead of storing thousands of shingles per document, MinHash stores one small column of numbers.</p>
-<section id="why-it-works" class="level2">
-<h2 class="anchored" data-anchor-id="why-it-works">Why it works</h2>
-<p>Put the sets in a table of 0s and 1s: one row per shingle, one column per document. Now shuffle the rows at random, and for each column note the <strong>first row that holds a 1</strong>. This is the MinHash value of the column.</p>
-<p>For two columns, only rows with at least one 1 matter. Each of them is equally likely to come first, and the two MinHash values match only when that first row has a 1 in <strong>both</strong> columns. Therefore:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AP(%5Ctext%7Bvalues%20match%7D)%20=%20J(A,%20B)%0A"></p>
-<p>Rows holding 0 in both columns play no part at all.</p>
-</section>
-<section id="hash-functions-instead-of-shuffling" class="level2">
-<h2 class="anchored" data-anchor-id="hash-functions-instead-of-shuffling">Hash functions instead of shuffling</h2>
-<p>Shuffling a huge table is too slow. So we run the row number <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"> through a <strong>hash function</strong>, which gives the row a new position:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0Ah(r)%20=%20(a%5C,r%20+%20b)%20%5Cbmod%20p%0A"></p>
-<p>Here <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dp"> is a prime at least as large as the number of rows, and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Da">, <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> are constants. Each choice of <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Da"> and <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Db"> acts as one more (approximate) shuffle. For every column, we keep the <strong>smallest hash value among the rows that hold a 1</strong>.</p>
-</section>
-<section id="example-1-three-documents" class="level2">
-<h2 class="anchored" data-anchor-id="example-1-three-documents">Example 1: three documents</h2>
-<p>We have three documents and five shingles, in rows 0 to 4.</p>
-<p><strong>Step 1: write the table.</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Shingle (row)</th>
-<th style="text-align: center;">D₁</th>
-<th style="text-align: center;">D₂</th>
-<th style="text-align: center;">D₃</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">0 (the cat)</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">1 (cat sat)</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">2 (sat on)</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">3 (on the)</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">4 (the mat)</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Step 2: find the true similarity.</strong></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AJ(D_1,%20D_2)%20&amp;=%200/5%20=%200%20%5C%5C%0AJ(D_1,%20D_3)%20&amp;=%202/4%20=%200.50%20%5C%5C%0AJ(D_2,%20D_3)%20&amp;=%201/4%20=%200.25%0A%5Cend%7Baligned%7D%0A"></p>
-<p>For instance, D₁ and D₃ share rows {0, 2} out of rows {0, 2, 3, 4}, ignoring row 1, where both have a 0.</p>
-<p><strong>Step 3: choose the hash functions.</strong></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0Ah_1(r)%20&amp;=%20(r%20+%201)%20%5Cbmod%205%20%5C%5C%0Ah_2(r)%20&amp;=%20(3r%20+%201)%20%5Cbmod%205%0A%5Cend%7Baligned%7D%0A"></p>
-<p><strong>Step 4: hash every row number.</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Row <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dr"></th>
-<th style="text-align: center;">D₁</th>
-<th style="text-align: center;">D₂</th>
-<th style="text-align: center;">D₃</th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_1(r)"></th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_2(r)"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">4</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">2</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">3</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Step 5: look where each document has a 1, and take the minimum.</strong></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AD_1%20&amp;%5Cto%20%5C%7B0,%202,%204%5C%7D%20%5C%5C%0Ah_1%20&amp;%5Cto%20%5C%7B1,%203,%200%5C%7D%20%5Cto%20%5Cmin%20=%200%20%5C%5C%0Ah_2%20&amp;%5Cto%20%5C%7B1,%202,%203%5C%7D%20%5Cto%20%5Cmin%20=%201%0A%5Cend%7Baligned%7D%0A"></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AD_2%20&amp;%5Cto%20%5C%7B1,%203%5C%7D%20%5C%5C%0Ah_1%20&amp;%5Cto%20%5C%7B2,%204%5C%7D%20%5Cto%20%5Cmin%20=%202%20%5C%5C%0Ah_2%20&amp;%5Cto%20%5C%7B4,%200%5C%7D%20%5Cto%20%5Cmin%20=%200%0A%5Cend%7Baligned%7D%0A"></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AD_3%20&amp;%5Cto%20%5C%7B0,%202,%203%5C%7D%20%5C%5C%0Ah_1%20&amp;%5Cto%20%5C%7B1,%203,%204%5C%7D%20%5Cto%20%5Cmin%20=%201%20%5C%5C%0Ah_2%20&amp;%5Cto%20%5C%7B1,%202,%200%5C%7D%20%5Cto%20%5Cmin%20=%200%0A%5Cend%7Baligned%7D%0A"></p>
-<p><strong>Step 6: collect the minimums in the signature matrix.</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Hash</th>
-<th style="text-align: center;">D₁</th>
-<th style="text-align: center;">D₂</th>
-<th style="text-align: center;">D₃</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_1"></td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_2"></td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">0</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Step 7: estimate the similarity.</strong> It is the fraction of signature rows in which two columns agree.</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: left;">Pair</th>
-<th style="text-align: center;">Matching rows</th>
-<th style="text-align: center;">Estimate</th>
-<th style="text-align: center;">True <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7DJ"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">D₁, D₂</td>
-<td style="text-align: center;">0 of 2</td>
-<td style="text-align: center;">0.00</td>
-<td style="text-align: center;">0.00</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">D₁, D₃</td>
-<td style="text-align: center;">0 of 2</td>
-<td style="text-align: center;">0.00</td>
-<td style="text-align: center;">0.50</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">D₂, D₃</td>
-<td style="text-align: center;">1 of 2</td>
-<td style="text-align: center;">0.50</td>
-<td style="text-align: center;">0.25</td>
-</tr>
-</tbody>
-</table>
-<p>Two hash functions give a very rough estimate. With a hundred or more good ones, the estimates usually come much closer to the true values.</p>
-<section id="example-1-in-short" class="level3">
-<h3 class="anchored" data-anchor-id="example-1-in-short">Example 1 in short</h3>
-<p>We skip the 0s: write down only the rows with a 1, hash them, and keep the smallest values (in <strong>bold</strong>).</p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Doc</th>
-<th style="text-align: center;">Rows with 1</th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_1"></th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh_2"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">D₁</td>
-<td style="text-align: center;">0, 2, 4</td>
-<td style="text-align: center;">1, 3, 0 → <strong>0</strong></td>
-<td style="text-align: center;">1, 2, 3 → <strong>1</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">D₂</td>
-<td style="text-align: center;">1, 3</td>
-<td style="text-align: center;">2, 4 → <strong>2</strong></td>
-<td style="text-align: center;">4, 0 → <strong>0</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">D₃</td>
-<td style="text-align: center;">0, 2, 3</td>
-<td style="text-align: center;">1, 3, 4 → <strong>1</strong></td>
-<td style="text-align: center;">1, 2, 0 → <strong>0</strong></td>
-</tr>
-</tbody>
-</table>
-<p>The bold values are the signature matrix.</p>
-</section>
-</section>
-<section id="example-2-two-documents" class="level2">
-<h2 class="anchored" data-anchor-id="example-2-two-documents">Example 2: two documents</h2>
-<p>Now we have two documents and five shingles, in rows 1 to 5.</p>
-<p><strong>Step 1: write the table.</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Shingle (row)</th>
-<th style="text-align: center;">C1</th>
-<th style="text-align: center;">C2</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Step 2: find the true similarity.</strong> Only row 3 has a 1 in both columns:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0AJ(C_1,%20C_2)%20=%201/5%20=%200.2%0A"></p>
-<p><strong>Step 3: choose the hash functions.</strong></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0Ah(x)%20&amp;=%20x%20%5Cbmod%205%20%5C%5C%0Ag(x)%20&amp;=%20(2x%20+%201)%20%5Cbmod%205%0A%5Cend%7Baligned%7D%0A"></p>
-<p><strong>Step 4: hash every row number.</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Row <img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dx"></th>
-<th style="text-align: center;">C1</th>
-<th style="text-align: center;">C2</th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh(x)"></th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dg(x)"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">3</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">3</td>
-<td style="text-align: center;">2</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">4</td>
-<td style="text-align: center;">4</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">5</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-<td style="text-align: center;">1</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Step 5: look where each document has a 1, and take the minimum.</strong></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AC_1%20&amp;%5Cto%20%5C%7B1,%203,%204%5C%7D%20%5C%5C%0Ah%20&amp;%5Cto%20%5C%7B1,%203,%204%5C%7D%20%5Cto%20%5Cmin%20=%201%20%5C%5C%0Ag%20&amp;%5Cto%20%5C%7B3,%202,%204%5C%7D%20%5Cto%20%5Cmin%20=%202%0A%5Cend%7Baligned%7D%0A"></p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Cbegin%7Baligned%7D%0AC_2%20&amp;%5Cto%20%5C%7B2,%203,%205%5C%7D%20%5C%5C%0Ah%20&amp;%5Cto%20%5C%7B2,%203,%200%5C%7D%20%5Cto%20%5Cmin%20=%200%20%5C%5C%0Ag%20&amp;%5Cto%20%5C%7B0,%202,%201%5C%7D%20%5Cto%20%5Cmin%20=%200%0A%5Cend%7Baligned%7D%0A"></p>
-<p><strong>Step 6: collect the minimums in the signature matrix.</strong></p>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Hash</th>
-<th style="text-align: center;">C1</th>
-<th style="text-align: center;">C2</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh(x)"></td>
-<td style="text-align: center;">1</td>
-<td style="text-align: center;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dg(x)"></td>
-<td style="text-align: center;">2</td>
-<td style="text-align: center;">0</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Step 7: estimate the similarity.</strong> The columns agree in neither row:</p>
-<p><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7D%0A%5Ctext%7Bsim%7D(C_1,%20C_2)%20=%200/2%20=%200%0A"></p>
-<section id="example-2-in-short" class="level3">
-<h3 class="anchored" data-anchor-id="example-2-in-short">Example 2 in short</h3>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;">Doc</th>
-<th style="text-align: center;">Rows with 1</th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dh"></th>
-<th style="text-align: center;"><img src="https://latex.codecogs.com/png.image?%5Cdpi%7B110%7Dg"></th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">C1</td>
-<td style="text-align: center;">1, 3, 4</td>
-<td style="text-align: center;">1, 3, 4 → <strong>1</strong></td>
-<td style="text-align: center;">3, 2, 4 → <strong>2</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">C2</td>
-<td style="text-align: center;">2, 3, 5</td>
-<td style="text-align: center;">2, 3, 0 → <strong>0</strong></td>
-<td style="text-align: center;">0, 2, 1 → <strong>0</strong></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="why-we-can-skip-the-0s" class="level2">
-<h2 class="anchored" data-anchor-id="why-we-can-skip-the-0s">Why we can skip the 0s</h2>
-<p>A 0 never changes a signature, because we take the minimum only over the rows that hold a 1. So the full table in Step 4 is not needed.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Tip
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Compute the hash values of a row only once, and reuse them for every column that has a 1 there. A row with 0 in every column can be ignored completely.</p>
-</div>
-</div>
-<p>Real document tables are almost entirely 0s, because one document contains only a tiny share of all shingles. Storing just the row numbers of the 1s therefore saves a great deal of time and memory.</p>
-</section>
-<section id="the-same-in-python" class="level2">
-<h2 class="anchored" data-anchor-id="the-same-in-python">The same in Python</h2>
-<p>Each column is written as the list of its 1 rows:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1">sets <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> {<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"C1"</span>: [<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>], <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"C2"</span>: [<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>]}   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># rows that hold a 1</span></span>
-<span id="cb1-2">hashes <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> [<span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">lambda</span> x: x <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">%</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>, <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">lambda</span> x: (<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span> <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> x <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>) <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">%</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>]</span>
-<span id="cb1-3"></span>
-<span id="cb1-4"><span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> name, rows <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> sets.items():</span>
-<span id="cb1-5">    <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(name, [<span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">min</span>(h(x) <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> x <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> rows) <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> h <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> hashes])</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1">C1 [1, 2]</span>
-<span id="cb2-2">C2 [0, 0]</span></code></pre></div></div>
-<p>The two signatures do not match anywhere, so the estimated similarity is 0. The true value is 0.2, since only row 3 out of five has a 1 in both columns.</p>
-<p>With five rows, we can try <strong>all</strong> 120 shuffles and see the probability rule at work:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">from</span> itertools <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> permutations</span>
-<span id="cb3-2"></span>
-<span id="cb3-3">C1, C2 <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> {<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">4</span>}, {<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">3</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">5</span>}</span>
-<span id="cb3-4">orders <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">list</span>(permutations(<span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">range</span>(<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>, <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">6</span>)))   <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># every shuffle of 5 rows</span></span>
-<span id="cb3-5"></span>
-<span id="cb3-6">matches <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">sum</span>(</span>
-<span id="cb3-7">    <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">min</span>(p[r <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>] <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> r <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> C1) <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">==</span> <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">min</span>(p[r <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">-</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>] <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> r <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> C2)</span>
-<span id="cb3-8">    <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> p <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> orders</span>
-<span id="cb3-9">)</span>
-<span id="cb3-10"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(matches, <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"of"</span>, <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">len</span>(orders), <span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"="</span>, matches <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">/</span> <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">len</span>(orders))</span></code></pre></div></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb4-1">24 of 120 = 0.2</span></code></pre></div></div>
-<p>The share of matching shuffles equals the Jaccard similarity exactly.</p>
-</section>
-<section id="key-takeaways" class="level2">
-<h2 class="anchored" data-anchor-id="key-takeaways">Key takeaways</h2>
-<ul>
-<li><strong>Compression:</strong> with 100 hash functions, a document with 100,000 shingles shrinks to 100 integers.</li>
-<li><strong>Accuracy and cost:</strong> more hash functions give a closer estimate, but need more time and storage.</li>
-<li><strong>Only the 1s matter:</strong> 0 rows never change a signature, so we can skip them.</li>
-<li><strong>Next step, LSH:</strong> comparing every pair of signatures is still a <a href="../posts/brute-force-algorithm-explained.html">brute-force</a> job. <strong>Locality-Sensitive Hashing</strong> splits the signature matrix into bands of rows and compares only the columns that land in the same bucket.</li>
-</ul>
-
-
-</section>
-
- ]]></description>
-  <category>Programming</category>
-  <category>Statistics</category>
-  <category>Explainer</category>
-  <guid>https://www.statmania.info/blog/posts/minhashing-explained-with-examples.html</guid>
-  <pubDate>Sat, 28 Nov 2026 18:00:00 GMT</pubDate>
-  <media:content url="https://www.statmania.info/blog/img/minhashing-explained.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 </channel>
 </rss>
