@@ -104,6 +104,18 @@ Don't geenrate svg if an existing image name (svg or png) matches with the post 
 
 Adjust them for mobile viewing (gets long on small screen), so use linebreaks. 
 
+- **Long equations must fit within the line on a small screen** (about 360 px wide), so the reader never scrolls
+  sideways. Break them with `\begin{aligned} ... \end{aligned}` (one `&=` per line, or split the numerator/terms),
+  or shorten them with `\text{...}` names or auxiliary definitions. Check the rendered post at a phone width
+  (e.g. 375 px) before publishing. Applies to every post, not just new ones.
+- **Display style everywhere in math, unless told otherwise.** Inline expressions that contain a fraction, sum,
+  product, integral or limit start with `\displaystyle` (e.g. `$\displaystyle \bar{x} = \frac{15}{5}$`). Plain
+  symbols (`$x$`, `$n$`) and table headers stay as they are. In `$$` blocks, write sums with their limits as
+  `\sum_{i=1}^{n}` and fractions as `\frac`/`\dfrac`, never `a/b`.
+  **Inside `\frac{..}{..}` the numerator and denominator revert to text style**, so a sum, product, integral or
+  limit with limits there needs its own `\displaystyle`: `\frac{\displaystyle \sum_{i=1}^{n} x_i}{n}`. Otherwise
+  the limits shrink to the side of the symbol.
+
 Write fractions properly with `\frac{a}{b}` (or `\dfrac` in display math), never as `a / b` or `1/0` in text. Applies to figures too:
 draw a stacked fraction (numerator, bar, denominator), not a slash. Code (`1 / 0` in R) stays as code.
 

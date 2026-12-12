@@ -1,0 +1,142 @@
+---
+title: "Covariance: Why We Need It and How to Compute It"
+description: "What covariance tells us that variance cannot, the raw deviation formula, the computational shortcut, and one small worked example laid out in a table."
+date: "2026-12-12"
+categories: [Statistics, Tutorial]
+tags: [statistics, descriptive-statistics, math]
+author: "Stat Mania"
+image: ../img/covariance-necessity-and-computation.png
+---
+
+Variance describes one variable: how widely its values spread around the mean. But most interesting questions involve **two** variables at once. Do students who study more score higher? Does the price of a house rise with its size?
+
+Variance cannot answer these, because it looks at each variable alone. **Covariance** measures how two variables vary *together*.
+
+![Each point sits above or below the mean of $y$ and left or right of the mean of $x$. Points in the upper-right and lower-left corners push the covariance up; the others push it down.](../img/covariance-necessity-and-computation.svg){fig-alt="Scatter plot of five points with a vertical line at the mean of x and a horizontal line at the mean of y, dividing the plot into four quadrants; two shaded rectangles show the deviation products of the first and last points."}
+
+## Why we need it
+
+- **Direction of a relationship.** A positive covariance means that when one variable is above its mean, the other tends to be above its mean as well. A negative covariance means they move in opposite directions. Near zero means no *linear* tendency.
+- **A building block.** Correlation, the regression slope and the variance of a sum are all built from covariance:
+
+$$
+\begin{aligned}
+r &= \frac{\operatorname{Cov}(X,Y)}{s_X \, s_Y}, \\
+b &= \frac{\operatorname{Cov}(X,Y)}{s_X^2}
+\end{aligned}
+$$
+
+$$
+\operatorname{Var}(X+Y) = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2\operatorname{Cov}(X,Y)
+$$
+
+- **Many variables.** With several variables, the variances and covariances together form the *covariance matrix*, the starting point of principal components and portfolio risk.
+
+::: {.callout-note}
+The size of a covariance depends on the units of $x$ and $y$, so we cannot say whether it is "large". Only its **sign** is easy to read. Dividing by both standard deviations gives the correlation $r$, which always lies between $-1$ and $1$.
+:::
+
+## The raw (definition) formula
+
+For $n$ pairs $(x_i, y_i)$ with means $\bar{x}$ and $\bar{y}$, the sample covariance is
+
+$$
+s_{xy} = \frac{\displaystyle \sum_{i=1}^{n} (x_i - \bar{x})(y_i - \bar{y})}{n - 1}
+$$
+
+Each pair contributes the product of its two deviations from the means. If both are positive or both are negative, the product is positive. If they have opposite signs, it is negative. Covariance is the average of these products, with $n-1$ in place of $n$, just as in the sample variance. (For a whole population we divide by $n$ instead.)
+
+Setting $y = x$ turns the formula into the variance of $x$, so variance is a covariance of a variable with itself.
+
+## The computational shortcut
+
+The raw formula needs the means first, then one deviation for every value. Expanding the product removes that step, because $n\bar{x}\bar{y}$ equals $\displaystyle \frac{\left(\sum x_i\right)\left(\sum y_i\right)}{n}$:
+
+$$
+\begin{aligned}
+&\sum (x_i - \bar{x})(y_i - \bar{y}) \\
+&\quad = \sum x_i y_i - n\bar{x}\bar{y} \\
+&\quad = \sum x_i y_i - \frac{\left(\sum x_i\right)\left(\sum y_i\right)}{n}
+\end{aligned}
+$$
+
+so
+
+$$
+s_{xy} = \frac{\sum x_i y_i - \frac{\left(\sum x_i\right)\left(\sum y_i\right)}{n}}{n - 1}
+$$
+
+We only need four totals: $\displaystyle \sum x$, $\displaystyle \sum y$, $\displaystyle \sum xy$ and $n$. That is handy by hand or when data arrive one value at a time.
+
+::: {.callout-warning}
+On a computer, with large values that have small spread, the shortcut subtracts two huge, nearly equal numbers and can lose precision. Statistical software uses the deviation form.
+:::
+
+## A minimal example
+
+Five students: $x$ is hours studied and $y$ is the score on a quiz out of 10.
+
+::: {.table-responsive}
+| Student | $x$ | $y$ | $x-\bar{x}$ | $y-\bar{y}$ | $(x-\bar{x})(y-\bar{y})$ | $xy$ |
+|:--:|--:|--:|--:|--:|--:|--:|
+| 1 | 1 | 2 | −2 | −2 | 4 | 2 |
+| 2 | 2 | 3 | −1 | −1 | 1 | 6 |
+| 3 | 3 | 5 | 0 | 1 | 0 | 15 |
+| 4 | 4 | 4 | 1 | 0 | 0 | 16 |
+| 5 | 5 | 6 | 2 | 2 | 4 | 30 |
+| **Total** | **15** | **20** | 0 | 0 | **9** | **69** |
+:::
+
+The means are $\displaystyle \bar{x} = \frac{15}{5} = 3$ and $\displaystyle \bar{y} = \frac{20}{5} = 4$. The deviations in each column add to 0, which is a handy check.
+
+**Raw formula**, using the product column:
+
+$$
+s_{xy} = \frac{9}{5-1} = 2.25
+$$
+
+**Shortcut**, using only the totals:
+
+$$
+\begin{aligned}
+s_{xy} &= \frac{69 - \frac{15 \times 20}{5}}{5-1} \\
+&= \frac{69 - 60}{4} = 2.25
+\end{aligned}
+$$
+
+Both agree. The covariance is positive, so more study hours go with higher scores. Since $\displaystyle \sum (x-\bar{x})^2 = 10$ and $\displaystyle \sum (y-\bar{y})^2 = 10$, the correlation is $\displaystyle r = \frac{9}{\sqrt{10 \times 10}} = 0.9$, a strong positive relationship.
+
+## Checking in R
+
+::: {.panel-tabset group="language"}
+#### R
+
+```{r}
+x <- c(1, 2, 3, 4, 5)
+y <- c(2, 3, 5, 4, 6)
+n <- length(x)
+
+# raw formula
+sum((x - mean(x)) * (y - mean(y))) / (n - 1)
+
+# shortcut
+(sum(x * y) - sum(x) * sum(y) / n) / (n - 1)
+
+# built-in functions
+cov(x, y)
+cor(x, y)
+```
+:::
+
+Note that `cov()` divides by $n-1$. For the population version, multiply the result by $\displaystyle \frac{n-1}{n}$.
+
+## Summary
+
+- Covariance is the average product of the two deviations from the means. Its sign gives the direction of a linear relationship.
+- Its size depends on the units, so we turn to correlation to judge strength.
+- By hand, the shortcut $\displaystyle \frac{\sum xy - \frac{(\sum x)(\sum y)}{n}}{n-1}$ saves finding every deviation.
+
+## References
+
+- Wikipedia, [Covariance](https://en.wikipedia.org/wiki/Covariance), for the definition, the computational formula and the variance-of-a-sum identity.
+- R Documentation, [`cov`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html), which states that the sample covariance uses the denominator $n-1$.

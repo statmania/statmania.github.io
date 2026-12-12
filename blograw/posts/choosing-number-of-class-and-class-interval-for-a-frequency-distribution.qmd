@@ -1,0 +1,183 @@
+---
+title: "How Many Classes? Sturges' Rule and the Class Interval"
+description: "How to choose the number of classes and the class interval for a frequency distribution: Sturges' formula, what to do with fractions, a full worked example and a check in R."
+date: "2026-12-12"
+categories: [Statistics, Tutorial]
+tags: [statistics, descriptive-statistics, visualization]
+author: "Abdullah Al Mahmud"
+image: ../img/choosing-number-of-class-and-class-interval-for-a-frequency-distribution.png
+---
+
+When we group raw data into a frequency distribution or a histogram, the first decision is **how many classes** to use. A common rule of thumb is to use between 5 and 25 classes. Where in that range should we land?
+
+![Sturges' rule picks the number of classes $k$ from the number of observations $n$, and the class interval $h$ then follows from the range.](../img/choosing-number-of-class-and-class-interval-for-a-frequency-distribution.svg){fig-alt="A histogram with eight bars of equal width. A bracket over one bar is labelled h, the class interval, and the formula k equals 1 plus 3.322 times log base 10 of n is written beside it."}
+
+## Too few or too many classes
+
+- **Too few classes:** the bars are wide, so the data are squeezed into a block or two. The spread, any skew and any second peak are hidden, and we learn almost nothing about dispersion.
+- **Too many classes:** the bars are so narrow that many hold one or two values, or none. Almost every value sits in a class of its own, the shape is ragged, and the pattern is hard to see through the noise.
+
+Here are test scores of 100 students, drawn three ways.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```{r}
+set.seed(7)
+scores <- c(42, 97, pmin(pmax(round(rnorm(98, mean = 70, sd = 10)), 43), 96))
+
+length(scores)
+range(scores)
+```
+
+:::
+
+::: {.panel-tabset}
+#### Chart
+
+```{r}
+#| label: bins-compare
+#| echo: false
+#| message: false
+#| fig-width: 9
+#| fig-height: 3
+#| fig-alt: "Three histograms of the same 100 test scores: with 3 classes the shape is lost, with 8 classes it looks like a smooth bell, and with 40 classes it is ragged with many gaps."
+library(ggplot2)
+library(patchwork)
+
+hist_k <- function(k, title) {
+  ggplot(data.frame(scores), aes(scores)) +
+    geom_histogram(bins = k, fill = "steelblue", colour = "white") +
+    labs(title = title, x = "Score", y = "Frequency")
+}
+
+hist_k(3, "Too few: 3 classes") |
+  hist_k(8, "Sturges: 8 classes") |
+  hist_k(40, "Too many: 40 classes")
+```
+
+#### R
+
+```{r}
+#| ref.label: bins-compare
+#| echo: true
+#| eval: false
+```
+:::
+
+Eight classes show a clear, single-peaked shape. Sturges' rule is one way to reach a sensible number without trial and error.
+
+## Sturges' formula
+
+For $n$ observations, the number of classes $k$ is
+
+$$
+k = 1 + 3.322 \log_{10}(n)
+$$
+
+where $3.322$ is approximately $\displaystyle \frac{1}{\log_{10}(2)}$, so the formula is the same as $k = 1 + \log_2(n)$. The rule goes back to Sturges (1926).
+
+::: {.callout-note}
+Sturges' rule is a quick guide, not an optimal choice. It tends to give too few classes for large samples, and it assumes data that are roughly bell-shaped. For big or skewed data sets, other rules (Scott, Freedman–Diaconis) usually work better.
+:::
+
+## Step 1: A fractional number of classes
+
+The formula nearly always gives a decimal, such as $5.78$ or $6.21$, and we cannot have part of a class, so we must round.
+
+- **The rule:** round to the **nearest whole number**. If the decimal is exactly $.5$, round up.
+- **Example:** $k = 5.78$ becomes **6** classes, and $k = 6.21$ also becomes **6** classes.
+
+Some sources always round up, and R's default does the same. The two choices differ by at most one class, so either is fine as long as we say which we used.
+
+## Step 2: A fractional class interval
+
+With $k$ fixed, the class interval (width) $h$ is
+
+$$
+h = \frac{\text{Range}}{k}, \qquad \text{Range} = \text{Maximum} - \text{Minimum}
+$$
+
+This division usually leaves a fraction too, such as $7.4$ or $12.33$.
+
+- **The rule:** always round the interval **up** to a convenient number: a whole number, or a decimal like $0.5$ or $2.5$ for precise measurements.
+- **Why up?** Rounding down makes the classes cover less than the range, so the largest values fall into no class.
+- **Convenient** means easy to read: $2$, $3$, $5$, $10$, $20$ or numbers ending in $0$ or $5$.
+
+## A full example
+
+We have $n = 100$ scores, with a minimum of $42$ and a maximum of $97$, so the range is $97 - 42 = 55$.
+
+**1. The number of classes.**
+
+$$
+\begin{aligned}
+k &= 1 + 3.322 \log_{10}(100) \\
+  &= 1 + 3.322 \times 2 = 7.644
+\end{aligned}
+$$
+
+Rounding to the nearest whole number gives **$k = 8$** classes.
+
+**2. The class interval.**
+
+$$
+h = \frac{55}{8} = 6.875
+$$
+
+Rounding up to a convenient whole number gives **$h = 7$**.
+
+**3. A check.** The classes cover $8 \times 7 = 56$ units, which is at least the range of $55$, so every score fits.
+
+**4. The classes.** We start the first class at the minimum value.
+
+| Class | Scores | Frequency |
+|:--:|:--:|--:|
+| 1 | 42 – 48 | 1 |
+| 2 | 49 – 55 | 4 |
+| 3 | 56 – 62 | 15 |
+| 4 | 63 – 69 | 23 |
+| 5 | 70 – 76 | 27 |
+| 6 | 77 – 83 | 20 |
+| 7 | 84 – 90 | 4 |
+| 8 | 91 – 97 | 6 |
+
+The last class ends exactly at the maximum, $97$. The frequencies add up to $100$.
+
+## Checking in R
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```{r}
+n <- length(scores)
+k <- 1 + 3.322 * log10(n)
+k
+
+h <- diff(range(scores)) / round(k)
+h
+
+# R's own version rounds k up
+nclass.Sturges(scores)
+
+# frequencies for classes of width 7, starting at the minimum
+table(cut(scores, breaks = 41.5 + 7 * (0:8)))
+```
+
+:::
+
+The class boundaries $41.5, 48.5, \dots, 97.5$ sit half a unit outside the whole-number limits, so no score falls on a boundary.
+
+## Summary of the rules
+
+1. **Classes** ($k$): compute $1 + 3.322 \log_{10}(n)$ and round to the nearest whole number.
+2. **Interval** ($h$): divide the range by $k$ and round **up** to a convenient number.
+3. **Coverage:** check that $k \times h \ge \text{Range}$.
+
+## References
+
+- Sturges, H. A. (1926). The choice of a class interval. *Journal of the American Statistical Association*, 21(153), 65–66. [doi:10.1080/01621459.1926.10502161](https://doi.org/10.1080/01621459.1926.10502161).
+- Wikipedia, [Sturges's rule](https://en.wikipedia.org/wiki/Sturges%27s_rule), for the formula $1+\log_2(n)$, the rounding up and the limitations.
+- R Documentation, [`nclass.Sturges`](https://stat.ethz.ch/R-manual/R-devel/library/grDevices/html/nclass.html), for the function and the original citation.

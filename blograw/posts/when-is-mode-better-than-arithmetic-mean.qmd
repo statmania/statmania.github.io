@@ -1,0 +1,131 @@
+---
+title: "When Is the Mode Better Than the Arithmetic Mean?"
+description: "Five situations where the mode describes data better than the mean (categories, most typical value, outliers, two peaks, a target value), with small examples checked in R."
+date: "2026-12-12"
+categories: [Statistics, Tutorial]
+tags: [statistics, descriptive-statistics, r]
+author: "Abdullah Al Mahmud"
+image: ../img/when-is-mode-better-than-arithmetic-mean.png
+---
+
+The **mode** is the value that occurs most often in a data set. The arithmetic mean is the usual measure of central tendency, but there are situations where the mode is more useful, and a few where only the mode makes sense.
+
+![When a data set has two peaks, the mean can fall in the gap between them, where nobody is. The modes sit at the peaks.](../img/when-is-mode-better-than-arithmetic-mean.svg){fig-alt="A histogram of ten test scores with two peaks at 45 and 90. A dashed line marks the mean, 67.5, in the empty gap between the peaks."}
+
+R has no built-in function for the statistical mode (its `mode()` reports the storage type of an object), so we define one and use it in the examples below.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```{r}
+get_mode <- function(x) {
+  u <- unique(x)
+  u[which.max(tabulate(match(x, u)))]
+}
+```
+
+:::
+
+## 1. The data are categories
+
+A mean cannot be computed for non-numeric data. For categories, the mode is the measure of central tendency that works.
+
+**Example:** a shoe shop records the colour of each pair sold: *Black, White, Black, Red, Black*. There is no mean colour, but the **mode is Black**.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```{r}
+colours <- c("Black", "White", "Black", "Red", "Black")
+get_mode(colours)
+```
+
+:::
+
+## 2. We need the most typical or most frequent value
+
+Sometimes the most common value matters more than the arithmetic average.
+
+**Example:** a clothing maker wants to know which T-shirt size to produce the most. The sizes sold are *S, M, M, L, XL, M, M, L*. If we code the sizes 1, 2, 3, 4, the mean is a size between Medium and Large, which does not exist. The **mode is Medium**, which tells the factory what to prioritise.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```{r}
+sizes <- c("S", "M", "M", "L", "XL", "M", "M", "L")
+get_mode(sizes)
+```
+
+:::
+
+## 3. Extreme outliers pull the mean away
+
+One huge value drags the mean towards it, while the mode stays at the most frequent value.
+
+**Example:** home prices in a neighbourhood, in thousands of dollars: *200, 210, 200, 220, 200, 5000*.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```{r}
+price <- c(200, 210, 200, 220, 200, 5000)
+
+mean(price)
+median(price)
+get_mode(price)
+```
+
+:::
+
+The mean is about \$1 million, far above what almost any home here costs. The mode (\$200k) reflects the typical home. The median (\$205k) does just as well, and it is usually the first choice for skewed data. The mode is a useful partner when many values repeat.
+
+## 4. The distribution has two or more peaks
+
+If the data form two clusters, the mean often lands in the valley between them, at a value almost nobody has. This is the situation in the figure at the top.
+
+**Example:** a test where beginners score around 40 to 50 and advanced students around 85 to 95.
+
+::: {.panel-tabset group="language"}
+
+#### R
+
+```{r}
+scores <- c(40, 45, 45, 45, 50, 85, 90, 90, 90, 95)
+
+mean(scores)
+table(scores)
+```
+
+:::
+
+The mean is 67.5, but no student scored anywhere near it. Reporting the **two modes, 45 and 90**, describes the class far better.
+
+## 5. We want to know the most common value
+
+**Example:** a factory makes bolts with a target diameter of 10 mm. If the most frequent measured diameter is exactly 10.00 mm, the **mode** shows that the machine most often hits the target. A few slightly oversized bolts can move the mean a little away from 10 mm without telling us anything about that typical result.
+
+## When the mode is not the right choice
+
+- **Continuous data:** in raw measurements, such as heights, no two values repeat, so the mode is not usable. We would first group the values into classes, and the mode then depends on the class width.
+- **No single answer:** a data set can have several modes (as in case 4), and in a data set with all different values, every value is a mode.
+- **Small samples:** the mode is only stable in larger samples. Be careful with a handful of values, as in our examples.
+- **Numerical, roughly symmetric data:** here the mean uses every value and is usually the better summary (for instance, a grade point average).
+
+## Summary
+
+| Situation | Better summary |
+|---|---|
+| Categories (colour, brand, party) | Mode |
+| Most common or "typical" value needed | Mode |
+| A few extreme values in the data | Median, or the mode if values repeat |
+| Two or more clusters | The modes, one per peak |
+| Numerical, symmetric, all values matter | Mean |
+
+## References
+
+- Wikipedia, [Mode (statistics)](https://en.wikipedia.org/wiki/Mode_(statistics)), for the definition, the use with nominal data, multiple modes, the problem with continuous data and the effect of outliers.
+- R Documentation, [`mode`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/mode.html), which describes `mode()` as the storage mode of an object.

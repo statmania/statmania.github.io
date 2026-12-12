@@ -44,7 +44,7 @@ http://127.0.0.1:54321/auth/v1/callback
 Open the [Google Auth Platform console](https://console.cloud.google.com/auth/clients) and create or select a project.
 
 1. Under **Branding**, set the app name and support email.
-2. Under **Audience**, choose who can sign in. While the app is in testing, add your own address as a test user.
+2. Under **Audience**, choose who can sign in. While the app is in testing, we add our own address as a test user.
 3. Under **Data Access**, make sure these three scopes are present (`openid` may need to be added by hand):
 
     ```default
@@ -58,11 +58,11 @@ Open the [Google Auth Platform console](https://console.cloud.google.com/auth/cl
 6. Under **Authorized redirect URIs**, paste the callback URL from Step 1.
 7. Click **Create** and copy the **Client ID** and **Client Secret**.
 
-::: {.callout-warning}
-The client secret is a password. Paste it into Supabase only, and never put it in front-end code or in a public repository.
-:::
+Asking for more than the three basic scopes may require verification by Google, which can take a long time, so we keep to those three.
 
-Asking for more than the three basic scopes may require verification by Google, which can take a long time.
+::: {.callout-warning}
+The client secret is a password. We paste it into Supabase only, and never put it in front-end code or in a public repository.
+:::
 
 ## Step 3: Enable Google in Supabase
 
@@ -122,6 +122,8 @@ async function signOut() {
 
 Clicking the button takes the user to Google and, after approval, back to `/dashboard` with a session.
 
+To test it, we run the app, click the button, sign in, and check that a new row appears in **Authentication**, then **Users**, in the Supabase dashboard.
+
 ### Server-side rendered apps
 
 The code above suits an app that runs in the browser. With Next.js, SvelteKit and other server-side rendering, use `createBrowserClient` from `@supabase/ssr` instead, point `redirectTo` to a callback route, and call `exchangeCodeForSession(code)` in that route. With the plain client, the server never sees the session. The [Supabase guide](https://supabase.com/docs/guides/auth/social-sign-in/auth-google) has the callback code for several frameworks.
@@ -132,12 +134,14 @@ Supabase adds the user to the `auth.users` table and issues a token (JWT) for th
 
 ## Quick checks when it fails
 
+::: {.table-responsive}
 | Symptom | What to check |
 |---|---|
 | `redirect_uri_mismatch` from Google | The callback URL in Google Cloud must match the one in Supabase exactly |
 | Lands on the wrong page after login | `redirectTo` is missing from **Redirect URLs** |
 | Only some accounts can sign in | The app is still in testing under **Audience** |
 | Consent screen shows `<project-id>.supabase.co` | Expected, unless we set up a custom domain |
+:::
 
 ## References
 
