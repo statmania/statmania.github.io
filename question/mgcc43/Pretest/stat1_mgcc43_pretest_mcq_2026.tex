@@ -1,0 +1,767 @@
+\documentclass[10pt]{exam}
+%\documentclass[11pt,a4paper]{exam}
+\usepackage{amsmath,amsthm,amsfonts,amssymb,dsfont}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{ifthen}
+\usepackage{array}
+\usepackage{geometry}
+\geometry{
+legalpaper, total={177.8mm, 290mm},left=10mm, right=10mm,
+top=7mm, bottom=10mm,
+}
+\usepackage{enumerate}% http://ctan.org/pkg/enumerate
+\usepackage{multicol}
+\usepackage{hhline}
+\usepackage[table]{xcolor}
+
+
+% Accumulate the answers. Unmodified from Phil Hirschorn's answer
+% https://tex.stackexchange.com/questions/15350/showing-solutions-of-the-questions-separately/15353
+\newbox\allanswers
+\setbox\allanswers=\vbox{}
+
+\newenvironment{answer}
+{%
+    \global\setbox\allanswers=\vbox\bgroup
+    \unvbox\allanswers
+}%
+{%
+    \bigbreak
+    \egroup
+}
+
+\newcommand{\showallanswers}{\par\unvbox\allanswers}
+% End Phil's answer
+
+
+% Is there a better way?
+\newcommand*{\getanswer}[5]{%
+    \ifthenelse{\equal{#5}{a}}
+    {\begin{answer}\thequestion. (a)~#1\end{answer}}
+    {\ifthenelse{\equal{#5}{b}}
+        {\begin{answer}\thequestion. (b)~#2\end{answer}}
+        {\ifthenelse{\equal{#5}{c}}
+            {\begin{answer}\thequestion. (c)~#3\end{answer}}
+            {\ifthenelse{\equal{#5}{d}}
+                {\begin{answer}\thequestion. (d)~#4\end{answer}}
+                {\begin{answer}\textbf{\thequestion. (#5)~Invalid answer choice.}\end{answer}}}}}
+}
+
+\setlength\parindent{0pt}
+%usage \choice{ }{ }{ }{ }
+%(A)(B)(C)(D)
+\newcommand{\fourch}[5]{
+    \par\nobreak
+    \begin{tabular}{*{4}{@{}p{0.24\linewidth}}}
+        (a)~#1 & (b)~#2 & (c)~#3 & (d)~#4
+    \end{tabular}
+    \getanswer{#1}{#2}{#3}{#4}{#5}
+}
+
+%(A)(B)
+%(C)(D)
+\newcommand{\twoch}[5]{
+    \par\nobreak
+    \begin{tabular}{*{2}{@{}p{0.48\linewidth}}}
+        (a)~#1 & (b)~#2
+    \end{tabular}
+    \par\nobreak
+    \begin{tabular}{*{2}{@{}p{0.48\linewidth}}}
+        (c)~#3 & (d)~#4
+    \end{tabular}
+    \getanswer{#1}{#2}{#3}{#4}{#5}
+}
+
+%(A)
+%(B)
+%(C)
+%(D)
+\newcommand{\onech}[5]{
+    \par\nobreak
+    (a)~#1 \par\nobreak (b)~#2 \par\nobreak (c)~#3 \par\nobreak (d)~#4
+    \getanswer{#1}{#2}{#3}{#4}{#5}
+}
+
+\newlength\widthcha
+\newlength\widthchb
+\newlength\widthchc
+\newlength\widthchd
+\newlength\widthch
+\newlength\tabmaxwidth
+
+\setlength\tabmaxwidth{0.96\textwidth}
+\newlength\fourthtabwidth
+\setlength\fourthtabwidth{0.25\textwidth}
+\newlength\halftabwidth
+\setlength\halftabwidth{0.5\textwidth}
+
+\newcommand{\choice}[5]{%
+\setlength\fourthtabwidth{0.23\linewidth}\setlength\halftabwidth{0.47\linewidth}%
+\settowidth\widthcha{AM.#1}\setlength{\widthch}{\widthcha}%
+\settowidth\widthchb{BM.#2}%
+\ifdim\widthch<\widthchb\relax\setlength{\widthch}{\widthchb}\fi%
+    \settowidth\widthchb{CM.#3}%
+\ifdim\widthch<\widthchb\relax\setlength{\widthch}{\widthchb}\fi%
+    \settowidth\widthchb{DM.#4}%
+\ifdim\widthch<\widthchb\relax\setlength{\widthch}{\widthchb}\fi%
+
+% These if statements were bypassing the \onech option.
+% \ifdim\widthch<\fourthtabwidth
+%     \fourch{#1}{#2}{#3}{#4}{#5}
+% \else\ifdim\widthch<\halftabwidth
+% \ifdim\widthch>\fourthtabwidth
+%     \twoch{#1}{#2}{#3}{#4}{#5}
+% \else
+%      \onech{#1}{#2}{#3}{#4}{#5}
+%  \fi\fi\fi}
+
+% Allows for the \onech option.
+\ifdim\widthch>\halftabwidth
+    \onech{#1}{#2}{#3}{#4}{#5}
+\else\ifdim\widthch<\halftabwidth
+\ifdim\widthch>\fourthtabwidth
+    \twoch{#1}{#2}{#3}{#4}{#5}
+\else
+    \fourch{#1}{#2}{#3}{#4}{#5}
+\fi\fi\fi}
+
+% Start a new page unless at least #1 of space is left on this one
+\newcommand{\keeptogether}[1]{\par
+\ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax \vfil\break\fi}
+
+% Header and instructions
+\newcommand{\examheader}[1]{%
+% ---------- Header ----------
+\noindent
+\begin{minipage}[t]{0.34\textwidth}
+\vspace{0pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|l|p{12mm}|}
+\hline
+Q/Setter & \\ \hline
+H/Dept /Moderator & \\ \hline
+\end{tabular}
+\end{minipage}%
+\begin{minipage}[t]{0.37\textwidth}
+\vspace{0pt}
+\raggedright
+Mymensingh Girls' Cadet College\par
+Pre-Test Exam-2026\par
+Subject-Statistics First Paper\par
+Class- XII\par
+\end{minipage}%
+\begin{minipage}[t]{0.29\textwidth}
+\vspace{0pt}
+\raggedleft
+\setlength{\fboxsep}{4pt}
+\renewcommand{\arraystretch}{1.2}
+\fbox{\begin{tabular}{@{}l@{\hspace{6pt}}r@{}}
+Set Code &
+\begin{tabular}{|>{\centering\arraybackslash}p{15.5mm}|}
+\hline #1 \\ \hline
+\end{tabular} \\[10pt]
+Subject Code &
+\begin{tabular}{|c|c|c|}
+\hline 1 & 2 & 9 \\ \hline
+\end{tabular}
+\end{tabular}}\par
+\end{minipage}
+
+\smallskip
+\noindent\textbf{Time 25 minutes}\hfill\textbf{Marks 25}\par\smallskip
+
+\hrule
+\setstretch{0.8}
+\begin{center}
+[N.B. -- Answer all the questions. Each question carries ONE mark. Block fully, with a black ball-point pen, the circle of the letter that stands for the correct/best answer in the ``Answer sheet'' for the Multiple Choice Questions Examination.]\\
+
+  
+  \textbf{Candidates are asked not to leave any mark or spot on the question paper.}
+\end{center}
+}
+
+% Two-column layout
+\setlength\columnsep{7mm}
+\setlength\columnseprule{0.4pt}
+\setlength\multicolsep{3pt}
+
+\begin{document}
+
+% ============================== SET Ka ==============================
+\begingroup
+\setcounter{question}{0}
+\examheader{Ka}
+\begin{multicols}{2}
+\raggedcolumns
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+
+\question \textbf{The mean height of 50 cadets, selected from the 600 cadets of a college, is 158 cm. The value 158 cm is a --}
+\choice{Parameter}{Statistic}{Variable}{Population}{b}
+
+\question \textbf{Which one of the following populations is infinite?}
+\choice{Library books}{Districts of a country}{Points on a line}{Cadets of a college}{c}
+
+\question \textbf{A teacher recorded the blood group and weight of the cadets of a class. Here --}
+\par\nobreak
+i. weight is a continuous variable \\
+ii. both variables are quantitative \\
+iii. blood group is a qualitative variable
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{Which one is measured on a ratio scale?}
+\choice{Celsius temperature}{Merit position}{Weight of a parcel}{Calendar year}{c}
+
+\question \textbf{If $x_1=2, x_2=3, x_3=5, x_4=7$ and $y_1=4, y_2=1, y_3=6, y_4=2$; $\sum_{i=2}^4 x_iy_i=?$}
+\choice{55}{47}{41}{33}{b}
+
+\question \textbf{Find the value of $\sum_{i=1}^{8} f_i(x_i-5)^2$ where $\sum_{i=1}^{8} f_ix_i^2=520$, $\sum_{i=1}^{8} f_ix_i=60$, $\sum_{i=1}^{8} f_i=10$}
+\choice{170}{220}{370}{1370}{a}
+
+\question \textbf{Which graphical presentation retains the original values of the data?}
+\choice{Histogram}{Pie chart}{Stem and leaf plot}{Ogive}{c}
+
+\question \textbf{Which are the advantages of secondary data?}
+\par\nobreak
+i. Less costly \\
+ii. Collected specifically for the current study \\
+iii. Less time-consuming
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\end{questions}
+
+% Situation Set Starts (one unbreakable box)
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Answer the next THREE questions based on the following information}
+
+The daily incomes (in hundred taka) of 80 workers are summarised in this frequency distribution.
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+Income & 20-30 & 30-40 & 40-50 & 50-60 \\ \hline
+No. of Workers & 14 & 22 & 30 & 14
+\end{tabular}
+\end{center}
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{8}
+
+\question \textbf{How many workers earn between 30 and 50 hundred taka?}
+\choice{36}{44}{52}{66}{c}
+
+\question \textbf{How many workers earn less than 40 hundred taka?}
+\choice{22}{36}{44}{66}{b}
+
+\question \textbf{What percent of workers earn at least 40 hundred taka?}
+\choice{55\%}{45\%}{37.5\%}{65\%}{a}
+\end{questions}
+\end{minipage}\par
+% Situation Set Ends
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{11}
+
+\question \textbf{The arithmetic mean and geometric mean of two positive numbers are 10 and 8, respectively. What is their harmonic mean?}
+\choice{8.9}{9.0}{6.4}{12.5}{c}
+
+\question \textbf{The mean and median of a moderately skewed distribution are 52 and 50. What is the value of the mode?}
+\choice{46}{48}{51}{54}{a}
+
+\question \textbf{Which one is not equal to the median?}
+\choice{2nd Quartile}{5th Decile}{50th Percentile}{25th Percentile}{d}
+
+\question \textbf{Two classes have 40 and 60 students, and their combined arithmetic mean (AM) of marks is 68. If the AM of the first class is 62, what is the AM of the other class?}
+\choice{70}{74}{72}{65}{c}
+
+\question \textbf{Two sets of data are X = 3, 5, 7 and Y = 6, 10, 14; which has the higher variance?}
+\choice{X}{Y}{V(X) = V(Y)}{Cannot be determined}{b}
+
+\question \textbf{If $Q_1 = 18$ and $Q_3 = 42$, the quartile deviation is:}
+\choice{30}{24}{6}{12}{d}
+
+\question \textbf{The range of two unequal numbers is 14. What is their mean deviation?}
+\choice{7}{14}{3.5}{28}{a}
+
+\question \textbf{Which of the following depend on change of origin?}
+\par\nobreak
+i. Mean \\
+ii. Standard deviation \\
+iii. Median
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{Which one can never be negative?}
+\choice{$\mu_3$}{$\mu_1'$}{$\mu_2$}{$\gamma_1$}{c}
+
+\question \textbf{The first raw moment about 6 is $-2$. What is the value of the arithmetic mean?}
+\choice{8}{$-4$}{$-8$}{4}{d}
+
+\question \textbf{What is the formula of the upper outer fence for a box and whisker plot?}
+\choice{$Q_1-3 \times IQR$}{$Q_3+1.5 \times IQR$}{$Q_3+3 \times IQR$}{$Q_1+3 \times IQR$}{c}
+
+\question \textbf{If the correlation coefficient between X and Y is 0.7, the correlation coefficient between $-2X$ and $5Y$ is:}
+\choice{0.7}{$-0.7$}{$-7.0$}{Cannot be determined}{b}
+
+\question \textbf{If the regression coefficients are $-0.8$ and $-0.45$, the correlation coefficient is:}
+\choice{$-0.60$}{0.60}{0.36}{$-1.25$}{a}
+
+\question \textbf{Two judges ranked ten contestants. Which one measures the agreement between the two judges?}
+\choice{Product moment correlation}{Regression coefficient}{Coefficient of variation}{Rank correlation}{d}
+
+\end{questions}
+\end{multicols}
+
+\begin{center}
+``All models are wrong, but some are useful.''\\
+-- George E. P. Box
+
+\smallskip
+--AAM--
+\end{center}
+\par\endgroup
+
+\clearpage
+% ============================== SET Kha ==============================
+\begingroup
+\setcounter{question}{0}
+\examheader{Kha}
+\begin{multicols}{2}
+\raggedcolumns
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+
+\question \textbf{What is the formula of the upper outer fence for a box and whisker plot?}
+\choice{$Q_1-3 \times IQR$}{$Q_3+1.5 \times IQR$}{$Q_3+3 \times IQR$}{$Q_1+3 \times IQR$}{c}
+
+\question \textbf{The range of two unequal numbers is 14. What is their mean deviation?}
+\choice{7}{14}{3.5}{28}{a}
+
+\question \textbf{The arithmetic mean and geometric mean of two positive numbers are 10 and 8, respectively. What is their harmonic mean?}
+\choice{8.9}{9.0}{6.4}{12.5}{c}
+
+\question \textbf{Which one can never be negative?}
+\choice{$\mu_3$}{$\mu_1'$}{$\mu_2$}{$\gamma_1$}{c}
+
+\question \textbf{Which one is measured on a ratio scale?}
+\choice{Celsius temperature}{Merit position}{Weight of a parcel}{Calendar year}{c}
+
+\question \textbf{Which of the following depend on change of origin?}
+\par\nobreak
+i. Mean \\
+ii. Standard deviation \\
+iii. Median
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{If the correlation coefficient between X and Y is 0.7, the correlation coefficient between $-2X$ and $5Y$ is:}
+\choice{0.7}{$-0.7$}{$-7.0$}{Cannot be determined}{b}
+
+\question \textbf{Which one of the following populations is infinite?}
+\choice{Library books}{Districts of a country}{Points on a line}{Cadets of a college}{c}
+
+\question \textbf{If $Q_1 = 18$ and $Q_3 = 42$, the quartile deviation is:}
+\choice{30}{24}{6}{12}{d}
+
+\question \textbf{If the regression coefficients are $-0.8$ and $-0.45$, the correlation coefficient is:}
+\choice{$-0.60$}{0.60}{0.36}{$-1.25$}{a}
+
+\question \textbf{Two sets of data are X = 3, 5, 7 and Y = 6, 10, 14; which has the higher variance?}
+\choice{X}{Y}{V(X) = V(Y)}{Cannot be determined}{b}
+
+\question \textbf{Which one is not equal to the median?}
+\choice{2nd Quartile}{5th Decile}{50th Percentile}{25th Percentile}{d}
+
+\question \textbf{Which graphical presentation retains the original values of the data?}
+\choice{Histogram}{Pie chart}{Stem and leaf plot}{Ogive}{c}
+
+\question \textbf{Two classes have 40 and 60 students, and their combined arithmetic mean (AM) of marks is 68. If the AM of the first class is 62, what is the AM of the other class?}
+\choice{70}{74}{72}{65}{c}
+
+\end{questions}
+
+% Situation Set Starts (one unbreakable box)
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Answer the next THREE questions based on the following information}
+
+The daily incomes (in hundred taka) of 80 workers are summarised in this frequency distribution.
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+Income & 20-30 & 30-40 & 40-50 & 50-60 \\ \hline
+No. of Workers & 14 & 22 & 30 & 14
+\end{tabular}
+\end{center}
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{14}
+
+\question \textbf{How many workers earn between 30 and 50 hundred taka?}
+\choice{36}{44}{52}{66}{c}
+
+\question \textbf{How many workers earn less than 40 hundred taka?}
+\choice{22}{36}{44}{66}{b}
+
+\question \textbf{What percent of workers earn at least 40 hundred taka?}
+\choice{55\%}{45\%}{37.5\%}{65\%}{a}
+\end{questions}
+\end{minipage}\par
+% Situation Set Ends
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{17}
+
+\question \textbf{The mean and median of a moderately skewed distribution are 52 and 50. What is the value of the mode?}
+\choice{46}{48}{51}{54}{a}
+
+\question \textbf{A teacher recorded the blood group and weight of the cadets of a class. Here --}
+\par\nobreak
+i. weight is a continuous variable \\
+ii. both variables are quantitative \\
+iii. blood group is a qualitative variable
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{Find the value of $\sum_{i=1}^{8} f_i(x_i-5)^2$ where $\sum_{i=1}^{8} f_ix_i^2=520$, $\sum_{i=1}^{8} f_ix_i=60$, $\sum_{i=1}^{8} f_i=10$}
+\choice{170}{220}{370}{1370}{a}
+
+\question \textbf{Which are the advantages of secondary data?}
+\par\nobreak
+i. Less costly \\
+ii. Collected specifically for the current study \\
+iii. Less time-consuming
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{The mean height of 50 cadets, selected from the 600 cadets of a college, is 158 cm. The value 158 cm is a --}
+\choice{Parameter}{Statistic}{Variable}{Population}{b}
+
+\question \textbf{If $x_1=2, x_2=3, x_3=5, x_4=7$ and $y_1=4, y_2=1, y_3=6, y_4=2$; $\sum_{i=2}^4 x_iy_i=?$}
+\choice{55}{47}{41}{33}{b}
+
+\question \textbf{Two judges ranked ten contestants. Which one measures the agreement between the two judges?}
+\choice{Product moment correlation}{Regression coefficient}{Coefficient of variation}{Rank correlation}{d}
+
+\question \textbf{The first raw moment about 6 is $-2$. What is the value of the arithmetic mean?}
+\choice{8}{$-4$}{$-8$}{4}{d}
+
+\end{questions}
+\end{multicols}
+
+\begin{center}
+``All models are wrong, but some are useful.''\\
+-- George E. P. Box
+
+\smallskip
+--AAM--
+\end{center}
+\par\endgroup
+
+\clearpage
+% ============================== SET Ga ==============================
+\begingroup
+\setcounter{question}{0}
+\examheader{Ga}
+\begin{multicols}{2}
+\raggedcolumns
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+
+\question \textbf{Which are the advantages of secondary data?}
+\par\nobreak
+i. Less costly \\
+ii. Collected specifically for the current study \\
+iii. Less time-consuming
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{If the regression coefficients are $-0.8$ and $-0.45$, the correlation coefficient is:}
+\choice{$-0.60$}{0.60}{0.36}{$-1.25$}{a}
+
+\question \textbf{Which one of the following populations is infinite?}
+\choice{Library books}{Districts of a country}{Points on a line}{Cadets of a college}{c}
+
+\question \textbf{Which one can never be negative?}
+\choice{$\mu_3$}{$\mu_1'$}{$\mu_2$}{$\gamma_1$}{c}
+
+\question \textbf{The mean height of 50 cadets, selected from the 600 cadets of a college, is 158 cm. The value 158 cm is a --}
+\choice{Parameter}{Statistic}{Variable}{Population}{b}
+
+\question \textbf{Which of the following depend on change of origin?}
+\par\nobreak
+i. Mean \\
+ii. Standard deviation \\
+iii. Median
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{What is the formula of the upper outer fence for a box and whisker plot?}
+\choice{$Q_1-3 \times IQR$}{$Q_3+1.5 \times IQR$}{$Q_3+3 \times IQR$}{$Q_1+3 \times IQR$}{c}
+
+\question \textbf{Which one is not equal to the median?}
+\choice{2nd Quartile}{5th Decile}{50th Percentile}{25th Percentile}{d}
+
+\question \textbf{If $x_1=2, x_2=3, x_3=5, x_4=7$ and $y_1=4, y_2=1, y_3=6, y_4=2$; $\sum_{i=2}^4 x_iy_i=?$}
+\choice{55}{47}{41}{33}{b}
+
+\end{questions}
+
+% Situation Set Starts (one unbreakable box)
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Answer the next THREE questions based on the following information}
+
+The daily incomes (in hundred taka) of 80 workers are summarised in this frequency distribution.
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+Income & 20-30 & 30-40 & 40-50 & 50-60 \\ \hline
+No. of Workers & 14 & 22 & 30 & 14
+\end{tabular}
+\end{center}
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{9}
+
+\question \textbf{How many workers earn between 30 and 50 hundred taka?}
+\choice{36}{44}{52}{66}{c}
+
+\question \textbf{How many workers earn less than 40 hundred taka?}
+\choice{22}{36}{44}{66}{b}
+
+\question \textbf{What percent of workers earn at least 40 hundred taka?}
+\choice{55\%}{45\%}{37.5\%}{65\%}{a}
+\end{questions}
+\end{minipage}\par
+% Situation Set Ends
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{12}
+
+\question \textbf{Two classes have 40 and 60 students, and their combined arithmetic mean (AM) of marks is 68. If the AM of the first class is 62, what is the AM of the other class?}
+\choice{70}{74}{72}{65}{c}
+
+\question \textbf{The arithmetic mean and geometric mean of two positive numbers are 10 and 8, respectively. What is their harmonic mean?}
+\choice{8.9}{9.0}{6.4}{12.5}{c}
+
+\question \textbf{Which graphical presentation retains the original values of the data?}
+\choice{Histogram}{Pie chart}{Stem and leaf plot}{Ogive}{c}
+
+\question \textbf{If $Q_1 = 18$ and $Q_3 = 42$, the quartile deviation is:}
+\choice{30}{24}{6}{12}{d}
+
+\question \textbf{A teacher recorded the blood group and weight of the cadets of a class. Here --}
+\par\nobreak
+i. weight is a continuous variable \\
+ii. both variables are quantitative \\
+iii. blood group is a qualitative variable
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{Which one is measured on a ratio scale?}
+\choice{Celsius temperature}{Merit position}{Weight of a parcel}{Calendar year}{c}
+
+\question \textbf{Two sets of data are X = 3, 5, 7 and Y = 6, 10, 14; which has the higher variance?}
+\choice{X}{Y}{V(X) = V(Y)}{Cannot be determined}{b}
+
+\question \textbf{Find the value of $\sum_{i=1}^{8} f_i(x_i-5)^2$ where $\sum_{i=1}^{8} f_ix_i^2=520$, $\sum_{i=1}^{8} f_ix_i=60$, $\sum_{i=1}^{8} f_i=10$}
+\choice{170}{220}{370}{1370}{a}
+
+\question \textbf{The range of two unequal numbers is 14. What is their mean deviation?}
+\choice{7}{14}{3.5}{28}{a}
+
+\question \textbf{If the correlation coefficient between X and Y is 0.7, the correlation coefficient between $-2X$ and $5Y$ is:}
+\choice{0.7}{$-0.7$}{$-7.0$}{Cannot be determined}{b}
+
+\question \textbf{The mean and median of a moderately skewed distribution are 52 and 50. What is the value of the mode?}
+\choice{46}{48}{51}{54}{a}
+
+\question \textbf{The first raw moment about 6 is $-2$. What is the value of the arithmetic mean?}
+\choice{8}{$-4$}{$-8$}{4}{d}
+
+\question \textbf{Two judges ranked ten contestants. Which one measures the agreement between the two judges?}
+\choice{Product moment correlation}{Regression coefficient}{Coefficient of variation}{Rank correlation}{d}
+
+\end{questions}
+\end{multicols}
+
+\begin{center}
+``All models are wrong, but some are useful.''\\
+-- George E. P. Box
+
+\smallskip
+--AAM--
+\end{center}
+\par\endgroup
+
+\clearpage
+% ============================== SET Gha ==============================
+\begingroup
+\setcounter{question}{0}
+\examheader{Gha}
+\begin{multicols}{2}
+\raggedcolumns
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+
+\question \textbf{Which one is measured on a ratio scale?}
+\choice{Celsius temperature}{Merit position}{Weight of a parcel}{Calendar year}{c}
+
+\question \textbf{Which graphical presentation retains the original values of the data?}
+\choice{Histogram}{Pie chart}{Stem and leaf plot}{Ogive}{c}
+
+\question \textbf{If the correlation coefficient between X and Y is 0.7, the correlation coefficient between $-2X$ and $5Y$ is:}
+\choice{0.7}{$-0.7$}{$-7.0$}{Cannot be determined}{b}
+
+\question \textbf{The mean and median of a moderately skewed distribution are 52 and 50. What is the value of the mode?}
+\choice{46}{48}{51}{54}{a}
+
+\question \textbf{Two judges ranked ten contestants. Which one measures the agreement between the two judges?}
+\choice{Product moment correlation}{Regression coefficient}{Coefficient of variation}{Rank correlation}{d}
+
+\question \textbf{The arithmetic mean and geometric mean of two positive numbers are 10 and 8, respectively. What is their harmonic mean?}
+\choice{8.9}{9.0}{6.4}{12.5}{c}
+
+\question \textbf{A teacher recorded the blood group and weight of the cadets of a class. Here --}
+\par\nobreak
+i. weight is a continuous variable \\
+ii. both variables are quantitative \\
+iii. blood group is a qualitative variable
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\end{questions}
+
+% Situation Set Starts (one unbreakable box)
+\par\noindent\begin{minipage}{\linewidth}
+\textbf{Answer the next THREE questions based on the following information}
+
+The daily incomes (in hundred taka) of 80 workers are summarised in this frequency distribution.
+
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+Income & 20-30 & 30-40 & 40-50 & 50-60 \\ \hline
+No. of Workers & 14 & 22 & 30 & 14
+\end{tabular}
+\end{center}
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{7}
+
+\question \textbf{How many workers earn between 30 and 50 hundred taka?}
+\choice{36}{44}{52}{66}{c}
+
+\question \textbf{How many workers earn less than 40 hundred taka?}
+\choice{22}{36}{44}{66}{b}
+
+\question \textbf{What percent of workers earn at least 40 hundred taka?}
+\choice{55\%}{45\%}{37.5\%}{65\%}{a}
+\end{questions}
+\end{minipage}\par
+% Situation Set Ends
+
+\begin{questions}
+\setlength\itemsep{1pt}\setlength\parsep{0pt}
+\setcounter{question}{10}
+
+\question \textbf{The range of two unequal numbers is 14. What is their mean deviation?}
+\choice{7}{14}{3.5}{28}{a}
+
+\question \textbf{Which one can never be negative?}
+\choice{$\mu_3$}{$\mu_1'$}{$\mu_2$}{$\gamma_1$}{c}
+
+\question \textbf{If the regression coefficients are $-0.8$ and $-0.45$, the correlation coefficient is:}
+\choice{$-0.60$}{0.60}{0.36}{$-1.25$}{a}
+
+\question \textbf{Which of the following depend on change of origin?}
+\par\nobreak
+i. Mean \\
+ii. Standard deviation \\
+iii. Median
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{If $Q_1 = 18$ and $Q_3 = 42$, the quartile deviation is:}
+\choice{30}{24}{6}{12}{d}
+
+\question \textbf{Which one is not equal to the median?}
+\choice{2nd Quartile}{5th Decile}{50th Percentile}{25th Percentile}{d}
+
+\question \textbf{Which are the advantages of secondary data?}
+\par\nobreak
+i. Less costly \\
+ii. Collected specifically for the current study \\
+iii. Less time-consuming
+\par\nobreak
+\textbf{Which one is correct?}
+\par\nobreak
+\choice{i and ii}{i and iii}{ii and iii}{i, ii and iii}{b}
+
+\question \textbf{What is the formula of the upper outer fence for a box and whisker plot?}
+\choice{$Q_1-3 \times IQR$}{$Q_3+1.5 \times IQR$}{$Q_3+3 \times IQR$}{$Q_1+3 \times IQR$}{c}
+
+\question \textbf{If $x_1=2, x_2=3, x_3=5, x_4=7$ and $y_1=4, y_2=1, y_3=6, y_4=2$; $\sum_{i=2}^4 x_iy_i=?$}
+\choice{55}{47}{41}{33}{b}
+
+\question \textbf{Find the value of $\sum_{i=1}^{8} f_i(x_i-5)^2$ where $\sum_{i=1}^{8} f_ix_i^2=520$, $\sum_{i=1}^{8} f_ix_i=60$, $\sum_{i=1}^{8} f_i=10$}
+\choice{170}{220}{370}{1370}{a}
+
+\question \textbf{The mean height of 50 cadets, selected from the 600 cadets of a college, is 158 cm. The value 158 cm is a --}
+\choice{Parameter}{Statistic}{Variable}{Population}{b}
+
+\question \textbf{Two sets of data are X = 3, 5, 7 and Y = 6, 10, 14; which has the higher variance?}
+\choice{X}{Y}{V(X) = V(Y)}{Cannot be determined}{b}
+
+\question \textbf{Which one of the following populations is infinite?}
+\choice{Library books}{Districts of a country}{Points on a line}{Cadets of a college}{c}
+
+\question \textbf{The first raw moment about 6 is $-2$. What is the value of the arithmetic mean?}
+\choice{8}{$-4$}{$-8$}{4}{d}
+
+\question \textbf{Two classes have 40 and 60 students, and their combined arithmetic mean (AM) of marks is 68. If the AM of the first class is 62, what is the AM of the other class?}
+\choice{70}{74}{72}{65}{c}
+
+\end{questions}
+\end{multicols}
+
+\begin{center}
+``All models are wrong, but some are useful.''\\
+-- George E. P. Box
+
+\smallskip
+--AAM--
+\end{center}
+\par\endgroup
+
+\end{document}
