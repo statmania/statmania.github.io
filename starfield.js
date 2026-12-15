@@ -46,6 +46,8 @@
     function step() {
       ctx.clearRect(0, 0, W, H);
       var maxDist = 120;
+      var light = document.body.classList.contains('quarto-light');
+      var line = light ? '79,70,229,' : '0,229,255,';
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         p.x += p.vx; p.y += p.vy;
@@ -57,7 +59,7 @@
           var dx = p.x - q.x, dy = p.y - q.y;
           var dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < maxDist) {
-            ctx.strokeStyle = 'rgba(0,229,255,' + (0.16 * (1 - dist / maxDist)) + ')';
+            ctx.strokeStyle = 'rgba(' + line + (0.16 * (1 - dist / maxDist)) + ')';
             ctx.lineWidth = 1;
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
@@ -69,7 +71,7 @@
       for (var k = 0; k < particles.length; k++) {
         var pt = particles[k];
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(180,225,255,0.85)';
+        ctx.fillStyle = light ? 'rgba(3,105,161,0.45)' : 'rgba(180,225,255,0.85)';
         ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
         ctx.fill();
       }
@@ -79,7 +81,11 @@
     resize();
     init();
     step();
-    window.addEventListener('resize', function () { resize(); init(); });
+    window.addEventListener('resize', function () { resize(); init(); if (reduceMotion) step(); });
+    // with reduced motion there is no animation loop, so redraw on a theme switch
+    if (reduceMotion && window.MutationObserver) {
+      new MutationObserver(step).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
   }
 
   document.querySelectorAll('canvas.sm-canvas, #sm-canvas, #sm-slide-canvas').forEach(initCanvas);
