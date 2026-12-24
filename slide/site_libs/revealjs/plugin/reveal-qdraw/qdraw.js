@@ -6,7 +6,7 @@ window.RevealQdraw = function () {
       const controlsWrapper = document.createElement('div');
       controlsWrapper.id = 'controlsWrapper';
       controlsWrapper.innerHTML = `
-        <button id="toggleControls" title="Toggle Drawing Controls" style="font-size: 1.9em; color: red;">
+        <button id="toggleControls" title="Toggle Drawing Controls (drag to move)" style="font-size: 1.9em; color: red;">
           <i class="fas fa-pen-nib"></i>
         </button>
         <div id="controls">
@@ -530,6 +530,85 @@ window.RevealQdraw = function () {
         updatePageLabel();
       });
 
+      // ----- draggable icons -----
+      // `handle` drags `el`. The spot is kept as a fraction of the viewport, so it
+      // survives resizing, and is remembered in the browser. Until an icon has been
+      // dragged, the stylesheet positions it.
+      function draggable(el, handle, key, onPlace) {
+        let spot = null;
+        try { spot = JSON.parse(localStorage.getItem(key)); } catch (e) { /* storage blocked */ }
+        let grab = null, dragged = false;
+        const clamp = (v, max) => Math.min(Math.max(v, 0), Math.max(max, 0));
+
+        function place() {
+          if (!spot) return;
+          el.style.left = clamp(spot.x * window.innerWidth, window.innerWidth - el.offsetWidth) + 'px';
+          el.style.top = clamp(spot.y * window.innerHeight, window.innerHeight - el.offsetHeight) + 'px';
+          el.style.right = 'auto';
+          if (onPlace) onPlace();
+        }
+        function save() {
+          try { localStorage.setItem(key, JSON.stringify(spot)); } catch (e) { /* storage blocked */ }
+        }
+
+        handle.style.touchAction = 'none';
+        handle.addEventListener('pointerdown', (e) => {
+          dragged = false;
+          if (e.button !== 0) return;
+          const r = el.getBoundingClientRect();
+          grab = { id: e.pointerId, x: e.clientX, y: e.clientY, dx: e.clientX - r.left, dy: e.clientY - r.top };
+        });
+        // listen on window: a quick drag leaves the icon before we know it is a drag
+        window.addEventListener('pointermove', (e) => {
+          if (!grab || e.pointerId !== grab.id) return;
+          // a few pixels of jitter is still a tap, not a drag
+          if (!dragged && Math.hypot(e.clientX - grab.x, e.clientY - grab.y) < 8) return;
+          dragged = true;
+          spot = { x: (e.clientX - grab.dx) / window.innerWidth, y: (e.clientY - grab.dy) / window.innerHeight };
+          place();
+        });
+        const drop = () => {
+          if (grab && dragged) {
+            const r = el.getBoundingClientRect(); // where it ended up after clamping
+            spot = { x: r.left / window.innerWidth, y: r.top / window.innerHeight };
+            save();
+          }
+          grab = null;
+        };
+        window.addEventListener('pointerup', drop);
+        window.addEventListener('pointercancel', drop);
+        // the click that ends a drag must not also press the button
+        window.addEventListener('click', (e) => {
+          if (dragged && handle.contains(e.target)) {
+            e.stopImmediatePropagation();
+            e.preventDefault();
+            dragged = false;
+          }
+        }, true);
+        window.addEventListener('resize', place);
+        place();
+
+        return {
+          place,
+          mirror() {
+            if (!spot) return false;
+            spot = { x: 1 - spot.x - el.offsetWidth / window.innerWidth, y: spot.y };
+            save();
+            place();
+            return true;
+          },
+        };
+      }
+
+      // Popovers must open towards the middle, whichever half the toolbar is in.
+      const toolbarSpot = draggable(controlsWrapper, toggleControls, 'qdraw-toolbar-spot', () => {
+        const r = controlsWrapper.getBoundingClientRect();
+        const right = r.left + r.width / 2 > window.innerWidth / 2;
+        controlsWrapper.classList.toggle('right', right);
+        moveControls.classList.toggle('left', right);
+      });
+      draggable(moveControls, moveControls, 'qdraw-switch-spot');
+
       toggleControls.onclick = () => {
         const isVisible = controls.style.display === 'flex';
         controls.style.display = isVisible ? 'none' : 'flex';
@@ -542,6 +621,7 @@ window.RevealQdraw = function () {
         }
         aboutPopover.classList.remove('show');
         closeOtherPopovers();
+        toolbarSpot.place(); // keep the opened toolbar on screen
       };
 
       about.onclick = (e) => {
@@ -571,8 +651,10 @@ window.RevealQdraw = function () {
       });
 
       moveControls.onclick = () => {
-        controlsWrapper.classList.toggle('right');
-        moveControls.classList.toggle('left');
+        if (!toolbarSpot.mirror()) {
+          controlsWrapper.classList.toggle('right');
+          moveControls.classList.toggle('left');
+        }
         aboutPopover.classList.remove('show');
         closeOtherPopovers();
       };
