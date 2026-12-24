@@ -1,0 +1,128 @@
+/* Slidetree. Colours follow the slide theme (slidetree.js reads them into --st-theme-*).
+   To override, redefine --st-bg, --st-text, --st-accent or --st-head in your own CSS. */
+.reveal,
+.slide-menu-wrapper{
+  --st-bg: var(--st-theme-bg, #fff);
+  --st-text: var(--st-theme-text, #222);
+  --st-accent: var(--st-theme-accent, #2a76dd);
+  --st-head: var(--st-theme-head, #222);
+  --st-line: color-mix(in srgb, var(--st-text) 14%, transparent);
+}
+
+.slide-menu-wrapper .slide-menu.st-tree{
+  background: var(--st-bg);
+  border-right: 1px solid var(--st-line);
+}
+.slide-menu-wrapper .slide-menu.st-tree .slide-menu-items{ border-bottom: 0; padding: 6px 0; }
+.slide-menu-wrapper .slide-menu.st-tree :is(.slide-menu-item, .slide-menu-item-vertical){
+  position: relative;
+  margin: 2px 10px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--st-text);
+  line-height: 1.35;
+}
+.slide-menu-wrapper .slide-menu.st-tree li.st-folded{ display: none; }
+
+/* `#` headers */
+.slide-menu-wrapper .slide-menu.st-tree li.st-parent{
+  margin-top: 14px;
+  padding-right: 34px;
+  background: color-mix(in srgb, var(--st-head) 10%, transparent);
+  box-shadow: inset 3px 0 0 0 var(--st-head);
+  color: var(--st-text);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* `##` entries: indented along a guide line */
+.slide-menu-wrapper .slide-menu.st-tree li.slide-menu-item-vertical{
+  margin: 0 10px 0 32px;
+  padding-left: 12px;
+  font-size: 0.88rem;
+}
+.slide-menu-wrapper .slide-menu.st-tree li.slide-menu-item-vertical::before{
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -9px;
+  border-left: 1px solid var(--st-line);
+}
+
+/* hover, keyboard selection, current slide */
+.slide-menu-wrapper .slide-menu.st-tree :is(.slide-menu-item, .slide-menu-item-vertical):is(:hover, .selected){
+  color: var(--st-accent);
+  background-color: color-mix(in srgb, var(--st-accent) 8%, transparent);
+}
+.slide-menu-wrapper .slide-menu.st-tree :is(.slide-menu-item, .slide-menu-item-vertical).active{
+  color: var(--st-accent);
+  font-weight: 700;
+  background-color: color-mix(in srgb, var(--st-accent) 14%, transparent);
+  box-shadow: inset 3px 0 0 0 var(--st-accent);
+}
+
+/* chevron on the right */
+.slide-menu-wrapper .slide-menu.st-tree .st-arrow{
+  position: absolute;
+  right: 14px;
+  top: calc(50% - 6px);
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--st-head);
+  border-bottom: 2px solid var(--st-head);
+  transform: rotate(-45deg);
+  transition: transform .2s;
+}
+.slide-menu-wrapper .slide-menu.st-tree .st-open > .st-arrow{ transform: translateY(-2px) rotate(45deg); }
+
+/* menu side switch */
+.reveal .st-switch{
+  position: fixed;
+  right: 12px;
+  bottom: 140px;
+  z-index: 30;
+  min-width: 52px;
+  height: 44px;
+  padding: 0 8px;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--st-accent);
+  background: var(--st-bg);
+  border: 1px solid var(--st-accent);
+  border-radius: 10px;
+  cursor: pointer;
+  opacity: 0.6;
+}
+.reveal .st-switch:hover{ opacity: 1; }
+.reveal.st-menu-right .st-switch{ right: auto; left: 8px; bottom: 8px; }
+.reveal.st-menu-right .slide-menu-button{ left: auto; right: 24px; bottom: 140px; }
+.slide-menu-wrapper .slide-menu.st-tree.slide-menu--right{
+  border-right: 0;
+  border-left: 1px solid var(--st-line);
+}
+html.print-pdf .st-switch{ display: none; }
+
+/* keep the open menu above other floating buttons, such as qdraw's (z-index 1001) */
+.slide-menu-wrapper .slide-menu.st-tree{ z-index: 1100; }
+.slide-menu-wrapper .slide-menu-overlay{ z-index: 1099; }
+
+/* toolbar and Tools panel, which reveal.js-menu colours for a dark background */
+.slide-menu-wrapper .slide-menu.st-tree .slide-menu-toolbar{ border-bottom-color: var(--st-line); }
+.slide-menu-wrapper .slide-menu.st-tree .slide-menu-toolbar > li,
+.slide-menu-wrapper .slide-menu.st-tree .slide-menu-panel,
+.slide-menu-wrapper .slide-menu.st-tree .slide-tool-item,
+.slide-menu-wrapper .slide-menu.st-tree .slide-tool-item a{ color: var(--st-text); }
+.slide-menu-wrapper .slide-menu.st-tree .slide-menu-toolbar > li.active-toolbar-button{
+  color: var(--st-accent);
+  text-shadow: none;
+}
+.slide-menu-wrapper .slide-menu.st-tree .slide-tool-item{ border-top-color: var(--st-line); }
+.slide-menu-wrapper .slide-menu.st-tree li.slide-tool-item.selected{
+  background: color-mix(in srgb, var(--st-accent) 8%, transparent);
+}
+.slide-menu-wrapper .slide-menu.st-tree.st-light .slide-menu-toolbar .fas::before{ filter: invert(1); }
